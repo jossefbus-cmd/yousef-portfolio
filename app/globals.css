@@ -943,22 +943,35 @@ h3 {
 .helix-axis i:nth-child(3) { animation-delay: -2s; background: var(--accent-cool); top: 75%; }
 
 .project-card {
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
   height: 455px;
   left: 50%;
   position: absolute;
   top: 57%;
   transform-style: preserve-3d;
-  transition: opacity 100ms linear;
-  will-change: transform, opacity;
+  touch-action: pan-y;
   width: min(390px, 78vw);
+}
+
+.project-card[data-visible="true"] {
+  will-change: transform, opacity;
+}
+
+.project-card[data-visible="false"] {
+  visibility: hidden;
 }
 
 .project-card__inner {
   height: 100%;
   position: relative;
   transform-style: preserve-3d;
-  will-change: transform;
+  transform-origin: center;
   width: 100%;
+}
+
+.project-card[data-visible="true"] .project-card__inner {
+  will-change: transform;
 }
 
 .project-card__face {
@@ -976,8 +989,7 @@ h3 {
   contain: paint;
 }
 
-.project-card__front::before,
-.project-card__back::before {
+.project-card__front::before {
   background: radial-gradient(circle, var(--project-accent), transparent 68%);
   content: "";
   filter: blur(20px);
@@ -986,39 +998,6 @@ h3 {
   opacity: 0.27;
   position: absolute;
   width: 180px;
-}
-
-.project-card__back {
-  align-items: flex-start;
-  background: var(--project-card-back);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 40px;
-  transform: rotateY(180deg);
-}
-
-.project-card__back > span {
-  color: var(--project-accent);
-  font-size: 0.72rem;
-}
-
-.project-card__back strong {
-  font-size: 3rem;
-  margin: 18px 0;
-}
-
-.project-card__back p {
-  color: var(--muted-text);
-}
-
-.project-card__back i {
-  border-top: 1px solid var(--border);
-  font-size: 0.74rem;
-  font-style: normal;
-  margin-top: auto;
-  padding-top: 17px;
-  width: 100%;
 }
 
 .project-card__meta {
@@ -1625,7 +1604,10 @@ h3 {
   .helix-copy .section-description { display: none; }
   .helix-stage { top: 72px; height: calc(100% - 72px); }
   .project-card { height: 380px; top: 57%; width: min(300px, 80vw); }
+  .project-card__face { box-shadow: 0 18px 42px var(--panel-shadow), inset 0 1px var(--panel-border); }
+  .project-card__front::before { filter: blur(10px); opacity: 0.2; }
   .project-art { height: 155px; }
+  .project-art::before { filter: blur(4px); }
   .project-art__browser { height: 100px; width: 190px; }
   .project-art__device { height: 130px; width: 70px; }
   .project-card__copy h3 { font-size: 1.6rem; }

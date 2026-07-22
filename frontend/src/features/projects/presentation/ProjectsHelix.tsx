@@ -19,61 +19,82 @@ export function ProjectsHelix() {
 
   useEffect(() => {
     let frame = 0;
+    let targetPosition = 0;
+    let currentPosition = 0;
+    let sectionTop = 0;
+    let scrollTravel = 1;
+    let previousTime = performance.now();
+    let initialized = false;
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const visibleRange = 1.7;
 
-    const smoothStep = (value: number) => value * value * (3 - 2 * value);
-
-    const getTimelinePosition = (progress: number) => {
-      const rawChapter = Math.min(projects.length - 0.0001, progress * projects.length);
-      const chapter = Math.floor(rawChapter);
-      const chapterProgress = rawChapter - chapter;
-
-      if (chapter >= projects.length - 1) return projects.length - 1;
-      if (chapterProgress <= 0.22) return chapter;
-      if (chapterProgress >= 0.78) return chapter + 1;
-
-      const transition = (chapterProgress - 0.22) / 0.56;
-      return chapter + smoothStep(transition);
-    };
-
-    const update = () => {
-      frame = 0;
+    const measure = () => {
       const section = sectionRef.current;
       if (!section) return;
 
       const bounds = section.getBoundingClientRect();
-      const travel = Math.max(1, section.offsetHeight - window.innerHeight);
-      const progress = Math.min(1, Math.max(0, -bounds.top / travel));
-      const timelinePosition = getTimelinePosition(progress);
+      const stickyHeight = section.firstElementChild instanceof HTMLElement
+        ? section.firstElementChild.offsetHeight
+        : window.innerHeight;
+      sectionTop = window.scrollY + bounds.top;
+      scrollTravel = Math.max(1, section.offsetHeight - stickyHeight);
+    };
+
+    const readTarget = () => {
+      const progress = Math.min(
+        1,
+        Math.max(0, (window.scrollY - sectionTop) / scrollTravel),
+      );
+      targetPosition = progress * Math.max(0, projects.length - 1);
+
+      if (!initialized) {
+        currentPosition = targetPosition;
+        initialized = true;
+      }
+    };
+
+    const renderCards = (timelinePosition: number) => {
       const closestIndex = Math.round(timelinePosition);
-      const radius = Math.min(360, Math.max(130, window.innerWidth * 0.23));
-      const verticalSpacing = Math.min(330, Math.max(210, window.innerHeight * 0.3));
+      const isCompact = window.innerWidth <= 800;
+      const radius = isCompact
+        ? Math.min(150, Math.max(108, window.innerWidth * 0.34))
+        : Math.min(330, Math.max(190, window.innerWidth * 0.21));
+      const verticalSpacing = isCompact ? 188 : Math.min(260, Math.max(205, window.innerHeight * 0.24));
 
       cardRefs.current.forEach((card, index) => {
         const inner = innerRefs.current[index];
         if (!card || !inner) return;
 
         const delta = index - timelinePosition;
-        const limitedDelta = Math.max(-1.65, Math.min(1.65, delta));
-        const angle = limitedDelta * Math.PI * 0.68;
+        const limitedDelta = Math.max(-1.9, Math.min(1.9, delta));
         const distance = Math.abs(delta);
-        const x = prefersReducedMotion ? 0 : Math.sin(angle) * radius;
+        const curve = Math.tanh(limitedDelta * 1.08);
+        const x = prefersReducedMotion ? 0 : curve * radius;
         const y = limitedDelta * verticalSpacing;
-        const z = prefersReducedMotion ? -distance * 80 : (Math.cos(angle) - 1) * 290;
-        const scale = Math.max(0.7, 1 - distance * 0.17);
-        const opacity = Math.max(0, 1 - Math.max(0, distance - 0.15) * 0.62);
-        const flip = prefersReducedMotion ? 0 : limitedDelta * 150;
-        const isInteractive = distance < 0.48;
+        const z = prefersReducedMotion ? 0 : -Math.min(distance, visibleRange) * 175;
+        const scale = Math.max(0.76, 1 - distance * 0.105);
+        const opacity = Math.max(0, 1 - Math.max(0, distance - 0.12) * 0.48);
+        const tilt = prefersReducedMotion ? 0 : curve * -12;
+        const roll = prefersReducedMotion ? 0 : curve * 2.4;
+        const isVisible = distance <= visibleRange;
 
         card.style.transform = `translate3d(-50%, -50%, ${z}px) translate3d(${x}px, ${y}px, 0) scale(${scale})`;
         card.style.opacity = `${opacity}`;
-        card.style.zIndex = `${100 - Math.round(distance * 20)}`;
-        card.style.pointerEvents = isInteractive ? "auto" : "none";
-        card.tabIndex = isInteractive ? 0 : -1;
-        inner.style.transform = `rotateY(${flip}deg)`;
+        inner.style.transform = `rotateY(${tilt}deg) rotateZ(${roll}deg)`;
+
+        const visibility = isVisible ? "true" : "false";
+        if (card.dataset.visible !== visibility) {
+          card.dataset.visible = visibility;
+          card.style.pointerEvents = isVisible ? "auto" : "none";
+          card.tabIndex = isVisible ? 0 : -1;
+        }
+
+        const layer = `${100 - Math.round(distance * 10)}`;
+        if (card.style.zIndex !== layer) card.style.zIndex = layer;
       });
 
       if (progressRef.current) {
+        const progress = projects.length <= 1 ? 1 : timelinePosition / (projects.length - 1);
         progressRef.current.style.transform = `scaleX(${progress})`;
       }
 
@@ -83,17 +104,48 @@ export function ProjectsHelix() {
       }
     };
 
-    const requestUpdate = () => {
-      if (!frame) frame = window.requestAnimationFrame(update);
+    const animate = (time: number) => {
+      const deltaTime = Math.min(48, Math.max(1, time - previousTime));
+      previousTime = time;
+      const smoothingTime = prefersReducedMotion ? 35 : 105;
+      const damping = 1 - Math.exp(-deltaTime / smoothingTime);
+      currentPosition += (targetPosition - currentPosition) * damping;
+
+      if (Math.abs(targetPosition - currentPosition) < 0.0005) {
+        currentPosition = targetPosition;
+      }
+
+      renderCards(currentPosition);
+
+      if (currentPosition !== targetPosition) {
+        frame = window.requestAnimationFrame(animate);
+      } else {
+        frame = 0;
+      }
     };
 
-    update();
+    const requestUpdate = () => {
+      readTarget();
+      if (!frame) {
+        previousTime = performance.now();
+        frame = window.requestAnimationFrame(animate);
+      }
+    };
+
+    const handleResize = () => {
+      measure();
+      requestUpdate();
+    };
+
+    measure();
+    readTarget();
+    renderCards(currentPosition);
     window.addEventListener("scroll", requestUpdate, { passive: true });
-    window.addEventListener("resize", requestUpdate);
+    window.addEventListener("resize", handleResize);
 
     return () => {
       window.removeEventListener("scroll", requestUpdate);
-      window.removeEventListener("resize", requestUpdate);
+      window.removeEventListener("resize", handleResize);
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, [projects.length]);
@@ -145,12 +197,6 @@ export function ProjectsHelix() {
                       <p>{t(`${project.slug}_summary`)}</p>
                       <span>{t(`${project.slug}_stack`)}</span>
                     </div>
-                  </article>
-                  <article className="project-card__face project-card__back">
-                    <span>{t("card_back_label")}</span>
-                    <strong>{title}</strong>
-                    <p>{t(`${project.slug}_summary`)}</p>
-                    <i>{t("card_back_cta")} ↗</i>
                   </article>
                 </div>
               </Link>

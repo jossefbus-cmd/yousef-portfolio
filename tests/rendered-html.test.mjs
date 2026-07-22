@@ -72,9 +72,11 @@ test("keeps project motion sequential and lightweight", async () => {
     "utf8",
   );
 
-  assert.match(helix, /getTimelinePosition/);
-  assert.match(helix, /chapterProgress <= 0\.22/);
-  assert.match(helix, /limitedDelta \* 150/);
+  assert.match(helix, /targetPosition/);
+  assert.match(helix, /1 - Math\.exp\(-deltaTime \/ smoothingTime\)/);
+  assert.match(helix, /distance <= visibleRange/);
+  assert.match(helix, /card\.style\.pointerEvents = isVisible \? "auto" : "none"/);
+  assert.doesNotMatch(helix, /chapterProgress|limitedDelta \* 150/);
   assert.doesNotMatch(helix, /style\.filter/);
   assert.match(hero, /href="#top"/);
   assert.match(hero, /href="#about"/);
