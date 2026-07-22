@@ -1,15 +1,12 @@
 import type { CinematicChapter } from "../domain/CinematicChapter";
 
 export const cinematicTimeline = {
-  inkDraw: [0.01, 0.34],
-  cameraPullBack: [0.33, 0.44],
-  logoSettle: [0.39, 0.49],
-  titleEnter: [0.44, 0.54],
-  titleExit: [0.59, 0.68],
-  stackEnter: [0.64, 0.72],
-  stackTravel: [0.66, 0.84],
-  stackExit: [0.81, 0.89],
-  statementEnter: [0.85, 0.92],
-  portal: [0.91, 1],
-  flash: [0.97, 1],
+  titleEnter: [0.06, 0.22],
+  titleExit: [0.34, 0.47],
+  stackEnter: [0.41, 0.55],
+  stackTravel: [0.46, 0.7],
+  stackExit: [0.67, 0.79],
+  statementEnter: [0.75, 0.86],
+  statementExit: [0.89, 0.96],
+  transition: [0.9, 1],
 } satisfies Record<string, CinematicChapter>;

@@ -2669,3 +2669,178 @@ h3 {
   .film-portal,
   .film-flash { display: none; }
 }
+
+/* Static original logo; motion is limited to type and scene transitions. */
+.hero.hero--cinematic-film {
+  --logo-static-opacity: 1;
+  --title-line-one: 70px;
+  --title-line-two: 120px;
+  --stack-word-y: 90px;
+  --stack-shift-x: 36vw;
+  --statement-y: 70px;
+  --transition-progress: 0;
+  height: 500svh;
+}
+
+.hero--cinematic-film .film-nav {
+  opacity: 1;
+}
+
+.hero--cinematic-film .film-logo-object {
+  height: auto;
+  inset: 50% 7vw auto auto;
+  opacity: var(--logo-static-opacity);
+  transform: translateY(-50%);
+  width: min(650px, 43vw);
+  z-index: 20;
+}
+
+[dir="rtl"] .hero--cinematic-film .film-logo-object {
+  left: 7vw;
+  right: auto;
+}
+
+.hero--cinematic-film .film-camera {
+  display: block;
+  height: auto;
+  transform: none;
+}
+
+.original-logo {
+  aspect-ratio: 969 / 662;
+  margin: 0;
+  width: 100%;
+}
+
+.original-logo img {
+  display: block;
+  filter: var(--hero-logo-filter);
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+
+.hero--cinematic-film .film-title {
+  inset-inline-start: 7vw;
+  inset-inline-end: auto;
+  transform: translate3d(var(--title-x), calc(-50% + var(--title-y)), 0);
+  width: min(680px, 44vw);
+}
+
+[dir="rtl"] .hero--cinematic-film .film-title {
+  inset-inline-end: 7vw;
+  inset-inline-start: auto;
+}
+
+.hero--cinematic-film .film-title .eyebrow,
+.hero--cinematic-film .film-title > p:not(.eyebrow),
+.hero--cinematic-film .film-title__actions,
+.hero--cinematic-film .film-title__credits {
+  transform: translateY(var(--title-line-one));
+}
+
+.hero--cinematic-film .film-title h1 {
+  transform: translateY(var(--title-line-two));
+}
+
+.hero--cinematic-film .film-title .eyebrow,
+.hero--cinematic-film .film-title h1,
+.hero--cinematic-film .film-title > p,
+.hero--cinematic-film .film-title__actions,
+.hero--cinematic-film .film-title__credits {
+  will-change: transform;
+}
+
+.hero--cinematic-film .film-stack {
+  perspective: none;
+}
+
+.hero--cinematic-film .film-stack__world {
+  transform: translate3d(var(--stack-shift-x), var(--stack-word-y), 0);
+}
+
+.hero--cinematic-film .film-stack__word {
+  transform: none;
+}
+
+.hero--cinematic-film .film-stack__line {
+  transform: none;
+}
+
+.hero--cinematic-film .film-statement {
+  transform: translate3d(-50%, calc(-50% + var(--statement-y)), 0) scale(var(--statement-scale));
+}
+
+.hero--cinematic-film .film-portal,
+.hero--cinematic-film .film-flash {
+  display: none;
+}
+
+.film-transition {
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 80;
+}
+
+.film-transition i {
+  background: var(--background-deep);
+  height: 52%;
+  left: 0;
+  position: absolute;
+  right: 0;
+  transform: scaleY(var(--transition-progress));
+  will-change: transform;
+}
+
+.film-transition i:first-child {
+  top: 0;
+  transform-origin: top;
+}
+
+.film-transition i:last-child {
+  bottom: 0;
+  transform-origin: bottom;
+}
+
+@media (max-width: 800px) {
+  .hero.hero--cinematic-film { height: 470svh; }
+  .hero--cinematic-film .film-logo-object,
+  [dir="rtl"] .hero--cinematic-film .film-logo-object {
+    inset: 17vh 50% auto auto;
+    transform: translateX(50%);
+    width: min(540px, 82vw);
+  }
+  .hero--cinematic-film .film-title,
+  [dir="rtl"] .hero--cinematic-film .film-title {
+    background: linear-gradient(180deg, transparent, rgba(3, 9, 16, 0.88) 22%);
+    inset: auto 18px 10vh;
+    padding: 90px 0 0;
+    top: auto;
+    transform: translate3d(var(--title-x), var(--title-y), 0);
+    width: auto;
+  }
+  [data-theme="light"] .hero--cinematic-film .film-title,
+  [data-theme="light"][dir="rtl"] .hero--cinematic-film .film-title {
+    background: linear-gradient(180deg, transparent, rgba(239, 247, 252, 0.92) 22%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero--cinematic-film .film-logo-object {
+    opacity: 0.3;
+    transform: translateY(-50%);
+  }
+  .hero--cinematic-film .film-title {
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+  .hero--cinematic-film .film-title .eyebrow,
+  .hero--cinematic-film .film-title h1,
+  .hero--cinematic-film .film-title > p,
+  .hero--cinematic-film .film-title__actions,
+  .hero--cinematic-film .film-title__credits {
+    transform: none;
+  }
+  .film-transition { display: none; }
+}
