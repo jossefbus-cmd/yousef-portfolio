@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import { loadLanguageCatalog } from "../frontend/src/core/localization/languageCatalog.server";
 import { LocalizationProvider } from "../frontend/src/core/localization/LocalizationProvider";
 import { ThemeProvider } from "../frontend/src/features/theme/integration";
 import enHome from "../languages/en/home.json";
@@ -33,15 +34,17 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const languageCatalog = await loadLanguageCatalog();
+
   return (
     <html data-theme="dark" lang="en" dir="ltr" suppressHydrationWarning>
       <body>
-        <LocalizationProvider>
+        <LocalizationProvider catalog={languageCatalog}>
           <ThemeProvider>{children}</ThemeProvider>
         </LocalizationProvider>
       </body>

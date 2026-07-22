@@ -9,8 +9,10 @@ import {
   useState,
 } from "react";
 import {
-  languageRegistry,
+  createLanguageRegistry,
+  type LanguageCatalog,
   type LanguagePage,
+  type TextFormatting,
 } from "./languageRegistry";
 
 type LocalizationContextValue = {
@@ -23,8 +25,7 @@ type LocalizationContextValue = {
 const LocalizationContext = createContext<LocalizationContextValue | null>(null);
 const localeStorageKey = "yousef-portfolio-locale";
 
-function applyFormatting(locale: string) {
-  const formatting = languageRegistry.getFormatting(locale);
+function applyFormatting(locale: string, formatting: TextFormatting) {
   const root = document.documentElement;
 
   root.lang = locale;
@@ -42,7 +43,14 @@ function applyFormatting(locale: string) {
   root.style.setProperty("--heading-line-height", formatting.heading_line_height);
 }
 
-export function LocalizationProvider({ children }: { children: React.ReactNode }) {
+export function LocalizationProvider({
+  catalog,
+  children,
+}: {
+  catalog: LanguageCatalog;
+  children: React.ReactNode;
+}) {
+  const languageRegistry = useMemo(() => createLanguageRegistry(catalog), [catalog]);
   const [locale, setLocaleState] = useState(languageRegistry.fallbackLocale);
 
   useEffect(() => {
@@ -50,18 +58,18 @@ export function LocalizationProvider({ children }: { children: React.ReactNode }
     if (savedLocale && languageRegistry.availableLocales.includes(savedLocale)) {
       setLocaleState(savedLocale);
     }
-  }, []);
+  }, [languageRegistry.availableLocales]);
 
   useEffect(() => {
-    applyFormatting(locale);
+    applyFormatting(locale, languageRegistry.getFormatting(locale));
     window.localStorage.setItem(localeStorageKey, locale);
-  }, [locale]);
+  }, [languageRegistry, locale]);
 
   const setLocale = useCallback((nextLocale: string) => {
     if (languageRegistry.availableLocales.includes(nextLocale)) {
       setLocaleState(nextLocale);
     }
-  }, []);
+  }, [languageRegistry.availableLocales]);
 
   const translate = useCallback(
     (page: LanguagePage, key: string) => {

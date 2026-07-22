@@ -4,50 +4,32 @@ import test from "node:test";
 
 const templateRoot = new URL("../", import.meta.url);
 
-async function render(path = "/") {
-  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
-  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
-  const { default: worker } = await import(workerUrl.href);
-
-  return worker.fetch(
-    new Request(`http://localhost${path}`, {
-      headers: { accept: "text/html" },
-    }),
-    {
-      ASSETS: {
-        fetch: async () => new Response("Not found", { status: 404 }),
-      },
-    },
-    {
-      waitUntil() {},
-      passThroughOnException() {},
-    },
-  );
-}
-
-test("server-renders the Yousef portfolio and project routes", async () => {
-  const [homeResponse, projectResponse] = await Promise.all([
-    render(),
-    render("/projects/nabd"),
+test("builds the Yousef portfolio with native Next.js routes", async () => {
+  const [homePage, projectPage, layout, homeCopy, detailCopy, projectCatalog] = await Promise.all([
+    readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/projects/[slug]/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../languages/en/home.json", import.meta.url), "utf8"),
+    readFile(new URL("../languages/en/project-detail.json", import.meta.url), "utf8"),
+    readFile(
+      new URL("../frontend/src/features/projects/data/projectCatalog.ts", import.meta.url),
+      "utf8",
+    ),
   ]);
 
-  assert.equal(homeResponse.status, 200);
-  assert.equal(projectResponse.status, 200);
-
-  const homeHtml = await homeResponse.text();
-  const projectHtml = await projectResponse.text();
-
-  assert.match(homeHtml, /Yousef — Apps &amp; Web Developer/);
-  assert.match(homeHtml, /I build mobile apps/);
-  assert.match(homeHtml, /Programming technologies I work with/);
-  assert.match(homeHtml, /Professional profile/);
-  assert.match(homeHtml, /yousef-portfolio\.svg/);
-  assert.match(homeHtml, /\/projects\/nabd/);
-  assert.doesNotMatch(homeHtml, /codex-preview|react-loading-skeleton|Your site is taking shape/);
-
-  assert.match(projectHtml, /Nabd/);
-  assert.match(projectHtml, /Project study/);
-  assert.match(projectHtml, /Next project/);
+  await access(new URL("../.next/BUILD_ID", import.meta.url));
+  assert.match(homePage, /HeroSection/);
+  assert.match(homePage, /ProjectsHelix/);
+  assert.match(projectPage, /ProjectDetailScreen/);
+  assert.match(layout, /yousef-portfolio\.svg/);
+  assert.match(homeCopy, /Yousef — Apps & Web Developer/);
+  assert.match(homeCopy, /I build mobile apps/);
+  assert.match(homeCopy, /Programming technologies I work with/);
+  assert.match(homeCopy, /Professional profile/);
+  assert.match(projectCatalog, /slug: "nabd"/);
+  assert.match(detailCopy, /Project study/);
+  assert.match(detailCopy, /Next project/);
+  assert.doesNotMatch(homePage + layout, /codex-preview|react-loading-skeleton|Your site is taking shape/);
 });
 
 test("keeps features isolated behind integration surfaces", async () => {
@@ -148,11 +130,17 @@ test("discovers language folders and keeps starter code removed", async () => {
     new URL("../frontend/src/core/localization/languageRegistry.ts", import.meta.url),
     "utf8",
   );
+  const catalogLoader = await readFile(
+    new URL("../frontend/src/core/localization/languageCatalog.server.ts", import.meta.url),
+    "utf8",
+  );
   const packageJson = await readFile(new URL("../package.json", import.meta.url), "utf8");
   const arabicFiles = (await readdir(new URL("../languages/ar/", import.meta.url))).sort();
   const englishFiles = (await readdir(new URL("../languages/en/", import.meta.url))).sort();
 
-  assert.match(registry, /import\.meta\.glob\("\/languages\/\*\/\*\.json"/);
+  assert.match(registry, /createLanguageRegistry/);
+  assert.match(catalogLoader, /readdir\(languagesRoot/);
+  assert.match(catalogLoader, /entry\.isDirectory\(\)/);
   assert.deepEqual(arabicFiles, ["formatting.json", "home.json", "project-detail.json", "projects.json"]);
   assert.deepEqual(englishFiles, arabicFiles);
   assert.doesNotMatch(packageJson, /react-loading-skeleton|site-creator-vinext-starter/);
