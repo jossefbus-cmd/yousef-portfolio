@@ -562,7 +562,7 @@ h3 {
   ) rotateY(calc(var(--pointer-x) * -10deg)) rotateX(calc(var(--pointer-y) * 8deg));
   transform-style: preserve-3d;
   width: min(440px, 52%);
-  z-index: 3;
+  z-index: 8;
 }
 
 .hero-scene__logo-shell::before {

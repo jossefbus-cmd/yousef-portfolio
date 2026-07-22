@@ -138,6 +138,7 @@ test("keeps theme behavior isolated and project copy clear of the centered card"
   assert.match(styles, /inset: 50% auto auto 36%/);
   assert.match(styles, /\.hero-scene \.glass-panel[\s\S]*backdrop-filter: none/);
   assert.match(styles, /\.hero-scene__logo-shell::before[\s\S]*display: none/);
+  assert.match(styles, /\.hero-scene__logo-shell\s*\{[^}]*z-index: 8/);
   assert.match(styles, /--accent-primary/);
   assert.doesNotMatch(styles, /--peach|--pink|#ff77a7|#ffae8c/);
 });
