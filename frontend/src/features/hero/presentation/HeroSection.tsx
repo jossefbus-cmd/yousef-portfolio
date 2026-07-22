@@ -1,33 +1,19 @@
 "use client";
 
-import { useRef, type PointerEvent } from "react";
 import { LanguageSwitcher } from "../../../core/localization/LanguageSwitcher";
 import { useLocalization } from "../../../core/localization/LocalizationProvider";
 import { BrandLogo } from "../../../core/ui/BrandLogo";
-import { ImmersiveScene } from "../../immersive-scene/integration";
+import { CinematicLogo, useCinematicHero } from "../../cinematic-scroll/integration";
 import { ThemeSwitcher } from "../../theme/integration";
 import { heroStats } from "../data/heroStats";
 import { heroTechnologies } from "../data/heroTechnologies";
 
 export function HeroSection() {
   const { t } = useLocalization("home");
-  const sceneRef = useRef<HTMLDivElement>(null);
-
-  function handlePointerMove(event: PointerEvent<HTMLElement>) {
-    if (!sceneRef.current) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    sceneRef.current.style.setProperty("--pointer-x", x.toFixed(3));
-    sceneRef.current.style.setProperty("--pointer-y", y.toFixed(3));
-  }
+  const sectionRef = useCinematicHero<HTMLElement>();
 
   return (
-    <section className="hero" id="top" onPointerMove={handlePointerMove}>
-      <div className="hero-orb hero-orb--silver" aria-hidden="true" />
-      <div className="hero-orb hero-orb--navy" aria-hidden="true" />
-      <ImmersiveScene />
-
+    <section className="hero hero--cinematic" id="top" ref={sectionRef}>
       <nav className="site-nav" aria-label={t("nav_home")}>
         <BrandLogo alt={t("brand_logo_alt")} compact />
         <div className="site-nav__links">
@@ -47,66 +33,80 @@ export function HeroSection() {
         </div>
       </nav>
 
-      <div className="hero__grid">
-        <div className="hero__copy">
-          <p className="eyebrow">{t("eyebrow")}</p>
-          <h1>
-            {t("headline_lead")}
-            <span>{t("headline_accent")}</span>
-          </h1>
-          <p className="hero__description">{t("hero_description")}</p>
-          <div className="hero__actions">
-            <a className="button button--primary" href="#work">
-              {t("primary_cta")} <span aria-hidden="true">↗</span>
-            </a>
-            <a className="button button--glass" href="#contact">
-              {t("secondary_cta")}
-            </a>
-          </div>
-          <div className="hero__skills">
-            <p className="hero__skills-title">{t("known_technologies_label")}</p>
-            <p className="hero__skills-description">{t("known_technologies_description")}</p>
-            <div className="hero__stack" aria-label={t("known_technologies_label")}>
-              {heroTechnologies.map((technology) => (
-                <span key={technology}>{technology}</span>
-              ))}
+      <div className="hero-film">
+        <div className="hero-film__tunnel" aria-hidden="true">
+          <i /><i /><i /><i /><i /><i />
+        </div>
+
+        <div className="hero__grid">
+          <div className="hero__copy">
+            <p className="eyebrow">{t("eyebrow")}</p>
+            <h1>
+              {t("headline_lead")}
+              <span>{t("headline_accent")}</span>
+            </h1>
+            <p className="hero__description">{t("hero_description")}</p>
+            <div className="hero__actions">
+              <a className="button button--primary" href="#work">
+                {t("primary_cta")} <span aria-hidden="true">↗</span>
+              </a>
+              <a className="button button--glass" href="#contact">
+                {t("secondary_cta")}
+              </a>
             </div>
+          </div>
+
+          <div className="hero-scene">
+            <div className="hero-scene__halo" aria-hidden="true" />
+            <div className="hero-scene__logo-shell">
+              <CinematicLogo alt={t("brand_logo_alt")} />
+            </div>
+            <div className="code-glass glass-panel" aria-hidden="true">
+              <div className="window-dots"><i /><i /><i /></div>
+              <div className="code-lines"><i /><i /><i /><i /><i /></div>
+              <span>{t("scene_code_label")}</span>
+            </div>
+            <div className="phone-glass glass-panel" aria-hidden="true">
+              <i className="phone-glass__notch" />
+              <div className="phone-glass__screen"><i /><i /><i /></div>
+              <span>{t("scene_mobile_label")}</span>
+            </div>
+            <div className="scene-chip scene-chip--swift" aria-hidden="true">SWIFT</div>
+            <div className="scene-chip scene-chip--flutter" aria-hidden="true">FLUTTER</div>
           </div>
         </div>
 
-        <div className="hero-scene" ref={sceneRef} aria-hidden="true">
-          <div className="hero-scene__halo" />
-          <div className="hero-scene__logo-shell">
-            <img src="/yousef-portfolio.svg" alt="" width="969" height="662" />
+        <div className="hero-film__track">
+          <p>{t("known_technologies_label")}</p>
+          <div aria-label={t("known_technologies_label")}>
+            {heroTechnologies.map((technology) => (
+              <span key={technology}>{technology}</span>
+            ))}
           </div>
-          <div className="code-glass glass-panel">
-            <div className="window-dots"><i /><i /><i /></div>
-            <div className="code-lines"><i /><i /><i /><i /><i /></div>
-            <span>{t("scene_code_label")}</span>
-          </div>
-          <div className="phone-glass glass-panel">
-            <i className="phone-glass__notch" />
-            <div className="phone-glass__screen"><i /><i /><i /></div>
-            <span>{t("scene_mobile_label")}</span>
-          </div>
-          <div className="scene-chip scene-chip--swift">SWIFT</div>
-          <div className="scene-chip scene-chip--flutter">FLUTTER</div>
+          <small>{t("known_technologies_description")}</small>
         </div>
-      </div>
 
-      <div className="hero__bottom">
-        <div className="hero__stats">
-          {heroStats.map((stat) => (
-            <div key={stat.valueKey}>
-              <strong>{t(stat.valueKey)}</strong>
-              <span>{t(stat.labelKey)}</span>
-            </div>
-          ))}
+        <div className="hero-film__statement">
+          <p>{t("about_kicker")}</p>
+          <strong>{t("about_title")}</strong>
         </div>
-        <a className="scroll-cue" href="#about">
-          <span>{t("scroll_hint")}</span>
-          <i aria-hidden="true">↓</i>
-        </a>
+
+        <div className="hero__bottom">
+          <div className="hero__stats">
+            {heroStats.map((stat) => (
+              <div key={stat.valueKey}>
+                <strong>{t(stat.valueKey)}</strong>
+                <span>{t(stat.labelKey)}</span>
+              </div>
+            ))}
+          </div>
+          <a className="scroll-cue" href="#about">
+            <span>{t("scroll_hint")}</span>
+            <i aria-hidden="true">↓</i>
+          </a>
+        </div>
+
+        <div className="hero-film__flash" aria-hidden="true" />
       </div>
     </section>
   );

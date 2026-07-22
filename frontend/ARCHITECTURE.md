@@ -9,7 +9,7 @@ The application is composed in `app/`, while product code lives under `frontend/
 - A feature may communicate with another feature only through that public integration surface.
 - Theme preference is an isolated feature: storage lives in `data`, theme types in `domain`, and the provider/switcher in `presentation`.
 - Brand colors are semantic design tokens, so the palette can be changed centrally without editing feature components.
-- The interactive canvas and scroll-reveal choreography live in the isolated `immersive-scene` feature; it owns its rendering data, particle domain model, and presentation lifecycle.
+- The scroll-driven film choreography lives in the isolated `cinematic-scroll` feature. Its timeline lives in `data`, chapter math in `domain`, hooks and visual primitives in `presentation`, and other features consume it only through `integration`.
 - UI text and text formatting live in `languages/<locale>/` and are discovered automatically by the localization registry.
 
 No standalone backend is needed for this static portfolio. If server capabilities are added later, they should live in an independent `trusted-backend/functions/src` boundary rather than inside the frontend.

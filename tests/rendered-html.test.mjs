@@ -57,7 +57,7 @@ test("keeps features isolated behind integration surfaces", async () => {
     .map((entry) => entry.name)
     .sort();
 
-  assert.deepEqual(features, ["about", "contact", "hero", "immersive-scene", "project-detail", "projects", "theme"]);
+  assert.deepEqual(features, ["about", "cinematic-scroll", "contact", "hero", "project-detail", "projects", "theme"]);
 
   for (const feature of features) {
     const layers = (await readdir(new URL(`${feature}/`, featureRoot), { withFileTypes: true }))
@@ -99,20 +99,31 @@ test("keeps project motion sequential and lightweight", async () => {
   assert.match(hero, /href="#work"/);
   assert.match(hero, /href="#stack"/);
   assert.match(hero, /href="#contact"/);
-  assert.match(hero, /from "\.\.\/\.\.\/immersive-scene\/integration"/);
+  assert.match(hero, /from "\.\.\/\.\.\/cinematic-scroll\/integration"/);
 });
 
-test("renders the interactive 3D scene with performance and accessibility guards", async () => {
-  const scene = await readFile(
-    new URL("../frontend/src/features/immersive-scene/presentation/ImmersiveScene.tsx", import.meta.url),
+test("renders a scroll-only cinematic journey with motion accessibility guards", async () => {
+  const cinematicHero = await readFile(
+    new URL("../frontend/src/features/cinematic-scroll/presentation/useCinematicHero.ts", import.meta.url),
+    "utf8",
+  );
+  const horizontalJourney = await readFile(
+    new URL("../frontend/src/features/cinematic-scroll/presentation/useHorizontalJourney.ts", import.meta.url),
+    "utf8",
+  );
+  const hero = await readFile(
+    new URL("../frontend/src/features/hero/presentation/HeroSection.tsx", import.meta.url),
     "utf8",
   );
 
-  assert.match(scene, /requestAnimationFrame/);
-  assert.match(scene, /IntersectionObserver/);
-  assert.match(scene, /prefers-reduced-motion/);
-  assert.match(scene, /maxPixelRatio/);
-  assert.match(scene, /aria-hidden="true"/);
+  assert.match(cinematicHero, /requestAnimationFrame/);
+  assert.match(cinematicHero, /IntersectionObserver/);
+  assert.match(cinematicHero, /prefers-reduced-motion/);
+  assert.match(cinematicHero, /cinematicTimeline/);
+  assert.match(cinematicHero, /--tunnel-scale/);
+  assert.match(horizontalJourney, /--about-shift/);
+  assert.doesNotMatch(cinematicHero, /pointermove|PointerEvent/);
+  assert.match(hero, /CinematicLogo/);
 });
 
 test("keeps theme behavior isolated and project copy clear of the centered card", async () => {
