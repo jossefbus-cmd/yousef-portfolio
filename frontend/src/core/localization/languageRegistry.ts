@@ -9,6 +9,8 @@ export type TextFormatting = {
   heading_font_family: string;
   text_color: string;
   muted_text_color: string;
+  light_text_color: string;
+  light_muted_text_color: string;
   base_font_size: string;
   body_letter_spacing: string;
   heading_letter_spacing: string;
@@ -63,6 +65,8 @@ export const languageRegistry = {
         heading_font_family: "Tahoma, Arial, sans-serif",
         text_color: "#f8f8fc",
         muted_text_color: "#aeb8cf",
+        light_text_color: "#172033",
+        light_muted_text_color: "#5d6980",
         base_font_size: "16px",
         body_letter_spacing: "0",
         heading_letter_spacing: "-0.045em",

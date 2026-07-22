@@ -31,8 +31,10 @@ function applyFormatting(locale: string) {
   root.dir = formatting.direction;
   root.style.setProperty("--font-body", formatting.body_font_family);
   root.style.setProperty("--font-heading", formatting.heading_font_family);
-  root.style.setProperty("--text-color", formatting.text_color);
-  root.style.setProperty("--muted-text", formatting.muted_text_color);
+  root.style.setProperty("--dark-text-color", formatting.text_color);
+  root.style.setProperty("--dark-muted-text-color", formatting.muted_text_color);
+  root.style.setProperty("--light-text-color", formatting.light_text_color);
+  root.style.setProperty("--light-muted-text-color", formatting.light_muted_text_color);
   root.style.setProperty("--base-font-size", formatting.base_font_size);
   root.style.setProperty("--body-letter-spacing", formatting.body_letter_spacing);
   root.style.setProperty("--heading-letter-spacing", formatting.heading_letter_spacing);

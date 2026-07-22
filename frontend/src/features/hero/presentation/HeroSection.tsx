@@ -4,6 +4,7 @@ import { useRef, type PointerEvent } from "react";
 import { LanguageSwitcher } from "../../../core/localization/LanguageSwitcher";
 import { useLocalization } from "../../../core/localization/LocalizationProvider";
 import { BrandLogo } from "../../../core/ui/BrandLogo";
+import { ThemeSwitcher } from "../../theme/integration";
 import { heroStats } from "../data/heroStats";
 import { heroTechnologies } from "../data/heroTechnologies";
 
@@ -39,6 +40,7 @@ export function HeroSection() {
             <i aria-hidden="true" />
             {t("availability")}
           </span>
+          <ThemeSwitcher />
           <LanguageSwitcher label={t("language_switch_label")} />
         </div>
       </nav>

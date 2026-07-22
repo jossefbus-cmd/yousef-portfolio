@@ -4,6 +4,7 @@ import Link from "next/link";
 import { LanguageSwitcher } from "../../../core/localization/LanguageSwitcher";
 import { useLocalization } from "../../../core/localization/LocalizationProvider";
 import { BrandLogo } from "../../../core/ui/BrandLogo";
+import { ThemeSwitcher } from "../../theme/integration";
 import { detailSections } from "../data/detailSections";
 import { getProjectDetail } from "../integration/projectsBridge";
 import { DetailArtwork } from "./DetailArtwork";
@@ -33,7 +34,10 @@ export function ProjectDetailScreen({ slug }: { slug: string }) {
       <header className="detail-nav">
         <BrandLogo alt={homeText("brand_logo_alt")} compact />
         <Link href="/#work">← {t("back_to_work")}</Link>
-        <LanguageSwitcher label={homeText("language_switch_label")} />
+        <div className="detail-nav__actions">
+          <ThemeSwitcher />
+          <LanguageSwitcher label={homeText("language_switch_label")} />
+        </div>
       </header>
 
       <section className="detail-hero">

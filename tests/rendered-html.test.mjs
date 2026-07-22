@@ -57,7 +57,7 @@ test("keeps features isolated behind integration surfaces", async () => {
     .map((entry) => entry.name)
     .sort();
 
-  assert.deepEqual(features, ["about", "contact", "hero", "project-detail", "projects"]);
+  assert.deepEqual(features, ["about", "contact", "hero", "project-detail", "projects", "theme"]);
 
   for (const feature of features) {
     const layers = (await readdir(new URL(`${feature}/`, featureRoot), { withFileTypes: true }))
@@ -99,6 +99,26 @@ test("keeps project motion sequential and lightweight", async () => {
   assert.match(hero, /href="#work"/);
   assert.match(hero, /href="#stack"/);
   assert.match(hero, /href="#contact"/);
+});
+
+test("keeps theme behavior isolated and project copy clear of the centered card", async () => {
+  const layout = await readFile(new URL("../app/layout.tsx", import.meta.url), "utf8");
+  const themeProvider = await readFile(
+    new URL("../frontend/src/features/theme/presentation/ThemeProvider.tsx", import.meta.url),
+    "utf8",
+  );
+  const hero = await readFile(
+    new URL("../frontend/src/features/hero/presentation/HeroSection.tsx", import.meta.url),
+    "utf8",
+  );
+  const styles = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
+
+  assert.match(layout, /ThemeProvider/);
+  assert.match(themeProvider, /applyThemePreference/);
+  assert.match(themeProvider, /saveThemePreference/);
+  assert.match(hero, /from "\.\.\/\.\.\/theme\/integration"/);
+  assert.match(styles, /\[data-theme="light"\]/);
+  assert.match(styles, /max-width: min\(360px, 30vw\)/);
 });
 
 test("discovers language folders and keeps starter code removed", async () => {

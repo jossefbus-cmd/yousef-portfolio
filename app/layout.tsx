@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { LocalizationProvider } from "../frontend/src/core/localization/LocalizationProvider";
+import { ThemeProvider } from "../frontend/src/features/theme/integration";
 import enHome from "../languages/en/home.json";
 import "./globals.css";
 
@@ -38,9 +39,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" dir="ltr">
+    <html data-theme="dark" lang="en" dir="ltr" suppressHydrationWarning>
       <body>
-        <LocalizationProvider>{children}</LocalizationProvider>
+        <LocalizationProvider>
+          <ThemeProvider>{children}</ThemeProvider>
+        </LocalizationProvider>
       </body>
     </html>
   );
