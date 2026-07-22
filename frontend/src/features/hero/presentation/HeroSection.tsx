@@ -23,8 +23,8 @@ export function HeroSection() {
 
   return (
     <section className="hero" id="top" onPointerMove={handlePointerMove}>
-      <div className="hero-orb hero-orb--peach" aria-hidden="true" />
-      <div className="hero-orb hero-orb--blue" aria-hidden="true" />
+      <div className="hero-orb hero-orb--silver" aria-hidden="true" />
+      <div className="hero-orb hero-orb--navy" aria-hidden="true" />
 
       <nav className="site-nav" aria-label={t("nav_home")}>
         <BrandLogo alt={t("brand_logo_alt")} compact />

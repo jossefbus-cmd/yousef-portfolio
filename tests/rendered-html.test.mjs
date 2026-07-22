@@ -119,6 +119,9 @@ test("keeps theme behavior isolated and project copy clear of the centered card"
   assert.match(hero, /from "\.\.\/\.\.\/theme\/integration"/);
   assert.match(styles, /\[data-theme="light"\]/);
   assert.match(styles, /max-width: min\(360px, 30vw\)/);
+  assert.match(styles, /--logo-highlight/);
+  assert.match(styles, /--accent-primary/);
+  assert.doesNotMatch(styles, /--peach|--pink|#ff77a7|#ffae8c/);
 });
 
 test("discovers language folders and keeps starter code removed", async () => {
@@ -138,6 +141,7 @@ test("discovers language folders and keeps starter code removed", async () => {
   await assert.rejects(access(new URL("../app/_sites-preview/", import.meta.url)));
   await access(new URL("../public/yousef-portfolio.svg", import.meta.url));
   await access(new URL("../public/og.png", import.meta.url));
+  await access(new URL("../public/og-navy.png", import.meta.url));
   await access(new URL("../frontend/ARCHITECTURE.md", import.meta.url));
   await access(templateRoot);
 });

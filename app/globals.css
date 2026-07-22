@@ -7,10 +7,10 @@
   --surface: rgba(255, 255, 255, 0.075);
   --surface-strong: rgba(255, 255, 255, 0.115);
   --border: rgba(255, 255, 255, 0.16);
-  --peach: #ffae8c;
-  --pink: #ff77a7;
-  --blue: #7dc8ff;
-  --violet: #826bff;
+  --accent-primary: #eef8ff;
+  --accent-secondary: #62b0ff;
+  --accent-cool: #a8d4f4;
+  --accent-deep: #154d80;
   --dark-text-color: #f8f8fc;
   --dark-muted-text-color: #aeb8cf;
   --light-text-color: #172033;
@@ -24,31 +24,35 @@
   --heading-letter-spacing: -0.045em;
   --body-line-height: 1.85;
   --heading-line-height: 1.08;
-  --hero-background: radial-gradient(circle at 20% 20%, rgba(255, 119, 167, 0.12), transparent 28%), radial-gradient(circle at 80% 82%, rgba(125, 200, 255, 0.1), transparent 25%), linear-gradient(145deg, #07111f, #11182f 58%, #0a1021);
+  --hero-background: radial-gradient(circle at 18% 18%, rgba(98, 176, 255, 0.2), transparent 27%), radial-gradient(circle at 82% 78%, rgba(168, 212, 244, 0.11), transparent 28%), linear-gradient(145deg, #050b14, #10253a 56%, #071522);
   --grid-line: rgba(255, 255, 255, 0.026);
   --nav-background: rgba(8, 17, 32, 0.72);
   --panel-background: rgba(255, 255, 255, 0.075);
   --panel-border: rgba(255, 255, 255, 0.19);
   --panel-shadow: rgba(0, 0, 0, 0.38);
   --subtle-background: rgba(255, 255, 255, 0.045);
-  --about-background: radial-gradient(circle at 88% 10%, rgba(130, 107, 255, 0.12), transparent 30%), #040913;
-  --helix-background: radial-gradient(circle at 50% 40%, rgba(255, 119, 167, 0.09), transparent 30%), linear-gradient(180deg, #070c18, #0d1428 50%, #070c18);
+  --about-background: radial-gradient(circle at 88% 10%, rgba(98, 176, 255, 0.15), transparent 30%), #040a13;
+  --helix-background: radial-gradient(circle at 50% 40%, rgba(98, 176, 255, 0.14), transparent 31%), linear-gradient(180deg, #050b14, #102239 50%, #050b14);
   --helix-dot: rgba(255, 255, 255, 0.08);
   --project-card-background: linear-gradient(150deg, rgba(30, 39, 65, 0.97), rgba(11, 17, 34, 0.98));
   --project-card-back: linear-gradient(145deg, rgba(17, 25, 47, 0.98), rgba(8, 13, 26, 0.98));
   --project-art-background: linear-gradient(145deg, rgba(7, 12, 24, 0.85), rgba(22, 32, 59, 0.92));
   --project-device-background: rgba(9, 16, 32, 0.92);
   --technology-text: rgba(255, 255, 255, 0.64);
-  --contact-background: radial-gradient(circle at 55% 40%, rgba(255, 119, 167, 0.12), transparent 32%), #040913;
-  --detail-background: radial-gradient(circle at 15% 15%, rgba(255, 119, 167, 0.1), transparent 30%), linear-gradient(145deg, #07111f, #10172c);
+  --contact-background: radial-gradient(circle at 55% 40%, rgba(98, 176, 255, 0.16), transparent 32%), #040a13;
+  --detail-background: radial-gradient(circle at 15% 15%, rgba(98, 176, 255, 0.15), transparent 30%), linear-gradient(145deg, #050b14, #10243a);
   --story-background: #0a1222;
   --story-text: #f8f8fc;
   --story-muted: #aeb8cf;
   --story-border: rgba(255, 255, 255, 0.16);
-  --story-kicker: #ff8fb4;
+  --story-kicker: #7dbfff;
   --next-background: linear-gradient(135deg, #111a31, #07111f);
   --logo-filter: invert(1);
   --hero-logo-filter: invert(1) drop-shadow(0 24px 42px rgba(0, 0, 0, 0.36));
+  --button-primary-text: #07111f;
+  --status-color: #80c2ff;
+  --logo-highlight: linear-gradient(118deg, transparent 12%, rgba(98, 176, 255, 0.22) 48%, transparent 84%);
+  --logo-halo: radial-gradient(ellipse, rgba(98, 176, 255, 0.3), rgba(30, 99, 153, 0.16) 46%, transparent 72%);
 }
 
 [data-theme="light"] {
@@ -58,37 +62,41 @@
   --surface: rgba(255, 255, 255, 0.72);
   --surface-strong: rgba(255, 255, 255, 0.9);
   --border: rgba(24, 36, 58, 0.17);
-  --peach: #c95f48;
-  --pink: #c14f7d;
-  --blue: #367fae;
-  --violet: #6754ca;
+  --accent-primary: #153a5d;
+  --accent-secondary: #2b85d3;
+  --accent-cool: #75b6e8;
+  --accent-deep: #0b2845;
   --text-color: var(--light-text-color);
   --muted-text: var(--light-muted-text-color);
-  --hero-background: radial-gradient(circle at 20% 20%, rgba(255, 138, 175, 0.16), transparent 28%), radial-gradient(circle at 80% 82%, rgba(92, 171, 224, 0.14), transparent 25%), linear-gradient(145deg, #fbfdff, #eef3fb 58%, #f7f1f6);
+  --hero-background: radial-gradient(circle at 18% 18%, rgba(43, 133, 211, 0.16), transparent 27%), radial-gradient(circle at 82% 78%, rgba(117, 182, 232, 0.18), transparent 28%), linear-gradient(145deg, #ffffff, #edf7ff 58%, #dcebf7);
   --grid-line: rgba(23, 32, 51, 0.045);
   --nav-background: rgba(255, 255, 255, 0.8);
   --panel-background: rgba(255, 255, 255, 0.72);
   --panel-border: rgba(24, 36, 58, 0.16);
   --panel-shadow: rgba(51, 67, 95, 0.17);
   --subtle-background: rgba(24, 36, 58, 0.05);
-  --about-background: radial-gradient(circle at 88% 10%, rgba(103, 84, 202, 0.13), transparent 30%), #f4f7fb;
-  --helix-background: radial-gradient(circle at 50% 40%, rgba(193, 79, 125, 0.11), transparent 31%), linear-gradient(180deg, #f8fafc, #e9eff8 50%, #f8fafc);
+  --about-background: radial-gradient(circle at 88% 10%, rgba(43, 133, 211, 0.14), transparent 30%), #f4f9fd;
+  --helix-background: radial-gradient(circle at 50% 40%, rgba(43, 133, 211, 0.13), transparent 31%), linear-gradient(180deg, #f9fcff, #e1edf7 50%, #f9fcff);
   --helix-dot: rgba(23, 32, 51, 0.1);
   --project-card-background: linear-gradient(150deg, rgba(255, 255, 255, 0.98), rgba(229, 236, 247, 0.98));
   --project-card-back: linear-gradient(145deg, rgba(250, 252, 255, 0.98), rgba(226, 234, 246, 0.98));
   --project-art-background: linear-gradient(145deg, rgba(234, 240, 249, 0.98), rgba(216, 226, 241, 0.98));
   --project-device-background: rgba(251, 253, 255, 0.94);
   --technology-text: rgba(37, 49, 72, 0.72);
-  --contact-background: radial-gradient(circle at 55% 40%, rgba(193, 79, 125, 0.13), transparent 32%), #edf2f8;
-  --detail-background: radial-gradient(circle at 15% 15%, rgba(193, 79, 125, 0.12), transparent 30%), linear-gradient(145deg, #f8fafc, #e7edf7);
-  --story-background: #fffaf4;
+  --contact-background: radial-gradient(circle at 55% 40%, rgba(43, 133, 211, 0.15), transparent 32%), #eef7fd;
+  --detail-background: radial-gradient(circle at 15% 15%, rgba(43, 133, 211, 0.14), transparent 30%), linear-gradient(145deg, #fbfdff, #dfeef9);
+  --story-background: #f7f9fc;
   --story-text: #172033;
   --story-muted: #596375;
   --story-border: rgba(23, 32, 51, 0.2);
-  --story-kicker: #b94067;
+  --story-kicker: #236da9;
   --next-background: linear-gradient(135deg, #e7edf7, #dbe4f1);
   --logo-filter: none;
   --hero-logo-filter: drop-shadow(0 24px 42px rgba(51, 67, 95, 0.2));
+  --button-primary-text: #ffffff;
+  --status-color: #2b85d3;
+  --logo-highlight: linear-gradient(118deg, transparent 12%, rgba(43, 133, 211, 0.15) 48%, transparent 84%);
+  --logo-halo: radial-gradient(ellipse, rgba(43, 133, 211, 0.22), rgba(176, 218, 247, 0.3) 48%, transparent 72%);
 }
 
 * {
@@ -121,7 +129,7 @@ body {
 }
 
 body::selection {
-  background: var(--pink);
+  background: var(--accent-secondary);
   color: var(--background-deep);
 }
 
@@ -141,7 +149,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--peach);
+  outline: 2px solid var(--accent-secondary);
   outline-offset: 5px;
 }
 
@@ -179,10 +187,10 @@ h3 {
 }
 
 .button--primary {
-  background: linear-gradient(120deg, #ffd0bb, #ff89b3);
+  background: linear-gradient(120deg, var(--accent-primary), var(--accent-secondary));
   border-color: transparent;
-  box-shadow: 0 18px 48px rgba(255, 119, 167, 0.2);
-  color: #111827;
+  box-shadow: 0 18px 48px rgba(53, 75, 99, 0.24);
+  color: var(--button-primary-text);
 }
 
 .button--glass {
@@ -199,7 +207,7 @@ h3 {
 
 .section-kicker,
 .eyebrow {
-  color: var(--peach);
+  color: var(--accent-secondary);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -329,18 +337,18 @@ h3 {
   position: absolute;
 }
 
-.hero-orb--peach {
+.hero-orb--silver {
   animation: orb-drift 9s ease-in-out infinite;
-  background: linear-gradient(145deg, var(--peach), var(--pink));
+  background: linear-gradient(145deg, var(--accent-primary), var(--accent-secondary));
   height: 320px;
   inset-inline-start: -145px;
   top: -165px;
   width: 320px;
 }
 
-.hero-orb--blue {
+.hero-orb--navy {
   animation: orb-drift 11s ease-in-out -2s infinite reverse;
-  background: linear-gradient(145deg, var(--blue), var(--violet));
+  background: linear-gradient(145deg, var(--accent-cool), var(--accent-deep));
   bottom: -135px;
   height: 280px;
   inset-inline-end: -90px;
@@ -383,7 +391,7 @@ h3 {
 }
 
 .site-nav__links a i {
-  color: rgba(255, 174, 140, 0.75);
+  color: var(--accent-secondary);
   font-family: monospace;
   font-size: 0.54rem;
   font-style: normal;
@@ -412,9 +420,9 @@ h3 {
 }
 
 .availability-pill i {
-  background: #8affb4;
+  background: var(--status-color);
   border-radius: 50%;
-  box-shadow: 0 0 14px #8affb4;
+  box-shadow: 0 0 14px var(--status-color);
   height: 7px;
   width: 7px;
 }
@@ -444,7 +452,7 @@ h3 {
 }
 
 .hero__copy h1 span {
-  background: linear-gradient(90deg, var(--peach), var(--pink));
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
   -webkit-background-clip: text;
   color: transparent;
   display: block;
@@ -515,7 +523,7 @@ h3 {
 }
 
 .hero-scene__halo {
-  background: radial-gradient(circle, rgba(255, 119, 167, 0.38), rgba(125, 200, 255, 0.12) 45%, transparent 70%);
+  background: var(--logo-halo);
   border-radius: 50%;
   filter: blur(10px);
   height: 470px;
@@ -540,11 +548,10 @@ h3 {
 }
 
 .hero-scene__logo-shell::before {
-  background: linear-gradient(140deg, rgba(255, 174, 140, 0.75), rgba(255, 119, 167, 0.55), rgba(125, 200, 255, 0.38));
-  border-radius: 46% 54% 62% 38% / 44% 35% 65% 56%;
+  background: var(--logo-highlight);
   content: "";
-  filter: blur(0.5px);
-  inset: 5% 7%;
+  filter: blur(14px);
+  inset: 10% -6%;
   position: absolute;
   transform: translateZ(-30px) rotate(-7deg);
 }
@@ -553,8 +560,8 @@ h3 {
   display: block;
   filter: var(--hero-logo-filter);
   height: auto;
-  mix-blend-mode: screen;
-  opacity: 0.92;
+  mix-blend-mode: normal;
+  opacity: 0.96;
   position: relative;
   transform: translateZ(44px);
   width: 100%;
@@ -584,14 +591,14 @@ h3 {
 }
 
 .window-dots i {
-  background: var(--pink);
+  background: var(--accent-deep);
   border-radius: 50%;
   height: 9px;
   width: 9px;
 }
 
-.window-dots i:nth-child(2) { background: #ffd17d; }
-.window-dots i:nth-child(3) { background: #84f0ab; }
+.window-dots i:nth-child(2) { background: var(--accent-secondary); }
+.window-dots i:nth-child(3) { background: var(--accent-cool); }
 
 .code-lines {
   margin-top: 29px;
@@ -605,8 +612,8 @@ h3 {
   margin: 12px 0;
 }
 
-.code-lines i:nth-child(2) { background: rgba(255, 174, 140, 0.4); width: 73%; }
-.code-lines i:nth-child(3) { background: rgba(125, 200, 255, 0.4); width: 48%; }
+.code-lines i:nth-child(2) { background: rgba(155, 172, 191, 0.48); width: 73%; }
+.code-lines i:nth-child(3) { background: rgba(76, 101, 128, 0.48); width: 48%; }
 .code-lines i:nth-child(4) { width: 82%; }
 .code-lines i:nth-child(5) { width: 61%; }
 
@@ -651,9 +658,9 @@ h3 {
 }
 
 .phone-glass__screen::before {
-  background: linear-gradient(145deg, var(--peach), var(--pink));
+  background: linear-gradient(145deg, var(--accent-cool), var(--accent-deep));
   border-radius: 20px;
-  box-shadow: 0 20px 40px rgba(255, 119, 167, 0.25);
+  box-shadow: 0 20px 40px rgba(36, 59, 84, 0.28);
   content: "";
   display: block;
   height: 130px;
@@ -887,8 +894,8 @@ h3 {
 }
 
 .helix-axis::before {
-  background: linear-gradient(transparent, rgba(255, 174, 140, 0.6), rgba(125, 200, 255, 0.5), transparent);
-  box-shadow: 0 0 35px rgba(255, 119, 167, 0.45);
+  background: linear-gradient(transparent, rgba(210, 221, 232, 0.7), rgba(66, 92, 119, 0.65), transparent);
+  box-shadow: 0 0 35px rgba(70, 96, 123, 0.38);
   content: "";
   inset: 0;
   position: absolute;
@@ -896,7 +903,7 @@ h3 {
 
 .helix-axis i {
   animation: axis-pulse 3s ease-in-out infinite;
-  background: var(--peach);
+  background: var(--accent-primary);
   border-radius: 50%;
   height: 10px;
   left: -4px;
@@ -905,8 +912,8 @@ h3 {
   width: 10px;
 }
 
-.helix-axis i:nth-child(2) { animation-delay: -1s; background: var(--pink); top: 50%; }
-.helix-axis i:nth-child(3) { animation-delay: -2s; background: var(--blue); top: 75%; }
+.helix-axis i:nth-child(2) { animation-delay: -1s; background: var(--accent-secondary); top: 50%; }
+.helix-axis i:nth-child(3) { animation-delay: -2s; background: var(--accent-cool); top: 75%; }
 
 .project-card {
   height: 455px;
@@ -1168,7 +1175,7 @@ h3 {
 }
 
 .helix-status > div span {
-  background: linear-gradient(90deg, var(--peach), var(--pink));
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
   display: block;
   height: 100%;
   transform: scaleX(0);
@@ -1202,7 +1209,7 @@ h3 {
 }
 
 .contact-section__orb {
-  background: linear-gradient(145deg, var(--peach), var(--pink));
+  background: linear-gradient(145deg, var(--accent-cool), var(--accent-deep));
   border-radius: 44% 56% 69% 31% / 41% 38% 62% 59%;
   filter: blur(2px);
   height: min(46vw, 620px);
@@ -1254,7 +1261,7 @@ h3 {
 }
 
 .contact-section__links a:hover {
-  color: var(--peach);
+  color: var(--accent-secondary);
   padding-inline: 12px;
 }
 
@@ -1312,7 +1319,7 @@ h3 {
 }
 
 .detail-hero__copy > strong {
-  color: var(--peach);
+  color: var(--accent-secondary);
   display: block;
   font-size: 0.88rem;
   margin-bottom: 28px;
@@ -1492,7 +1499,7 @@ h3 {
 }
 
 .next-project::before {
-  background: radial-gradient(circle, var(--pink), transparent 68%);
+  background: radial-gradient(circle, var(--accent-cool), transparent 68%);
   content: "";
   filter: blur(40px);
   height: 320px;
@@ -1502,13 +1509,13 @@ h3 {
   width: 320px;
 }
 
-.next-project > span { color: var(--peach); font-size: 0.75rem; position: relative; }
+.next-project > span { color: var(--accent-secondary); font-size: 0.75rem; position: relative; }
 .next-project strong { font-size: clamp(4rem, 10vw, 12rem); line-height: 1; position: relative; }
 .next-project i { border-top: 1px solid var(--border); font-size: 0.8rem; font-style: normal; margin-top: 45px; padding-top: 18px; position: relative; }
 
 .missing-project {
   align-items: center;
-  background: radial-gradient(circle at 50% 50%, rgba(255, 119, 167, 0.13), transparent 40%), var(--background-deep);
+  background: radial-gradient(circle at 50% 50%, rgba(96, 120, 144, 0.16), transparent 40%), var(--background-deep);
   display: grid;
   min-height: 100svh;
   padding: 40px clamp(20px, 7vw, 120px);
