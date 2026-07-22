@@ -75,7 +75,7 @@ test("keeps project motion sequential and lightweight", async () => {
   assert.match(helix, /targetPosition/);
   assert.match(helix, /1 - Math\.exp\(-deltaTime \/ smoothingTime\)/);
   assert.match(helix, /distance <= visibleRange/);
-  assert.match(helix, /card\.style\.pointerEvents = isVisible \? "auto" : "none"/);
+  assert.match(helix, /const smoothingTime = prefersReducedMotion \? 28 : 52/);
   assert.doesNotMatch(helix, /chapterProgress|limitedDelta \* 150/);
   assert.doesNotMatch(helix, /style\.filter/);
   assert.match(hero, /href="#top"/);

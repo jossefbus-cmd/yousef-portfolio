@@ -26,7 +26,7 @@ export function ProjectsHelix() {
     let previousTime = performance.now();
     let initialized = false;
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const visibleRange = 1.7;
+    const visibleRange = 1.72;
 
     const measure = () => {
       const section = sectionRef.current;
@@ -85,7 +85,6 @@ export function ProjectsHelix() {
         const visibility = isVisible ? "true" : "false";
         if (card.dataset.visible !== visibility) {
           card.dataset.visible = visibility;
-          card.style.pointerEvents = isVisible ? "auto" : "none";
           card.tabIndex = isVisible ? 0 : -1;
         }
 
@@ -107,7 +106,7 @@ export function ProjectsHelix() {
     const animate = (time: number) => {
       const deltaTime = Math.min(48, Math.max(1, time - previousTime));
       previousTime = time;
-      const smoothingTime = prefersReducedMotion ? 35 : 105;
+      const smoothingTime = prefersReducedMotion ? 28 : 52;
       const damping = 1 - Math.exp(-deltaTime / smoothingTime);
       currentPosition += (targetPosition - currentPosition) * damping;
 
