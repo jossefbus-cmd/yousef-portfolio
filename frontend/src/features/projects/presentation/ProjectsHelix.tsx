@@ -19,6 +19,22 @@ export function ProjectsHelix() {
 
   useEffect(() => {
     let frame = 0;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const smoothStep = (value: number) => value * value * (3 - 2 * value);
+
+    const getTimelinePosition = (progress: number) => {
+      const rawChapter = Math.min(projects.length - 0.0001, progress * projects.length);
+      const chapter = Math.floor(rawChapter);
+      const chapterProgress = rawChapter - chapter;
+
+      if (chapter >= projects.length - 1) return projects.length - 1;
+      if (chapterProgress <= 0.22) return chapter;
+      if (chapterProgress >= 0.78) return chapter + 1;
+
+      const transition = (chapterProgress - 0.22) / 0.56;
+      return chapter + smoothStep(transition);
+    };
 
     const update = () => {
       frame = 0;
@@ -28,33 +44,33 @@ export function ProjectsHelix() {
       const bounds = section.getBoundingClientRect();
       const travel = Math.max(1, section.offsetHeight - window.innerHeight);
       const progress = Math.min(1, Math.max(0, -bounds.top / travel));
-      const radius = Math.min(430, Math.max(150, window.innerWidth * 0.27));
-      const verticalTravel = Math.min(850, window.innerHeight * 1.04);
-      let closestIndex = 0;
-      let closestDepth = Number.NEGATIVE_INFINITY;
+      const timelinePosition = getTimelinePosition(progress);
+      const closestIndex = Math.round(timelinePosition);
+      const radius = Math.min(360, Math.max(130, window.innerWidth * 0.23));
+      const verticalSpacing = Math.min(330, Math.max(210, window.innerHeight * 0.3));
 
       cardRefs.current.forEach((card, index) => {
         const inner = innerRefs.current[index];
         if (!card || !inner) return;
 
-        const phase = progress * Math.PI * 3.8 + index * ((Math.PI * 2) / projects.length);
-        const x = Math.sin(phase) * radius;
-        const z = Math.cos(phase) * radius;
-        const y = (0.5 - progress) * verticalTravel * 1.55 + (index - 1.5) * 150;
-        const depth = (z + radius) / (radius * 2);
-        const scale = 0.68 + depth * 0.36;
-        const flip = progress * 760 + index * 92;
+        const delta = index - timelinePosition;
+        const limitedDelta = Math.max(-1.65, Math.min(1.65, delta));
+        const angle = limitedDelta * Math.PI * 0.68;
+        const distance = Math.abs(delta);
+        const x = prefersReducedMotion ? 0 : Math.sin(angle) * radius;
+        const y = limitedDelta * verticalSpacing;
+        const z = prefersReducedMotion ? -distance * 80 : (Math.cos(angle) - 1) * 290;
+        const scale = Math.max(0.7, 1 - distance * 0.17);
+        const opacity = Math.max(0, 1 - Math.max(0, distance - 0.15) * 0.62);
+        const flip = prefersReducedMotion ? 0 : limitedDelta * 150;
+        const isInteractive = distance < 0.48;
 
         card.style.transform = `translate3d(-50%, -50%, ${z}px) translate3d(${x}px, ${y}px, 0) scale(${scale})`;
-        card.style.opacity = `${0.24 + depth * 0.76}`;
-        card.style.zIndex = `${Math.round(depth * 100)}`;
-        card.style.filter = `saturate(${0.58 + depth * 0.62}) blur(${(1 - depth) * 1.1}px)`;
+        card.style.opacity = `${opacity}`;
+        card.style.zIndex = `${100 - Math.round(distance * 20)}`;
+        card.style.pointerEvents = isInteractive ? "auto" : "none";
+        card.tabIndex = isInteractive ? 0 : -1;
         inner.style.transform = `rotateY(${flip}deg)`;
-
-        if (z > closestDepth) {
-          closestDepth = z;
-          closestIndex = index;
-        }
       });
 
       if (progressRef.current) {

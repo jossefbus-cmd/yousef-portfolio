@@ -78,6 +78,27 @@ test("keeps features isolated behind integration surfaces", async () => {
   assert.doesNotMatch(detailPresentation, /features\/projects|\.\.\/\.\.\/projects/);
 });
 
+test("keeps project motion sequential and lightweight", async () => {
+  const helix = await readFile(
+    new URL("../frontend/src/features/projects/presentation/ProjectsHelix.tsx", import.meta.url),
+    "utf8",
+  );
+  const hero = await readFile(
+    new URL("../frontend/src/features/hero/presentation/HeroSection.tsx", import.meta.url),
+    "utf8",
+  );
+
+  assert.match(helix, /getTimelinePosition/);
+  assert.match(helix, /chapterProgress <= 0\.22/);
+  assert.match(helix, /limitedDelta \* 150/);
+  assert.doesNotMatch(helix, /style\.filter/);
+  assert.match(hero, /href="#top"/);
+  assert.match(hero, /href="#about"/);
+  assert.match(hero, /href="#work"/);
+  assert.match(hero, /href="#stack"/);
+  assert.match(hero, /href="#contact"/);
+});
+
 test("discovers language folders and keeps starter code removed", async () => {
   const registry = await readFile(
     new URL("../frontend/src/core/localization/languageRegistry.ts", import.meta.url),

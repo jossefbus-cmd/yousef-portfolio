@@ -26,13 +26,14 @@ export function HeroSection() {
       <div className="hero-orb hero-orb--peach" aria-hidden="true" />
       <div className="hero-orb hero-orb--blue" aria-hidden="true" />
 
-      <nav className="site-nav" aria-label={t("nav_about")}>
+      <nav className="site-nav" aria-label={t("nav_home")}>
         <BrandLogo alt={t("brand_logo_alt")} compact />
         <div className="site-nav__links">
-          <a href="#about">{t("nav_about")}</a>
-          <a href="#work">{t("nav_work")}</a>
-          <a href="#stack">{t("nav_stack")}</a>
-          <a href="#contact">{t("nav_contact")}</a>
+          <a href="#top"><i>01</i>{t("nav_home")}</a>
+          <a href="#about"><i>02</i>{t("nav_about")}</a>
+          <a href="#work"><i>03</i>{t("nav_work")}</a>
+          <a href="#stack"><i>04</i>{t("nav_stack")}</a>
+          <a href="#contact"><i>05</i>{t("nav_contact")}</a>
         </div>
         <div className="site-nav__actions">
           <span className="availability-pill">
