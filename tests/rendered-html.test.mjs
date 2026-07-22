@@ -115,17 +115,24 @@ test("renders a scroll-only cinematic journey with motion accessibility guards",
     new URL("../frontend/src/features/hero/presentation/HeroSection.tsx", import.meta.url),
     "utf8",
   );
+  const codedLogo = await readFile(
+    new URL("../frontend/src/features/cinematic-scroll/presentation/CinematicLogo.tsx", import.meta.url),
+    "utf8",
+  );
 
   assert.match(cinematicHero, /requestAnimationFrame/);
   assert.match(cinematicHero, /IntersectionObserver/);
   assert.match(cinematicHero, /prefers-reduced-motion/);
   assert.match(cinematicHero, /cinematicTimeline/);
-  assert.match(cinematicHero, /--camera-scale/);
+  assert.match(cinematicHero, /--camera-z/);
   assert.match(cinematicHero, /getPointAtLength/);
+  assert.match(cinematicHero, /cinematicDirectionProfiles/);
   assert.match(horizontalJourney, /--about-shift/);
   assert.doesNotMatch(cinematicHero, /pointermove|PointerEvent/);
   assert.match(hero, /CinematicLogo/);
   assert.doesNotMatch(hero, /code-glass|phone-glass|scene-chip/);
+  assert.match(codedLogo, /codedLogoStrokes/);
+  assert.doesNotMatch(codedLogo, /yousef-portfolio\.svg|fetch\(/);
 });
 
 test("keeps theme behavior isolated and project copy clear of the centered card", async () => {

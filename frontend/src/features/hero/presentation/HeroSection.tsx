@@ -2,7 +2,6 @@
 
 import { LanguageSwitcher } from "../../../core/localization/LanguageSwitcher";
 import { useLocalization } from "../../../core/localization/LocalizationProvider";
-import { BrandLogo } from "../../../core/ui/BrandLogo";
 import { CinematicLogo, useCinematicHero } from "../../cinematic-scroll/integration";
 import { ThemeSwitcher } from "../../theme/integration";
 import { heroStats } from "../data/heroStats";
@@ -15,7 +14,7 @@ export function HeroSection() {
   return (
     <section className="hero hero--cinematic-film" id="top" ref={sectionRef}>
       <nav className="site-nav film-nav" aria-label={t("nav_home")}>
-        <BrandLogo alt={t("brand_logo_alt")} compact />
+        <a className="film-wordmark" href="#top" aria-label={t("nav_home")}>YOUSEF</a>
         <div className="site-nav__links">
           <a href="#top"><i>01</i>{t("nav_home")}</a>
           <a href="#about"><i>02</i>{t("nav_about")}</a>
@@ -99,7 +98,7 @@ export function HeroSection() {
 
         <div className="film-progress" aria-hidden="true">
           <span />
-          <i>SCROLL / DIRECTED BY YOUSEF</i>
+          <i>{t("film_scroll_credit")}</i>
         </div>
         <div className="film-flash" aria-hidden="true" />
       </div>

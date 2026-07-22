@@ -2145,7 +2145,10 @@ h3 {
   --spark-opacity: 1;
   --camera-x: 0vw;
   --camera-y: 0vh;
-  --camera-scale: 4.8;
+  --camera-z: 640px;
+  --camera-rotate-x: 0deg;
+  --camera-rotate-y: 0deg;
+  --camera-rotate-z: 0deg;
   --logo-scene-x: 0vw;
   --logo-scene-y: 0vh;
   --logo-scene-scale: 1;
@@ -2153,6 +2156,7 @@ h3 {
   --title-opacity: 0;
   --title-x: 0vw;
   --title-y: 0vh;
+  --title-exit-x: 0vw;
   --stack-opacity: 0;
   --stack-camera-z: -1150px;
   --stack-camera-x: 32vw;
@@ -2178,6 +2182,15 @@ h3 {
 
 .hero--cinematic-film .film-nav {
   opacity: var(--nav-opacity);
+}
+
+.film-wordmark {
+  direction: ltr;
+  font-family: Arial, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0.28em;
+  padding-inline-start: 4px;
 }
 
 .film-stage {
@@ -2262,87 +2275,69 @@ h3 {
   display: flex;
   height: 100%;
   justify-content: center;
-  transform: translate3d(var(--camera-x), var(--camera-y), 0) scale(var(--camera-scale));
+  transform: translate3d(var(--camera-x), var(--camera-y), var(--camera-z)) rotateX(var(--camera-rotate-x)) rotateY(var(--camera-rotate-y)) rotateZ(var(--camera-rotate-z));
   transform-origin: 50% 50%;
   transform-style: preserve-3d;
   will-change: transform;
 }
 
-.drawn-logo {
+.coded-logo {
   aspect-ratio: 969 / 662;
   margin: 0;
   position: relative;
   width: min(760px, 68vw);
 }
 
-.drawn-logo svg {
+.coded-logo svg {
   display: block;
   height: 100%;
   overflow: visible;
   width: 100%;
 }
 
-.drawn-logo path {
+.coded-logo path {
   vector-effect: non-scaling-stroke;
 }
 
-.drawn-logo__echo {
+.coded-logo__stroke {
   fill: none;
-  opacity: 0.1;
-  stroke: currentColor;
-  stroke-dasharray: 0.003 0.012;
-  stroke-width: 1.4;
-}
-
-.drawn-logo__ink {
-  fill: none;
-  filter: url(#ink-glow);
+  filter: url(#coded-ink-glow);
   stroke: #72c2ff;
   stroke-dasharray: 1;
-  stroke-dashoffset: calc(1 - var(--ink-progress));
+  stroke-dashoffset: 1;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 3.2;
 }
 
-[data-theme="light"] .drawn-logo__ink {
+[data-theme="light"] .coded-logo__stroke {
   stroke: #0a5f9e;
 }
 
-.drawn-logo__fill {
+.coded-logo__stroke--outline { stroke-width: 4.5; }
+.coded-logo__stroke--brain { stroke-width: 3.2; opacity: 0.92; }
+.coded-logo__stroke--tree { stroke: #c8e8ff; stroke-width: 4; }
+.coded-logo__stroke--detail { stroke-width: 2.4; opacity: 0.8; }
+
+[data-theme="light"] .coded-logo__stroke--tree { stroke: #163e5d; }
+
+.coded-logo__fill {
   fill: currentColor;
   opacity: var(--logo-fill-opacity);
 }
 
-.drawn-logo__spark-halo {
-  fill: rgba(114, 194, 255, 0.2);
-  filter: url(#ink-glow);
+.coded-logo__spark-halo {
+  fill: url(#coded-spark);
+  filter: url(#coded-ink-glow);
   opacity: var(--spark-opacity);
 }
 
-.drawn-logo__spark {
+.coded-logo__spark {
   fill: #f8fdff;
-  filter: url(#ink-glow);
+  filter: url(#coded-ink-glow);
   opacity: var(--spark-opacity);
   stroke: #72c2ff;
   stroke-width: 3;
-}
-
-.drawn-logo__caption {
-  bottom: -20px;
-  color: rgba(205, 229, 247, 0.52);
-  direction: ltr;
-  font-family: monospace;
-  font-size: 0.58rem;
-  left: 50%;
-  letter-spacing: 0.3em;
-  position: absolute;
-  transform: translateX(-50%);
-  white-space: nowrap;
-}
-
-[data-theme="light"] .drawn-logo__caption {
-  color: rgba(8, 40, 67, 0.52);
 }
 
 .film-title {
@@ -2350,7 +2345,7 @@ h3 {
   opacity: var(--title-opacity);
   position: absolute;
   top: 50%;
-  transform: translate3d(var(--title-x), calc(-50% + var(--title-y)), 280px);
+  transform: translate3d(calc(var(--title-x) + var(--title-exit-x)), calc(-50% + var(--title-y)), 280px);
   width: min(680px, 45vw);
   will-change: opacity, transform;
   z-index: 36;
@@ -2628,7 +2623,7 @@ h3 {
 
 @media (max-width: 800px) {
   .hero.hero--cinematic-film { height: 610svh; padding: 0; }
-  .drawn-logo { width: min(760px, 88vw); }
+  .coded-logo { width: min(760px, 88vw); }
   .film-title,
   [dir="rtl"] .film-title {
     background: linear-gradient(90deg, rgba(3, 9, 16, 0.9), rgba(3, 9, 16, 0.62), transparent);
@@ -2666,8 +2661,8 @@ h3 {
   .film-stage { min-height: 100svh; position: relative; }
   .film-logo-object { opacity: 0.3; transform: translateX(28vw) scale(0.55); }
   .film-camera { transform: none; }
-  .drawn-logo__ink { stroke-dashoffset: 0; }
-  .drawn-logo__fill { opacity: 1; }
+  .coded-logo__stroke { stroke-dashoffset: 0; }
+  .coded-logo__fill { opacity: 1; }
   .film-title { opacity: 1; transform: translateY(-50%); }
   .film-stack,
   .film-statement,

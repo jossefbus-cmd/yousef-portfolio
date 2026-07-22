@@ -1,53 +1,41 @@
-"use client";
-
-import { useEffect, useState } from "react";
+import { codedLogoFillPath, codedLogoStrokes } from "../data/codedLogoPaths";
 
 type CinematicLogoProps = {
   alt: string;
 };
 
 export function CinematicLogo({ alt }: CinematicLogoProps) {
-  const [pathData, setPathData] = useState("");
-
-  useEffect(() => {
-    let active = true;
-
-    fetch("/yousef-portfolio.svg")
-      .then((response) => response.text())
-      .then((source) => {
-        if (!active) return;
-        const documentNode = new DOMParser().parseFromString(source, "image/svg+xml");
-        setPathData(documentNode.querySelector("path")?.getAttribute("d") ?? "");
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
   return (
-    <figure className="drawn-logo" role="img" aria-label={alt}>
-      <svg viewBox="0 0 969 662" aria-hidden="true">
+    <figure className="coded-logo" role="img" aria-label={alt}>
+      <svg viewBox="0 0 1000 700" aria-hidden="true">
         <defs>
-          <filter id="ink-glow" x="-25%" y="-25%" width="150%" height="150%">
-            <feGaussianBlur stdDeviation="7" result="blur" />
+          <filter id="coded-ink-glow" x="-35%" y="-35%" width="170%" height="170%">
+            <feGaussianBlur stdDeviation="6" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
+          <radialGradient id="coded-spark" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stopColor="#ffffff" />
+            <stop offset="0.34" stopColor="#9bd6ff" />
+            <stop offset="1" stopColor="#2b85d3" stopOpacity="0" />
+          </radialGradient>
         </defs>
-        <g transform="matrix(1,0,0,1,-258.746806,-156.74182)">
-          <g transform="matrix(0.704196,0,0,0.704196,207.51878,121.489773)">
-            <path className="drawn-logo__echo" d={pathData} pathLength="1" />
-            <path className="drawn-logo__ink" d={pathData} pathLength="1" />
-            <path className="drawn-logo__fill" d={pathData} />
-            <circle className="drawn-logo__spark-halo" r="22" />
-            <circle className="drawn-logo__spark" r="7" />
-          </g>
-        </g>
+
+        <path className="coded-logo__fill" d={codedLogoFillPath} />
+        {codedLogoStrokes.map((stroke, index) => (
+          <path
+            className={`coded-logo__stroke coded-logo__stroke--${stroke.kind}`}
+            d={stroke.d}
+            data-segment={index}
+            key={`${stroke.kind}-${index}`}
+            pathLength="1"
+          />
+        ))}
+        <circle className="coded-logo__spark-halo" r="34" />
+        <circle className="coded-logo__spark" r="8" />
       </svg>
-      <span className="drawn-logo__caption" aria-hidden="true">YOUSEF / CREATIVE DEVELOPER</span>
     </figure>
   );
 }
