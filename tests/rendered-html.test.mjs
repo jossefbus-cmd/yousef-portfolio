@@ -134,6 +134,8 @@ test("keeps theme behavior isolated and project copy clear of the centered card"
   assert.match(styles, /\[data-theme="light"\]/);
   assert.match(styles, /max-width: min\(360px, 30vw\)/);
   assert.match(styles, /--logo-highlight/);
+  assert.match(styles, /--phone-shell-background/);
+  assert.match(styles, /inset: 50% auto auto 36%/);
   assert.match(styles, /--accent-primary/);
   assert.doesNotMatch(styles, /--peach|--pink|#ff77a7|#ffae8c/);
 });
