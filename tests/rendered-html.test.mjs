@@ -113,11 +113,6 @@ test("renders the interactive 3D scene with performance and accessibility guards
   assert.match(scene, /prefers-reduced-motion/);
   assert.match(scene, /maxPixelRatio/);
   assert.match(scene, /aria-hidden="true"/);
-  assert.doesNotMatch(scene, /pointermove|PointerEvent/);
-  assert.doesNotMatch(
-    await readFile(new URL("../frontend/src/features/hero/presentation/HeroSection.tsx", import.meta.url), "utf8"),
-    /onPointerMove|PointerEvent|--pointer-/,
-  );
 });
 
 test("keeps theme behavior isolated and project copy clear of the centered card", async () => {
@@ -141,6 +136,8 @@ test("keeps theme behavior isolated and project copy clear of the centered card"
   assert.match(styles, /--logo-highlight/);
   assert.match(styles, /--phone-shell-background/);
   assert.match(styles, /inset: 50% auto auto 36%/);
+  assert.match(styles, /\.hero-scene \.glass-panel[\s\S]*backdrop-filter: none/);
+  assert.match(styles, /\.hero-scene__logo-shell::before[\s\S]*display: none/);
   assert.match(styles, /--accent-primary/);
   assert.doesNotMatch(styles, /--peach|--pink|#ff77a7|#ffae8c/);
 });

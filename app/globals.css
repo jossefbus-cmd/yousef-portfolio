@@ -530,7 +530,10 @@ h3 {
 }
 
 .hero-scene {
+  --pointer-x: 0;
+  --pointer-y: 0;
   height: min(680px, 70svh);
+  isolation: isolate;
   min-height: 540px;
   perspective: 1100px;
   position: relative;
@@ -552,7 +555,11 @@ h3 {
   animation: logo-float 7s ease-in-out infinite;
   inset: 50% auto auto 36%;
   position: absolute;
-  transform: translate3d(-50%, -50%, 80px);
+  transform: translate3d(
+    calc(-50% + var(--pointer-x) * 22px),
+    calc(-50% + var(--pointer-y) * 18px),
+    80px
+  ) rotateY(calc(var(--pointer-x) * -10deg)) rotateX(calc(var(--pointer-y) * 8deg));
   transform-style: preserve-3d;
   width: min(440px, 52%);
   z-index: 3;
@@ -561,6 +568,7 @@ h3 {
 .hero-scene__logo-shell::before {
   background: var(--logo-highlight);
   content: "";
+  display: none;
   filter: blur(14px);
   inset: 10% -6%;
   position: absolute;
@@ -584,6 +592,12 @@ h3 {
   z-index: 4;
 }
 
+.hero-scene .glass-panel {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  contain: paint;
+}
+
 .code-glass {
   animation: glass-float 6s ease-in-out infinite;
   border-radius: 26px;
@@ -591,7 +605,7 @@ h3 {
   inset-inline-start: 0;
   padding: 20px;
   top: 9%;
-  transform: translate3d(0, 0, 10px) rotateY(-9deg) rotateX(4deg);
+  transform: translate3d(calc(var(--pointer-x) * -18px), calc(var(--pointer-y) * -12px), 10px) rotateY(-9deg) rotateX(4deg);
   width: 360px;
 }
 
@@ -647,7 +661,7 @@ h3 {
   inset-inline-end: 1%;
   padding: 13px;
   isolation: isolate;
-  transform: translate3d(0, 0, 115px) rotateY(10deg) rotateZ(4deg);
+  transform: translate3d(calc(var(--pointer-x) * 20px), calc(var(--pointer-y) * 14px), 115px) rotateY(10deg) rotateZ(4deg);
   width: 205px;
 }
 

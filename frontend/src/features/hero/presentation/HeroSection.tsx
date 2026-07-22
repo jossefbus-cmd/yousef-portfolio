@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef, type PointerEvent } from "react";
 import { LanguageSwitcher } from "../../../core/localization/LanguageSwitcher";
 import { useLocalization } from "../../../core/localization/LocalizationProvider";
 import { BrandLogo } from "../../../core/ui/BrandLogo";
@@ -10,9 +11,19 @@ import { heroTechnologies } from "../data/heroTechnologies";
 
 export function HeroSection() {
   const { t } = useLocalization("home");
+  const sceneRef = useRef<HTMLDivElement>(null);
+
+  function handlePointerMove(event: PointerEvent<HTMLElement>) {
+    if (!sceneRef.current) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    sceneRef.current.style.setProperty("--pointer-x", x.toFixed(3));
+    sceneRef.current.style.setProperty("--pointer-y", y.toFixed(3));
+  }
 
   return (
-    <section className="hero" id="top">
+    <section className="hero" id="top" onPointerMove={handlePointerMove}>
       <div className="hero-orb hero-orb--silver" aria-hidden="true" />
       <div className="hero-orb hero-orb--navy" aria-hidden="true" />
       <ImmersiveScene />
@@ -63,7 +74,7 @@ export function HeroSection() {
           </div>
         </div>
 
-        <div className="hero-scene" aria-hidden="true">
+        <div className="hero-scene" ref={sceneRef} aria-hidden="true">
           <div className="hero-scene__halo" />
           <div className="hero-scene__logo-shell">
             <img src="/yousef-portfolio.svg" alt="" width="969" height="662" />
