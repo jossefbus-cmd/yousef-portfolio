@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useLocalization } from "../../../core/localization/LocalizationProvider";
 import { SectionHeading } from "../../../core/ui/SectionHeading";
+import { ArrowIcon } from "../../../core/ui/ArrowIcon";
 import { listProjects } from "../data/projectCatalog";
 import { ProjectArtwork } from "./ProjectArtwork";
 
@@ -204,7 +205,7 @@ export function ProjectsHelix() {
         </div>
 
         <div className="helix-hint">
-          <i aria-hidden="true">↓</i>
+          <ArrowIcon className="helix-hint__icon" direction="down" />
           <span>{t("motion_hint")}</span>
         </div>
       </div>

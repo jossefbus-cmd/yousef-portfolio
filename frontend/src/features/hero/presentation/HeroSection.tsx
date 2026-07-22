@@ -4,6 +4,7 @@ import { useRef, type PointerEvent } from "react";
 import { LanguageSwitcher } from "../../../core/localization/LanguageSwitcher";
 import { useLocalization } from "../../../core/localization/LocalizationProvider";
 import { BrandLogo } from "../../../core/ui/BrandLogo";
+import { ArrowIcon } from "../../../core/ui/ArrowIcon";
 import { ImmersiveScene } from "../../immersive-scene/integration";
 import { ThemeSwitcher } from "../../theme/integration";
 import { heroStats } from "../data/heroStats";
@@ -57,7 +58,8 @@ export function HeroSection() {
           <p className="hero__description">{t("hero_description")}</p>
           <div className="hero__actions">
             <a className="button button--primary" href="#work">
-              {t("primary_cta")} <span aria-hidden="true">↗</span>
+              {t("primary_cta")}
+              <ArrowIcon direction="up-right" />
             </a>
             <a className="button button--glass" href="#contact">
               {t("secondary_cta")}
@@ -105,7 +107,9 @@ export function HeroSection() {
         </div>
         <a className="scroll-cue" href="#about">
           <span>{t("scroll_hint")}</span>
-          <i aria-hidden="true">↓</i>
+          <span className="scroll-cue__icon" aria-hidden="true">
+            <ArrowIcon direction="down" />
+          </span>
         </a>
       </div>
     </section>

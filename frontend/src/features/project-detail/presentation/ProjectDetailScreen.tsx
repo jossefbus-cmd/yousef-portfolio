@@ -4,6 +4,7 @@ import Link from "next/link";
 import { LanguageSwitcher } from "../../../core/localization/LanguageSwitcher";
 import { useLocalization } from "../../../core/localization/LocalizationProvider";
 import { BrandLogo } from "../../../core/ui/BrandLogo";
+import { ArrowIcon } from "../../../core/ui/ArrowIcon";
 import { ThemeSwitcher } from "../../theme/integration";
 import { detailSections } from "../data/detailSections";
 import { getProjectDetail } from "../integration/projectsBridge";
@@ -33,7 +34,10 @@ export function ProjectDetailScreen({ slug }: { slug: string }) {
     <main className="project-detail-page">
       <header className="detail-nav">
         <BrandLogo alt={homeText("brand_logo_alt")} compact />
-        <Link href="/#work">← {t("back_to_work")}</Link>
+        <Link href="/#work">
+          <ArrowIcon direction="left" />
+          <span>{t("back_to_work")}</span>
+        </Link>
         <div className="detail-nav__actions">
           <ThemeSwitcher />
           <LanguageSwitcher label={homeText("language_switch_label")} />
@@ -73,7 +77,10 @@ export function ProjectDetailScreen({ slug }: { slug: string }) {
       <Link className="next-project" href={`/projects/${nextProject.slug}`}>
         <span>{t("next_project_label")}</span>
         <strong>{t(`${nextProject.slug}_title`)}</strong>
-        <i>{t("next_project_cta")} ↗</i>
+        <i>
+          {t("next_project_cta")}
+          <ArrowIcon direction="up-right" />
+        </i>
       </Link>
     </main>
   );

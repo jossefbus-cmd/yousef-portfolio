@@ -4,11 +4,6 @@ import { useLocalization } from "../../../core/localization/LocalizationProvider
 import { availableThemes } from "../domain/Theme";
 import { useTheme } from "./ThemeProvider";
 
-const themeIcons = {
-  light: "☀",
-  dark: "☾",
-} as const;
-
 export function ThemeSwitcher() {
   const { t } = useLocalization("home");
   const { theme, setTheme } = useTheme();
@@ -25,7 +20,7 @@ export function ThemeSwitcher() {
           title={t(`theme_${option}`)}
           type="button"
         >
-          <span aria-hidden="true">{themeIcons[option]}</span>
+          <span aria-hidden="true" className={`theme-icon theme-icon--${option}`} />
         </button>
       ))}
     </div>

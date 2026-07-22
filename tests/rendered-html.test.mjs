@@ -110,6 +110,14 @@ test("keeps theme behavior isolated and project copy clear of the centered card"
     "utf8",
   );
   const styles = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
+  const themeSwitcher = await readFile(
+    new URL("../frontend/src/features/theme/presentation/ThemeSwitcher.tsx", import.meta.url),
+    "utf8",
+  );
+  const contact = await readFile(
+    new URL("../frontend/src/features/contact/presentation/ContactSection.tsx", import.meta.url),
+    "utf8",
+  );
 
   assert.match(layout, /ThemeProvider/);
   assert.match(themeProvider, /applyThemePreference/);
@@ -124,6 +132,9 @@ test("keeps theme behavior isolated and project copy clear of the centered card"
   assert.match(styles, /\.hero-scene__logo-shell::before[\s\S]*display: none/);
   assert.match(styles, /\.hero-scene__logo-shell\s*\{[^}]*z-index: 8/);
   assert.match(styles, /--accent-primary/);
+  assert.match(styles, /\.ui-arrow::before/);
+  assert.match(themeSwitcher, /theme-icon--\$\{option\}/);
+  assert.doesNotMatch(themeSwitcher + contact, /↗|☀|☾/);
   assert.doesNotMatch(styles, /--peach|--pink|#ff77a7|#ffae8c/);
 });
 
