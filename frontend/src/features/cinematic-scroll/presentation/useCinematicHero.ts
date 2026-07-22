@@ -8,6 +8,10 @@ function ease(value: number) {
   return 1 - Math.pow(1 - value, 3);
 }
 
+function mix(from: number, to: number, progress: number) {
+  return from + (to - from) * progress;
+}
+
 export function useCinematicHero<T extends HTMLElement>() {
   const sectionRef = useRef<T>(null);
 
@@ -22,47 +26,71 @@ export function useCinematicHero<T extends HTMLElement>() {
       frame = 0;
       const bounds = section.getBoundingClientRect();
       const travel = Math.max(1, section.offsetHeight - window.innerHeight);
-      const progress = reducedMotion
-        ? 0.32
-        : Math.min(1, Math.max(0, -bounds.top / travel));
+      const progress = reducedMotion ? 0.4 : Math.min(1, Math.max(0, -bounds.top / travel));
       const isRtl = document.documentElement.dir === "rtl";
+      const direction = isRtl ? -1 : 1;
 
-      const logoDraw = ease(chapterProgress(progress, cinematicTimeline.logoDraw));
-      const logoFill = ease(chapterProgress(progress, cinematicTimeline.logoFill));
-      const sceneMove = ease(chapterProgress(progress, cinematicTimeline.sceneMove));
-      const copyEnter = ease(chapterProgress(progress, cinematicTimeline.copyEnter));
-      const copyExit = ease(chapterProgress(progress, cinematicTimeline.copyExit));
-      const trackEnter = ease(chapterProgress(progress, cinematicTimeline.trackEnter));
-      const trackExit = ease(chapterProgress(progress, cinematicTimeline.trackExit));
+      const inkDraw = ease(chapterProgress(progress, cinematicTimeline.inkDraw));
+      const follow = 1 - ease(chapterProgress(progress, cinematicTimeline.cameraPullBack));
+      const pullBack = ease(chapterProgress(progress, cinematicTimeline.cameraPullBack));
+      const settle = ease(chapterProgress(progress, cinematicTimeline.logoSettle));
+      const titleEnter = ease(chapterProgress(progress, cinematicTimeline.titleEnter));
+      const titleExit = ease(chapterProgress(progress, cinematicTimeline.titleExit));
+      const stackEnter = ease(chapterProgress(progress, cinematicTimeline.stackEnter));
+      const stackTravel = ease(chapterProgress(progress, cinematicTimeline.stackTravel));
+      const stackExit = ease(chapterProgress(progress, cinematicTimeline.stackExit));
       const statementEnter = ease(chapterProgress(progress, cinematicTimeline.statementEnter));
-      const statementExit = ease(chapterProgress(progress, cinematicTimeline.statementExit));
-      const tunnel = ease(chapterProgress(progress, cinematicTimeline.tunnel));
+      const portal = ease(chapterProgress(progress, cinematicTimeline.portal));
       const flash = chapterProgress(progress, cinematicTimeline.flash);
-      const direction = isRtl ? 1 : -1;
-      const normalSceneLeft = isRtl ? 28 : 72;
-      const sceneLeft = 50 + (normalSceneLeft - 50) * sceneMove * (1 - tunnel);
 
-      section.style.setProperty("--logo-progress", logoDraw.toFixed(4));
-      section.style.setProperty("--logo-clip", `${(100 - logoDraw * 100).toFixed(2)}%`);
-      section.style.setProperty("--logo-scan-y", `${(logoDraw * 100).toFixed(2)}%`);
-      section.style.setProperty("--logo-fill-opacity", logoFill.toFixed(4));
-      section.style.setProperty("--scene-left", `${sceneLeft.toFixed(2)}%`);
-      section.style.setProperty("--scene-scale", (0.62 + sceneMove * 0.38 + tunnel * 4.5).toFixed(4));
-      section.style.setProperty("--scene-rotate", `${((1 - sceneMove) * -8 + tunnel * 24).toFixed(2)}deg`);
-      section.style.setProperty("--scene-opacity", Math.max(0, 1 - flash).toFixed(4));
-      section.style.setProperty("--objects-opacity", (sceneMove * (1 - tunnel)).toFixed(4));
-      section.style.setProperty("--objects-y", `${((1 - sceneMove) * 90 - tunnel * 170).toFixed(2)}px`);
-      section.style.setProperty("--copy-opacity", (copyEnter * (1 - copyExit)).toFixed(4));
-      section.style.setProperty("--copy-y", `${((1 - copyEnter) * 90 - copyExit * 95).toFixed(2)}px`);
-      section.style.setProperty("--bottom-opacity", (copyEnter * (1 - trackEnter)).toFixed(4));
-      section.style.setProperty("--track-opacity", (trackEnter * (1 - trackExit)).toFixed(4));
-      section.style.setProperty("--track-x", `${direction * ((1 - trackEnter) * 82 - trackExit * 110)}vw`);
-      section.style.setProperty("--statement-opacity", (statementEnter * (1 - statementExit)).toFixed(4));
-      section.style.setProperty("--statement-y", `${((1 - statementEnter) * 80 - statementExit * 100).toFixed(2)}px`);
-      section.style.setProperty("--tunnel-opacity", tunnel.toFixed(4));
-      section.style.setProperty("--tunnel-scale", (0.28 + tunnel * 5.8).toFixed(4));
-      section.style.setProperty("--tunnel-rotate", `${(tunnel * 36).toFixed(2)}deg`);
+      let cameraX = 0;
+      let cameraY = 0;
+      const path = section.querySelector<SVGPathElement>(".drawn-logo__ink");
+      const sparks = section.querySelectorAll<SVGCircleElement>(".drawn-logo__spark, .drawn-logo__spark-halo");
+      if (path && path.getTotalLength() > 0) {
+        const point = path.getPointAtLength(path.getTotalLength() * inkDraw);
+        sparks.forEach((spark) => {
+          spark.setAttribute("cx", point.x.toFixed(2));
+          spark.setAttribute("cy", point.y.toFixed(2));
+        });
+        const viewBoxX = 0.704196 * point.x - 51.228026;
+        const viewBoxY = 0.704196 * point.y - 35.252047;
+        cameraX = (0.5 - viewBoxX / 969) * 72 * follow;
+        cameraY = (0.5 - viewBoxY / 662) * 72 * follow;
+      }
+
+      const titleVisibility = titleEnter * (1 - titleExit);
+      const stackVisibility = stackEnter * (1 - stackExit);
+      const logoSceneScale = mix(1, 0.48, settle) * mix(1, 0.16, portal);
+      const logoSceneX = direction * mix(0, 31, settle) * (1 - portal);
+      const cameraScale = mix(4.8, 2.15, inkDraw) * mix(1, 1 / 2.15, pullBack);
+
+      section.style.setProperty("--ink-progress", inkDraw.toFixed(4));
+      section.style.setProperty("--ink-opacity", Math.max(0, 1 - portal).toFixed(4));
+      section.style.setProperty("--logo-fill-opacity", settle.toFixed(4));
+      section.style.setProperty("--spark-opacity", Math.max(0, 1 - pullBack).toFixed(4));
+      section.style.setProperty("--camera-x", `${cameraX.toFixed(2)}vw`);
+      section.style.setProperty("--camera-y", `${cameraY.toFixed(2)}vh`);
+      section.style.setProperty("--camera-scale", cameraScale.toFixed(4));
+      section.style.setProperty("--logo-scene-x", `${logoSceneX.toFixed(2)}vw`);
+      section.style.setProperty("--logo-scene-y", `${(-titleExit * 14 - portal * 28).toFixed(2)}vh`);
+      section.style.setProperty("--logo-scene-scale", logoSceneScale.toFixed(4));
+      section.style.setProperty("--logo-scene-rotate", `${(settle * direction * -8 + portal * 52).toFixed(2)}deg`);
+      section.style.setProperty("--title-opacity", titleVisibility.toFixed(4));
+      section.style.setProperty("--title-x", `${(direction * (1 - titleEnter) * -13).toFixed(2)}vw`);
+      section.style.setProperty("--title-y", `${(-titleExit * 18).toFixed(2)}vh`);
+      section.style.setProperty("--stack-opacity", stackVisibility.toFixed(4));
+      section.style.setProperty("--stack-camera-z", `${mix(-1150, 520, stackTravel).toFixed(2)}px`);
+      section.style.setProperty("--stack-camera-x", `${(direction * mix(32, -24, stackTravel)).toFixed(2)}vw`);
+      section.style.setProperty("--stack-rotate-y", `${(direction * mix(-14, 12, stackTravel)).toFixed(2)}deg`);
+      section.style.setProperty("--statement-opacity", (statementEnter * (1 - portal)).toFixed(4));
+      section.style.setProperty("--statement-scale", mix(0.72, 1.08, statementEnter).toFixed(4));
+      section.style.setProperty("--portal-opacity", portal.toFixed(4));
+      section.style.setProperty("--portal-scale", mix(0.03, 7.2, portal).toFixed(4));
+      section.style.setProperty("--portal-rotate", `${(portal * 70).toFixed(2)}deg`);
       section.style.setProperty("--film-flash", Math.sin(flash * Math.PI).toFixed(4));
+      section.style.setProperty("--film-progress", progress.toFixed(4));
+      section.style.setProperty("--nav-opacity", mix(0.45, 1, pullBack).toFixed(4));
     };
 
     const scheduleUpdate = () => {

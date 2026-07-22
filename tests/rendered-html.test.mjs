@@ -120,10 +120,12 @@ test("renders a scroll-only cinematic journey with motion accessibility guards",
   assert.match(cinematicHero, /IntersectionObserver/);
   assert.match(cinematicHero, /prefers-reduced-motion/);
   assert.match(cinematicHero, /cinematicTimeline/);
-  assert.match(cinematicHero, /--tunnel-scale/);
+  assert.match(cinematicHero, /--camera-scale/);
+  assert.match(cinematicHero, /getPointAtLength/);
   assert.match(horizontalJourney, /--about-shift/);
   assert.doesNotMatch(cinematicHero, /pointermove|PointerEvent/);
   assert.match(hero, /CinematicLogo/);
+  assert.doesNotMatch(hero, /code-glass|phone-glass|scene-chip/);
 });
 
 test("keeps theme behavior isolated and project copy clear of the centered card", async () => {
