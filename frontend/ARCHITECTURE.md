@@ -1,0 +1,12 @@
+# Frontend architecture
+
+The application is composed in `app/`, while product code lives under `frontend/src`.
+
+- `core/` contains localization and shared UI primitives only.
+- `features/` contains isolated product features.
+- Every feature owns `data/`, `domain/`, `presentation/`, and `integration/`.
+- `integration/` is the only public surface of a feature.
+- A feature may communicate with another feature only through that public integration surface.
+- UI text and text formatting live in `languages/<locale>/` and are discovered automatically by the localization registry.
+
+No standalone backend is needed for this static portfolio. If server capabilities are added later, they should live in an independent `trusted-backend/functions/src` boundary rather than inside the frontend.

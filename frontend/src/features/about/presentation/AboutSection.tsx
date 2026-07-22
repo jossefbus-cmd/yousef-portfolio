@@ -1,0 +1,38 @@
+"use client";
+
+import { useLocalization } from "../../../core/localization/LocalizationProvider";
+import { SectionHeading } from "../../../core/ui/SectionHeading";
+import { technologyGroups } from "../data/technologyGroups";
+
+export function AboutSection() {
+  const { t } = useLocalization("home");
+
+  return (
+    <section className="about-section" id="about">
+      <div className="about-section__copy">
+        <SectionHeading
+          kicker={t("about_kicker")}
+          title={t("about_title")}
+          description={t("about_body")}
+        />
+      </div>
+      <div className="technology-map" id="stack">
+        <div className="technology-map__intro">
+          <p className="section-kicker">{t("tech_kicker")}</p>
+          <h3>{t("tech_title")}</h3>
+          <p>{t("tech_description")}</p>
+        </div>
+        <div className="technology-map__groups">
+          {technologyGroups.map((group, index) => (
+            <div className="technology-group" key={group.label}>
+              <span>0{index + 1} / {group.label}</span>
+              <div>
+                {group.items.map((item) => <strong key={item}>{item}</strong>)}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,100 @@
+import assert from "node:assert/strict";
+import { access, readFile, readdir } from "node:fs/promises";
+import test from "node:test";
+
+const templateRoot = new URL("../", import.meta.url);
+
+async function render(path = "/") {
+  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
+  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
+  const { default: worker } = await import(workerUrl.href);
+
+  return worker.fetch(
+    new Request(`http://localhost${path}`, {
+      headers: { accept: "text/html" },
+    }),
+    {
+      ASSETS: {
+        fetch: async () => new Response("Not found", { status: 404 }),
+      },
+    },
+    {
+      waitUntil() {},
+      passThroughOnException() {},
+    },
+  );
+}
+
+test("server-renders the Yousef portfolio and project routes", async () => {
+  const [homeResponse, projectResponse] = await Promise.all([
+    render(),
+    render("/projects/nabd"),
+  ]);
+
+  assert.equal(homeResponse.status, 200);
+  assert.equal(projectResponse.status, 200);
+
+  const homeHtml = await homeResponse.text();
+  const projectHtml = await projectResponse.text();
+
+  assert.match(homeHtml, /يوسف — مطور تطبيقات ومواقع ويب/);
+  assert.match(homeHtml, /أبني منتجات رقمية/);
+  assert.match(homeHtml, /yousef-portfolio\.svg/);
+  assert.match(homeHtml, /\/projects\/nabd/);
+  assert.doesNotMatch(homeHtml, /codex-preview|react-loading-skeleton|Your site is taking shape/);
+
+  assert.match(projectHtml, /نَبض/);
+  assert.match(projectHtml, /دراسة مشروع/);
+  assert.match(projectHtml, /المشروع التالي/);
+});
+
+test("keeps features isolated behind integration surfaces", async () => {
+  const featureRoot = new URL("../frontend/src/features/", import.meta.url);
+  const features = (await readdir(featureRoot, { withFileTypes: true }))
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+
+  assert.deepEqual(features, ["about", "contact", "hero", "project-detail", "projects"]);
+
+  for (const feature of features) {
+    const layers = (await readdir(new URL(`${feature}/`, featureRoot), { withFileTypes: true }))
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name)
+      .sort();
+    assert.deepEqual(layers, ["data", "domain", "integration", "presentation"]);
+  }
+
+  const bridge = await readFile(
+    new URL("project-detail/integration/projectsBridge.ts", featureRoot),
+    "utf8",
+  );
+  assert.match(bridge, /from "\.\.\/\.\.\/projects\/integration"/);
+
+  const detailPresentation = await readFile(
+    new URL("project-detail/presentation/ProjectDetailScreen.tsx", featureRoot),
+    "utf8",
+  );
+  assert.doesNotMatch(detailPresentation, /features\/projects|\.\.\/\.\.\/projects/);
+});
+
+test("discovers language folders and keeps starter code removed", async () => {
+  const registry = await readFile(
+    new URL("../frontend/src/core/localization/languageRegistry.ts", import.meta.url),
+    "utf8",
+  );
+  const packageJson = await readFile(new URL("../package.json", import.meta.url), "utf8");
+  const arabicFiles = (await readdir(new URL("../languages/ar/", import.meta.url))).sort();
+  const englishFiles = (await readdir(new URL("../languages/en/", import.meta.url))).sort();
+
+  assert.match(registry, /import\.meta\.glob\("\/languages\/\*\/\*\.json"/);
+  assert.deepEqual(arabicFiles, ["formatting.json", "home.json", "project-detail.json", "projects.json"]);
+  assert.deepEqual(englishFiles, arabicFiles);
+  assert.doesNotMatch(packageJson, /react-loading-skeleton|site-creator-vinext-starter/);
+
+  await assert.rejects(access(new URL("../app/_sites-preview/", import.meta.url)));
+  await access(new URL("../public/yousef-portfolio.svg", import.meta.url));
+  await access(new URL("../public/og.png", import.meta.url));
+  await access(new URL("../frontend/ARCHITECTURE.md", import.meta.url));
+  await access(templateRoot);
+});
