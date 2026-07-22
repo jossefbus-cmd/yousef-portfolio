@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { LocalizationProvider } from "../frontend/src/core/localization/LocalizationProvider";
-import arHome from "../languages/ar/home.json";
+import enHome from "../languages/en/home.json";
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -11,22 +11,22 @@ export async function generateMetadata(): Promise<Metadata> {
   const socialImage = `${protocol}://${host}/og.png`;
 
   return {
-    title: arHome.meta_title,
-    description: arHome.meta_description,
+    title: enHome.meta_title,
+    description: enHome.meta_description,
     icons: {
       icon: "/yousef-portfolio.svg",
       shortcut: "/yousef-portfolio.svg",
     },
     openGraph: {
       type: "website",
-      title: arHome.meta_title,
-      description: arHome.meta_description,
+      title: enHome.meta_title,
+      description: enHome.meta_description,
       images: [{ url: socialImage }],
     },
     twitter: {
       card: "summary_large_image",
-      title: arHome.meta_title,
-      description: arHome.meta_description,
+      title: enHome.meta_title,
+      description: enHome.meta_description,
       images: [socialImage],
     },
   };
@@ -38,7 +38,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ar" dir="rtl">
+    <html lang="en" dir="ltr">
       <body>
         <LocalizationProvider>{children}</LocalizationProvider>
       </body>

@@ -37,15 +37,17 @@ test("server-renders the Yousef portfolio and project routes", async () => {
   const homeHtml = await homeResponse.text();
   const projectHtml = await projectResponse.text();
 
-  assert.match(homeHtml, /يوسف — مطور تطبيقات ومواقع ويب/);
-  assert.match(homeHtml, /أبني منتجات رقمية/);
+  assert.match(homeHtml, /Yousef — Apps &amp; Web Developer/);
+  assert.match(homeHtml, /I build mobile apps/);
+  assert.match(homeHtml, /Programming technologies I work with/);
+  assert.match(homeHtml, /Professional profile/);
   assert.match(homeHtml, /yousef-portfolio\.svg/);
   assert.match(homeHtml, /\/projects\/nabd/);
   assert.doesNotMatch(homeHtml, /codex-preview|react-loading-skeleton|Your site is taking shape/);
 
-  assert.match(projectHtml, /نَبض/);
-  assert.match(projectHtml, /دراسة مشروع/);
-  assert.match(projectHtml, /المشروع التالي/);
+  assert.match(projectHtml, /Nabd/);
+  assert.match(projectHtml, /Project study/);
+  assert.match(projectHtml, /Next project/);
 });
 
 test("keeps features isolated behind integration surfaces", async () => {

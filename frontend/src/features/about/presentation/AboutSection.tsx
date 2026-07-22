@@ -24,10 +24,14 @@ export function AboutSection() {
         </div>
         <div className="technology-map__groups">
           {technologyGroups.map((group, index) => (
-            <div className="technology-group" key={group.label}>
-              <span>0{index + 1} / {group.label}</span>
-              <div>
-                {group.items.map((item) => <strong key={item}>{item}</strong>)}
+            <div className="technology-group" key={group.titleKey}>
+              <span className="technology-group__index">0{index + 1}</span>
+              <div className="technology-group__content">
+                <h4>{t(group.titleKey)}</h4>
+                <p>{t(group.descriptionKey)}</p>
+                <div className="technology-group__items">
+                  {group.items.map((item) => <strong key={item}>{item}</strong>)}
+                </div>
               </div>
             </div>
           ))}

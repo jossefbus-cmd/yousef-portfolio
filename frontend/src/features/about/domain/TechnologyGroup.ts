@@ -1,4 +1,5 @@
 export type TechnologyGroup = {
-  label: string;
+  titleKey: string;
+  descriptionKey: string;
   items: string[];
 };

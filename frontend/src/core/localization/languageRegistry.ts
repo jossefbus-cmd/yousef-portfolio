@@ -45,7 +45,7 @@ Object.entries(languageFiles).forEach(([path, content]) => {
   bundles[locale].pages[fileName as LanguagePage] = content;
 });
 
-const fallbackLocale = bundles.ar ? "ar" : Object.keys(bundles)[0] ?? "ar";
+const fallbackLocale = bundles.en ? "en" : bundles.ar ? "ar" : Object.keys(bundles)[0] ?? "en";
 
 export const languageRegistry = {
   fallbackLocale,

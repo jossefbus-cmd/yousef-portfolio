@@ -366,13 +366,31 @@ h3 {
   margin-top: 32px;
 }
 
+.hero__skills {
+  margin-top: 42px;
+  max-width: 660px;
+}
+
+.hero__skills-title {
+  color: var(--text-color);
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-bottom: 3px;
+}
+
+.hero__skills-description {
+  color: var(--muted-text);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
 .hero__stack {
   direction: ltr;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   justify-content: flex-end;
-  margin-top: 42px;
 }
 
 [dir="ltr"] .hero__stack {
@@ -570,11 +588,13 @@ h3 {
 .scene-chip--flutter { bottom: 12%; inset-inline-start: 15%; }
 
 .hero__bottom {
-  align-items: flex-end;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
   display: flex;
   justify-content: space-between;
-  margin: -72px auto 0;
+  margin: 24px auto 0;
   max-width: 1500px;
+  padding-top: 22px;
   position: relative;
   z-index: 8;
 }
@@ -586,6 +606,7 @@ h3 {
 
 .hero__stats div {
   display: grid;
+  gap: 3px;
 }
 
 .hero__stats strong {
@@ -595,7 +616,9 @@ h3 {
 
 .hero__stats span {
   color: var(--muted-text);
-  font-size: 0.67rem;
+  font-size: 0.7rem;
+  line-height: 1.45;
+  max-width: 170px;
 }
 
 .scroll-cue {
@@ -654,29 +677,47 @@ h3 {
 }
 
 .technology-group {
-  align-items: center;
+  align-items: start;
   border-bottom: 1px solid var(--border);
   display: grid;
   gap: 30px;
-  grid-template-columns: 140px 1fr;
+  grid-template-columns: 56px 1fr;
   padding: 28px 0;
 }
 
-.technology-group > span {
+.technology-group__index {
   color: var(--muted-text);
   font-family: monospace;
   font-size: 0.65rem;
+  padding-top: 8px;
 }
 
-.technology-group > div {
+.technology-group__content h4 {
+  font-size: clamp(1.15rem, 1.7vw, 1.65rem);
+  margin: 0 0 4px;
+}
+
+.technology-group__content > p {
+  color: var(--muted-text);
+  font-size: 0.78rem;
+  line-height: 1.65;
+  margin: 0 0 18px;
+  max-width: 680px;
+}
+
+.technology-group__items {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 30px;
+  gap: 9px;
 }
 
-.technology-group strong {
+.technology-group__items strong {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
   font-family: Arial, sans-serif;
-  font-size: clamp(1.4rem, 2.3vw, 2.7rem);
+  font-size: 0.9rem;
+  padding: 8px 11px;
 }
 
 /* Helix projects */
@@ -1407,7 +1448,7 @@ h3 {
   .site-nav__links a { font-size: 0.7rem; }
   .hero__grid { grid-template-columns: minmax(0, 0.9fr) minmax(390px, 1.1fr); }
   .availability-pill { display: none; }
-  .hero__bottom { margin-top: -35px; }
+  .hero__bottom { margin-top: 24px; }
   .helix-copy { max-width: 54vw; }
 }
 

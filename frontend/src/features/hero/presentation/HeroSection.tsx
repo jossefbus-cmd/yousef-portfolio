@@ -5,8 +5,7 @@ import { LanguageSwitcher } from "../../../core/localization/LanguageSwitcher";
 import { useLocalization } from "../../../core/localization/LocalizationProvider";
 import { BrandLogo } from "../../../core/ui/BrandLogo";
 import { heroStats } from "../data/heroStats";
-
-const technologies = ["Flutter", "React", "Node.js", "JSON", "C", "TypeScript", "Swift"];
+import { heroTechnologies } from "../data/heroTechnologies";
 
 export function HeroSection() {
   const { t } = useLocalization("home");
@@ -60,10 +59,14 @@ export function HeroSection() {
               {t("secondary_cta")}
             </a>
           </div>
-          <div className="hero__stack" aria-label={t("nav_stack")}>
-            {technologies.map((technology) => (
-              <span key={technology}>{technology}</span>
-            ))}
+          <div className="hero__skills">
+            <p className="hero__skills-title">{t("known_technologies_label")}</p>
+            <p className="hero__skills-description">{t("known_technologies_description")}</p>
+            <div className="hero__stack" aria-label={t("known_technologies_label")}>
+              {heroTechnologies.map((technology) => (
+                <span key={technology}>{technology}</span>
+              ))}
+            </div>
           </div>
         </div>
 
