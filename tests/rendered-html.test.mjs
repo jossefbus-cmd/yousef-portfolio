@@ -57,7 +57,7 @@ test("keeps features isolated behind integration surfaces", async () => {
     .map((entry) => entry.name)
     .sort();
 
-  assert.deepEqual(features, ["about", "contact", "hero", "project-detail", "projects", "theme"]);
+  assert.deepEqual(features, ["about", "contact", "hero", "immersive-scene", "project-detail", "projects", "theme"]);
 
   for (const feature of features) {
     const layers = (await readdir(new URL(`${feature}/`, featureRoot), { withFileTypes: true }))
@@ -99,6 +99,20 @@ test("keeps project motion sequential and lightweight", async () => {
   assert.match(hero, /href="#work"/);
   assert.match(hero, /href="#stack"/);
   assert.match(hero, /href="#contact"/);
+  assert.match(hero, /from "\.\.\/\.\.\/immersive-scene\/integration"/);
+});
+
+test("renders the interactive 3D scene with performance and accessibility guards", async () => {
+  const scene = await readFile(
+    new URL("../frontend/src/features/immersive-scene/presentation/ImmersiveScene.tsx", import.meta.url),
+    "utf8",
+  );
+
+  assert.match(scene, /requestAnimationFrame/);
+  assert.match(scene, /IntersectionObserver/);
+  assert.match(scene, /prefers-reduced-motion/);
+  assert.match(scene, /maxPixelRatio/);
+  assert.match(scene, /aria-hidden="true"/);
 });
 
 test("keeps theme behavior isolated and project copy clear of the centered card", async () => {

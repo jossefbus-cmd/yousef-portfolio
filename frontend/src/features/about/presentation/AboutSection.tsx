@@ -9,7 +9,7 @@ export function AboutSection() {
 
   return (
     <section className="about-section" id="about">
-      <div className="about-section__copy">
+      <div className="about-section__copy" data-reveal>
         <SectionHeading
           kicker={t("about_kicker")}
           title={t("about_title")}
@@ -17,14 +17,14 @@ export function AboutSection() {
         />
       </div>
       <div className="technology-map" id="stack">
-        <div className="technology-map__intro">
+        <div className="technology-map__intro" data-reveal>
           <p className="section-kicker">{t("tech_kicker")}</p>
           <h3>{t("tech_title")}</h3>
           <p>{t("tech_description")}</p>
         </div>
         <div className="technology-map__groups">
           {technologyGroups.map((group, index) => (
-            <div className="technology-group" key={group.titleKey}>
+            <div className="technology-group" data-reveal key={group.titleKey}>
               <span className="technology-group__index">0{index + 1}</span>
               <div className="technology-group__content">
                 <h4>{t(group.titleKey)}</h4>

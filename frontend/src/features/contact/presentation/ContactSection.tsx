@@ -10,7 +10,7 @@ export function ContactSection() {
   return (
     <footer className="contact-section" id="contact">
       <div className="contact-section__orb" aria-hidden="true" />
-      <div className="contact-section__content">
+      <div className="contact-section__content" data-reveal>
         <p className="section-kicker">{t("contact_kicker")}</p>
         <h2>{t("contact_title")}</h2>
         <p>{t("contact_body")}</p>
@@ -18,7 +18,7 @@ export function ContactSection() {
           {t("contact_cta")} ↗
         </a>
       </div>
-      <div className="contact-section__links">
+      <div className="contact-section__links" data-reveal>
         {contactLinks.map((link) => (
           <a href={link.href} key={link.id} rel="noreferrer" target={link.id === "email" ? undefined : "_blank"}>
             <span>{t(link.labelKey)}</span>
@@ -26,7 +26,7 @@ export function ContactSection() {
           </a>
         ))}
       </div>
-      <div className="contact-section__footer">
+      <div className="contact-section__footer" data-reveal>
         <BrandLogo alt={t("brand_logo_alt")} compact />
         <span>{t("footer_note")}</span>
         <a href="#top">{t("footer_top")} ↑</a>

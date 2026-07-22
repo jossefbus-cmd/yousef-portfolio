@@ -4,6 +4,7 @@ import { useRef, type PointerEvent } from "react";
 import { LanguageSwitcher } from "../../../core/localization/LanguageSwitcher";
 import { useLocalization } from "../../../core/localization/LocalizationProvider";
 import { BrandLogo } from "../../../core/ui/BrandLogo";
+import { ImmersiveScene } from "../../immersive-scene/integration";
 import { ThemeSwitcher } from "../../theme/integration";
 import { heroStats } from "../data/heroStats";
 import { heroTechnologies } from "../data/heroTechnologies";
@@ -25,6 +26,7 @@ export function HeroSection() {
     <section className="hero" id="top" onPointerMove={handlePointerMove}>
       <div className="hero-orb hero-orb--silver" aria-hidden="true" />
       <div className="hero-orb hero-orb--navy" aria-hidden="true" />
+      <ImmersiveScene />
 
       <nav className="site-nav" aria-label={t("nav_home")}>
         <BrandLogo alt={t("brand_logo_alt")} compact />

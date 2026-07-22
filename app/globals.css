@@ -329,6 +329,21 @@ h3 {
   position: absolute;
 }
 
+.immersive-scene {
+  height: 100%;
+  inset: 0;
+  mask-image: linear-gradient(to bottom, black 4%, black 82%, transparent 100%);
+  opacity: 0.78;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  z-index: 1;
+}
+
+[data-theme="light"] .immersive-scene {
+  opacity: 0.62;
+}
+
 .hero-orb {
   border-radius: 999px;
   filter: blur(3px);
@@ -580,7 +595,7 @@ h3 {
   inset-inline-start: 0;
   padding: 20px;
   top: 9%;
-  transform: rotateY(-9deg) rotateX(4deg) translateZ(10px);
+  transform: translate3d(calc(var(--pointer-x) * -18px), calc(var(--pointer-y) * -12px), 10px) rotateY(-9deg) rotateX(4deg);
   width: 360px;
 }
 
@@ -634,7 +649,7 @@ h3 {
   height: 365px;
   inset-inline-end: 1%;
   padding: 13px;
-  transform: rotateY(10deg) rotateZ(4deg) translateZ(115px);
+  transform: translate3d(calc(var(--pointer-x) * 20px), calc(var(--pointer-y) * 14px), 115px) rotateY(10deg) rotateZ(4deg);
   width: 205px;
 }
 
@@ -1278,6 +1293,22 @@ h3 {
   z-index: 2;
 }
 
+.motion-ready [data-reveal] {
+  opacity: 0;
+  transform: perspective(1000px) translate3d(0, 64px, -70px) rotateX(7deg);
+  transform-origin: 50% 100%;
+  transition: opacity 850ms cubic-bezier(0.2, 0.75, 0.2, 1), transform 1s cubic-bezier(0.2, 0.75, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+.motion-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0);
+}
+
+.motion-ready .technology-group:nth-child(2) { transition-delay: 90ms; }
+.motion-ready .technology-group:nth-child(3) { transition-delay: 180ms; }
+
 /* Project detail */
 .project-detail-page {
   background: var(--detail-background);
@@ -1628,4 +1659,6 @@ h3 {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .immersive-scene { opacity: 0.35; }
+  .motion-ready [data-reveal] { opacity: 1; transform: none; }
 }
