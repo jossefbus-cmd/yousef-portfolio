@@ -43,7 +43,6 @@ export function ImmersiveScene() {
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const particles = createParticles();
-    const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
     const projected: ProjectedParticle[] = [];
     let width = 0;
     let height = 0;
@@ -59,11 +58,6 @@ export function ImmersiveScene() {
       canvas.width = Math.round(width * pixelRatio);
       canvas.height = Math.round(height * pixelRatio);
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-    };
-
-    const updatePointer = (event: PointerEvent) => {
-      pointer.targetX = event.clientX / window.innerWidth - 0.5;
-      pointer.targetY = event.clientY / window.innerHeight - 0.5;
     };
 
     const updateScroll = () => {
@@ -83,8 +77,8 @@ export function ImmersiveScene() {
         const angle = (index / sceneConfig.orbitSegments) * Math.PI * 2 + phase;
         const depth = 360 + Math.sin(angle) * 115;
         const scale = sceneConfig.fieldOfView / (sceneConfig.fieldOfView + depth);
-        const x = centerX + (Math.cos(angle) * radius + pointer.x * 70) * scale;
-        const y = centerY + (Math.sin(angle) * radius * flatten + pointer.y * 55) * scale;
+        const x = centerX + Math.cos(angle) * radius * scale;
+        const y = centerY + Math.sin(angle) * radius * flatten * scale;
         if (index === 0) context.moveTo(x, y);
         else context.lineTo(x, y);
       }
@@ -97,8 +91,6 @@ export function ImmersiveScene() {
       frame = 0;
       if (!sceneVisible && !reducedMotion) return;
 
-      pointer.x += (pointer.targetX - pointer.x) * 0.055;
-      pointer.y += (pointer.targetY - pointer.y) * 0.055;
       context.clearRect(0, 0, width, height);
 
       const isLight = document.documentElement.dataset.theme === "light";
@@ -119,8 +111,8 @@ export function ImmersiveScene() {
         const movingDepth = ((particle.z - elapsed * particle.speed - scrollProgress * 95) % sceneConfig.depth + sceneConfig.depth) % sceneConfig.depth;
         const scale = sceneConfig.fieldOfView / (sceneConfig.fieldOfView + movingDepth);
         const drift = Math.sin(time * 0.00045 + particle.phase) * 0.035;
-        const x = width * 0.5 + (particle.x + drift + pointer.x * (0.18 + scale * 0.2)) * width * 0.62 * scale;
-        const y = height * 0.5 + (particle.y + pointer.y * (0.14 + scale * 0.15)) * height * 0.72 * scale;
+        const x = width * 0.5 + (particle.x + drift) * width * 0.62 * scale;
+        const y = height * 0.5 + particle.y * height * 0.72 * scale;
         const alpha = Math.max(0.08, (1 - movingDepth / sceneConfig.depth) * 0.72);
         projected.push({ x, y, alpha, size: particle.size * (0.6 + scale * 1.35) });
       });
@@ -176,13 +168,11 @@ export function ImmersiveScene() {
     resize();
     updateScroll();
     sceneObserver.observe(canvas);
-    window.addEventListener("pointermove", updatePointer, { passive: true });
     window.addEventListener("resize", resize);
     window.addEventListener("scroll", updateScroll, { passive: true });
     draw();
 
     return () => {
-      window.removeEventListener("pointermove", updatePointer);
       window.removeEventListener("resize", resize);
       window.removeEventListener("scroll", updateScroll);
       window.cancelAnimationFrame(frame);

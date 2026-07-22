@@ -113,6 +113,11 @@ test("renders the interactive 3D scene with performance and accessibility guards
   assert.match(scene, /prefers-reduced-motion/);
   assert.match(scene, /maxPixelRatio/);
   assert.match(scene, /aria-hidden="true"/);
+  assert.doesNotMatch(scene, /pointermove|PointerEvent/);
+  assert.doesNotMatch(
+    await readFile(new URL("../frontend/src/features/hero/presentation/HeroSection.tsx", import.meta.url), "utf8"),
+    /onPointerMove|PointerEvent|--pointer-/,
+  );
 });
 
 test("keeps theme behavior isolated and project copy clear of the centered card", async () => {
