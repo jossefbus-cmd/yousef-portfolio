@@ -1743,9 +1743,9 @@ h3 {
 }
 
 .profile-panel {
-  align-self: start;
+  align-self: center;
   direction: ltr;
-  padding-top: clamp(22px, 3.4vh, 48px);
+  padding-top: 0;
   position: relative;
   z-index: 3;
 }
@@ -2055,14 +2055,15 @@ h3 {
   opacity: 0.48;
   position: relative;
   width: 9px;
-  animation: frame-dot-sequence 18s linear infinite both;
-  animation-delay: calc((var(--card-index, 0)) * -4.5s);
   z-index: 2;
 }
 
-.projects-showcase__frame-line i:nth-child(2) { animation-delay: -4.5s; }
-.projects-showcase__frame-line i:nth-child(3) { animation-delay: -9s; }
-.projects-showcase__frame-line i:nth-child(4) { animation-delay: -13.5s; }
+.projects-showcase__frame-line i.is-current {
+  background: var(--accent-secondary);
+  box-shadow: 0 0 18px var(--accent-secondary);
+  opacity: 1;
+  transform: scale(1.35);
+}
 
 .holo-project-grid {
   height: 100%;
@@ -2084,7 +2085,7 @@ h3 {
   top: 50%;
   transform-style: preserve-3d;
   width: clamp(380px, 34vw, 500px);
-  animation: wind-card-walk 18s cubic-bezier(0.48, 0.08, 0.2, 1) infinite both;
+  animation: wind-card-walk 18s linear infinite both;
   animation-delay: calc(var(--card-index) * -4.5s);
   will-change: opacity, transform;
   z-index: 1;
@@ -2092,11 +2093,6 @@ h3 {
 
 .holo-project-grid.is-paused .holo-project-card {
   animation-play-state: paused;
-}
-
-.holo-project-card:hover,
-.holo-project-card:focus-visible {
-  z-index: 20;
 }
 
 .holo-project-card__surface {
@@ -2132,11 +2128,22 @@ h3 {
   position: absolute;
 }
 
-.holo-project-card:hover .holo-project-card__surface,
-.holo-project-card:focus-visible .holo-project-card__surface {
+.holo-project-grid.is-paused .holo-project-card.is-current .holo-project-card__surface {
   filter: brightness(0.72);
   opacity: 0.48;
   transform: translate3d(150px, -170px, 70px) rotateZ(8deg) scale(0.64);
+}
+
+.holo-project-hit-area {
+  background: transparent;
+  cursor: pointer;
+  height: min(500px, 47vh);
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate3d(-50%, -50%, 1px);
+  width: clamp(380px, 34vw, 500px);
+  z-index: 50;
 }
 
 .holo-project-card__meta {
@@ -2527,62 +2534,25 @@ h3 {
 }
 
 @keyframes wind-card-walk {
-  0%, 3% {
-    opacity: 0;
-    pointer-events: none;
-    transform: translate3d(66%, -38%, -240px) rotateX(-4deg) rotateZ(11deg) scale(0.7);
-    z-index: 1;
-  }
-  11% {
-    opacity: 0.24;
-    pointer-events: none;
-    transform: translate3d(36%, -41%, -160px) rotateX(-3deg) rotateZ(7deg) scale(0.78);
-    z-index: 3;
-  }
-  20% {
-    opacity: 0.78;
-    pointer-events: none;
-    transform: translate3d(-12%, -46%, -58px) rotateX(-1deg) rotateZ(2.5deg) scale(0.91);
+  0%, 100% {
+    opacity: 0.58;
+    transform: translate3d(20%, -45%, -130px) rotateX(-2deg) rotateZ(5deg) scale(0.86);
     z-index: 6;
   }
-  24%, 30% {
+  25% {
     opacity: 1;
-    pointer-events: auto;
     transform: translate3d(-50%, -50%, 0) rotateX(0) rotateZ(0) scale(1);
-    z-index: 10;
+    z-index: 12;
   }
-  38% {
-    opacity: 0.76;
-    pointer-events: none;
-    transform: translate3d(-91%, -54%, -66px) rotateX(2deg) rotateZ(-5deg) scale(0.87);
+  50% {
+    opacity: 0.5;
+    transform: translate3d(-120%, -55%, -145px) rotateX(2deg) rotateZ(-6deg) scale(0.84);
     z-index: 6;
   }
-  47% {
-    opacity: 0.25;
-    pointer-events: none;
-    transform: translate3d(-132%, -59%, -170px) rotateX(4deg) rotateZ(-11deg) scale(0.72);
-    z-index: 4;
-  }
-  50%, 100% {
-    opacity: 0;
-    pointer-events: none;
-    transform: translate3d(-158%, -62%, -240px) rotateX(5deg) rotateZ(-15deg) scale(0.64);
+  75% {
+    opacity: 0.16;
+    transform: translate3d(-50%, -39%, -330px) rotateX(-3deg) rotateZ(0) scale(0.66);
     z-index: 1;
-  }
-}
-
-@keyframes frame-dot-sequence {
-  0%, 20%, 38%, 100% {
-    background: var(--muted-text);
-    box-shadow: none;
-    opacity: 0.42;
-    transform: scale(1);
-  }
-  24%, 30% {
-    background: var(--accent-secondary);
-    box-shadow: 0 0 18px var(--accent-secondary);
-    opacity: 1;
-    transform: scale(1.35);
   }
 }
 
@@ -2701,6 +2671,11 @@ h3 {
     width: min(80vw, 370px);
   }
 
+  .holo-project-hit-area {
+    height: 455px;
+    width: min(80vw, 370px);
+  }
+
   .projects-showcase__about { margin-top: 4px; }
 
   .about-story { min-height: 0; }
@@ -2779,6 +2754,7 @@ h3 {
   .projects-showcase__frame { border-radius: 28px; height: 490px; }
   .holo-project-grid { height: 100%; }
   .holo-project-card { height: 410px; width: min(82vw, 330px); }
+  .holo-project-hit-area { height: 410px; width: min(82vw, 330px); }
   .about-story { padding-inline: 22px; }
   .about-story__intro h2 { font-size: 3.2rem; }
 
@@ -2812,8 +2788,7 @@ h3 {
 @media (hover: none) {
   .screen-hologram { display: none; }
 
-  .holo-project-card:hover .holo-project-card__surface,
-  .holo-project-card:focus-visible .holo-project-card__surface {
+  .holo-project-grid.is-paused .holo-project-card.is-current .holo-project-card__surface {
     filter: none;
     opacity: 1;
     transform: none;
@@ -2826,23 +2801,18 @@ h3 {
   .immersive-scene { opacity: 0.35; }
   .motion-ready [data-reveal] { opacity: 1; transform: none; }
   .holo-project-grid {
-    display: flex;
-    gap: 18px;
     height: 100%;
-    overflow-x: auto;
-    padding: 70px 24px 50px;
-    scroll-snap-type: x mandatory;
+    overflow: hidden;
   }
   .holo-project-card {
     animation: none !important;
-    flex: 0 0 min(78vw, 400px);
-    height: 410px;
-    left: auto;
+    display: none;
+  }
+  .holo-project-card.is-current {
+    display: block;
+    left: 50%;
     opacity: 1;
-    position: relative;
-    top: auto;
-    transform: none !important;
-    width: min(78vw, 400px);
-    scroll-snap-align: center;
+    top: 50%;
+    transform: translate3d(-50%, -50%, 0) !important;
   }
 }

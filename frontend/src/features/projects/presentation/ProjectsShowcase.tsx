@@ -16,6 +16,8 @@ export function ProjectsShowcase() {
   const navigationTimer = useRef<number | null>(null);
   const [enteringSlug, setEnteringSlug] = useState<string | null>(null);
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
+  const [activeIndex, setActiveIndex] = useState(Math.min(1, projects.length - 1));
+  const activeProject = projects[activeIndex] ?? projects[0];
   const hoveredProject = projects.find((project) => project.slug === hoveredSlug) ?? null;
 
   useEffect(() => {
@@ -24,6 +26,22 @@ export function ProjectsShowcase() {
       if (navigationTimer.current) window.clearTimeout(navigationTimer.current);
     };
   }, [projects, router]);
+
+  useEffect(() => {
+    if (
+      hoveredSlug ||
+      projects.length < 2 ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const interval = window.setInterval(() => {
+      setActiveIndex((index) => (index - 1 + projects.length) % projects.length);
+    }, 4500);
+
+    return () => window.clearInterval(interval);
+  }, [hoveredSlug, projects.length]);
 
   function openProject(event: MouseEvent<HTMLAnchorElement>, slug: string) {
     if (
@@ -71,16 +89,10 @@ export function ProjectsShowcase() {
             } as CSSProperties;
 
             return (
-              <Link
-                aria-label={`${title} — ${t("open_project_label")}`}
-                className="holo-project-card"
-                href={`/projects/${project.slug}`}
+              <div
+                aria-hidden="true"
+                className={`holo-project-card${index === activeIndex ? " is-current" : ""}`}
                 key={project.slug}
-                onBlur={() => setHoveredSlug(null)}
-                onClick={(event) => openProject(event, project.slug)}
-                onFocus={() => setHoveredSlug(project.slug)}
-                onMouseEnter={() => setHoveredSlug(project.slug)}
-                onMouseLeave={() => setHoveredSlug(null)}
                 style={style}
               >
                 <article className="holo-project-card__surface">
@@ -100,13 +112,28 @@ export function ProjectsShowcase() {
                     <ArrowIcon direction="up-right" />
                   </span>
                 </article>
-              </Link>
+              </div>
             );
           })}
+
+          {activeProject ? (
+            <Link
+              aria-label={`${t(`${activeProject.slug}_title`)} — ${t("open_project_label")}`}
+              className="holo-project-hit-area"
+              href={`/projects/${activeProject.slug}`}
+              onBlur={() => setHoveredSlug(null)}
+              onClick={(event) => openProject(event, activeProject.slug)}
+              onFocus={() => setHoveredSlug(activeProject.slug)}
+              onMouseEnter={() => setHoveredSlug(activeProject.slug)}
+              onMouseLeave={() => setHoveredSlug(null)}
+            />
+          ) : null}
         </div>
 
         <div className="projects-showcase__frame-line" aria-hidden="true">
-          {projects.map((project) => <i key={project.slug} />)}
+          {projects.map((project, index) => (
+            <i className={index === activeIndex ? "is-current" : ""} key={project.slug} />
+          ))}
         </div>
       </div>
 
