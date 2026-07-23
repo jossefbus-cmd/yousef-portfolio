@@ -2078,21 +2078,65 @@ h3 {
   display: block;
   height: min(500px, 47vh);
   left: 50%;
-  opacity: 0;
   pointer-events: none;
   perspective: 1200px;
   position: absolute;
   top: 50%;
   transform-style: preserve-3d;
   width: clamp(380px, 34vw, 500px);
-  animation: wind-card-walk 18s linear infinite both;
-  animation-delay: calc(var(--card-index) * -4.5s);
+  transition:
+    opacity 560ms ease,
+    transform 720ms cubic-bezier(0.22, 0.78, 0.22, 1);
   will-change: opacity, transform;
   z-index: 1;
 }
 
-.holo-project-grid.is-paused .holo-project-card {
-  animation-play-state: paused;
+.holo-project-card.is-current {
+  opacity: 1;
+  transform: translate3d(-50%, -50%, 0) rotateX(0) rotateZ(0) scale(1);
+  z-index: 12;
+}
+
+.holo-project-card.is-next {
+  opacity: 0.72;
+  transform: translate3d(calc(-50% + 40px), calc(-50% + 24px), -72px) rotateZ(2.8deg) scale(0.94);
+  z-index: 9;
+}
+
+.holo-project-card.is-back {
+  opacity: 0.38;
+  transform: translate3d(calc(-50% + 78px), calc(-50% + 46px), -150px) rotateZ(5.2deg) scale(0.87);
+  z-index: 6;
+}
+
+.holo-project-card.is-tail {
+  opacity: 0;
+  transform: translate3d(calc(-50% + 112px), calc(-50% + 66px), -230px) rotateZ(7deg) scale(0.8);
+  z-index: 2;
+}
+
+.holo-project-grid.is-advancing .holo-project-card.is-current {
+  opacity: 0;
+  transform: translate3d(-145%, -66%, 90px) rotateX(4deg) rotateZ(-13deg) scale(0.84);
+  z-index: 15;
+}
+
+.holo-project-grid.is-advancing .holo-project-card.is-next {
+  opacity: 1;
+  transform: translate3d(-50%, -50%, 0) rotateX(0) rotateZ(0) scale(1);
+  z-index: 12;
+}
+
+.holo-project-grid.is-advancing .holo-project-card.is-back {
+  opacity: 0.72;
+  transform: translate3d(calc(-50% + 40px), calc(-50% + 24px), -72px) rotateZ(2.8deg) scale(0.94);
+  z-index: 9;
+}
+
+.holo-project-grid.is-advancing .holo-project-card.is-tail {
+  opacity: 0.38;
+  transform: translate3d(calc(-50% + 78px), calc(-50% + 46px), -150px) rotateZ(5.2deg) scale(0.87);
+  z-index: 6;
 }
 
 .holo-project-card__surface {
@@ -2533,29 +2577,6 @@ h3 {
   50% { transform: translate3d(62px, -48px, 0); }
 }
 
-@keyframes wind-card-walk {
-  0%, 100% {
-    opacity: 0.58;
-    transform: translate3d(20%, -45%, -130px) rotateX(-2deg) rotateZ(5deg) scale(0.86);
-    z-index: 6;
-  }
-  25% {
-    opacity: 1;
-    transform: translate3d(-50%, -50%, 0) rotateX(0) rotateZ(0) scale(1);
-    z-index: 12;
-  }
-  50% {
-    opacity: 0.5;
-    transform: translate3d(-120%, -55%, -145px) rotateX(2deg) rotateZ(-6deg) scale(0.84);
-    z-index: 6;
-  }
-  75% {
-    opacity: 0.16;
-    transform: translate3d(-50%, -39%, -330px) rotateX(-3deg) rotateZ(0) scale(0.66);
-    z-index: 1;
-  }
-}
-
 @keyframes screen-hologram-float {
   0%, 100% { transform: perspective(1000px) translateY(0) rotateX(4deg); }
   50% { transform: perspective(1000px) translateY(-10px) rotateX(1deg); }
@@ -2805,7 +2826,6 @@ h3 {
     overflow: hidden;
   }
   .holo-project-card {
-    animation: none !important;
     display: none;
   }
   .holo-project-card.is-current {

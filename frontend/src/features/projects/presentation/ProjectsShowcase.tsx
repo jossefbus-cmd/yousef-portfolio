@@ -17,6 +17,7 @@ export function ProjectsShowcase() {
   const [enteringSlug, setEnteringSlug] = useState<string | null>(null);
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
   const [activeIndex, setActiveIndex] = useState(Math.min(1, projects.length - 1));
+  const [isAdvancing, setIsAdvancing] = useState(false);
   const activeProject = projects[activeIndex] ?? projects[0];
   const hoveredProject = projects.find((project) => project.slug === hoveredSlug) ?? null;
 
@@ -37,11 +38,22 @@ export function ProjectsShowcase() {
     }
 
     const interval = window.setInterval(() => {
-      setActiveIndex((index) => (index - 1 + projects.length) % projects.length);
-    }, 4500);
+      setIsAdvancing(true);
+    }, 2000);
 
     return () => window.clearInterval(interval);
   }, [hoveredSlug, projects.length]);
+
+  useEffect(() => {
+    if (!isAdvancing || projects.length < 2) return;
+
+    const transitionTimer = window.setTimeout(() => {
+      setActiveIndex((index) => (index + 1) % projects.length);
+      setIsAdvancing(false);
+    }, 720);
+
+    return () => window.clearTimeout(transitionTimer);
+  }, [isAdvancing, projects.length]);
 
   function openProject(event: MouseEvent<HTMLAnchorElement>, slug: string) {
     if (
@@ -77,21 +89,32 @@ export function ProjectsShowcase() {
         </div>
 
         <div
-          className={`holo-project-grid${hoveredSlug ? " is-paused" : ""}`}
+          className={[
+            "holo-project-grid",
+            hoveredSlug ? "is-paused" : "",
+            isAdvancing ? "is-advancing" : "",
+          ].filter(Boolean).join(" ")}
           aria-label={t("showcase_title")}
         >
           {projects.map((project, index) => {
             const title = t(`${project.slug}_title`);
+            const deckPosition = (index - activeIndex + projects.length) % projects.length;
+            const positionClass = deckPosition === 0
+              ? "is-current"
+              : deckPosition === 1
+                ? "is-next"
+                : deckPosition === 2
+                  ? "is-back"
+                  : "is-tail";
             const style = {
               "--project-accent": project.accent,
               "--project-accent-alt": project.accentAlt,
-              "--card-index": index,
             } as CSSProperties;
 
             return (
               <div
                 aria-hidden="true"
-                className={`holo-project-card${index === activeIndex ? " is-current" : ""}`}
+                className={`holo-project-card ${positionClass}`}
                 key={project.slug}
                 style={style}
               >
