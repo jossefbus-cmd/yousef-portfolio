@@ -1951,9 +1951,120 @@ h3 {
   margin-bottom: 5px;
 }
 
+.projects-showcase__frame {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.075), transparent 38%),
+    var(--surface);
+  border: 1px solid var(--panel-border);
+  border-radius: clamp(28px, 3vw, 46px);
+  box-shadow:
+    0 38px 110px var(--panel-shadow),
+    inset 0 1px rgba(255, 255, 255, 0.16);
+  height: clamp(570px, 62vh, 730px);
+  overflow: hidden;
+  position: relative;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+.projects-showcase__frame::before {
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 34px 34px;
+  content: "";
+  inset: 0;
+  opacity: 0.8;
+  pointer-events: none;
+  position: absolute;
+}
+
+.projects-showcase__frame::after {
+  border: 1px solid rgba(168, 212, 244, 0.12);
+  border-radius: 50%;
+  content: "";
+  height: 560px;
+  left: 50%;
+  pointer-events: none;
+  position: absolute;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: 560px;
+}
+
+.projects-showcase__frame-chrome {
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-text);
+  display: flex;
+  font-family: monospace;
+  font-size: 0.58rem;
+  gap: 7px;
+  height: 48px;
+  left: 0;
+  letter-spacing: 0.08em;
+  padding: 0 20px;
+  position: absolute;
+  right: 0;
+  text-transform: uppercase;
+  top: 0;
+  z-index: 14;
+}
+
+.projects-showcase__frame-chrome span { margin-inline-end: auto; }
+
+.projects-showcase__frame-chrome i {
+  background: var(--accent-secondary);
+  border-radius: 50%;
+  height: 6px;
+  opacity: 0.4;
+  width: 6px;
+}
+
+.projects-showcase__frame-chrome i:nth-last-child(2) { opacity: 0.7; }
+.projects-showcase__frame-chrome i:last-child { box-shadow: 0 0 13px var(--accent-secondary); opacity: 1; }
+
+.projects-showcase__frame-line {
+  align-items: center;
+  bottom: 22px;
+  display: flex;
+  gap: 10px;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  z-index: 15;
+}
+
+.projects-showcase__frame-line::before {
+  background: var(--border);
+  content: "";
+  height: 1px;
+  left: -64px;
+  position: absolute;
+  right: -64px;
+}
+
+.projects-showcase__frame-line i {
+  background: var(--muted-text);
+  border: 3px solid var(--background);
+  border-radius: 50%;
+  height: 9px;
+  opacity: 0.48;
+  position: relative;
+  width: 9px;
+  animation: frame-dot-sequence 18s linear infinite both;
+  animation-delay: calc((var(--card-index, 0)) * -4.5s);
+  z-index: 2;
+}
+
+.projects-showcase__frame-line i:nth-child(2) { animation-delay: -4.5s; }
+.projects-showcase__frame-line i:nth-child(3) { animation-delay: -9s; }
+.projects-showcase__frame-line i:nth-child(4) { animation-delay: -13.5s; }
+
 .holo-project-grid {
-  height: clamp(390px, 47vh, 560px);
+  height: 100%;
   isolation: isolate;
+  overflow: hidden;
   perspective: 1600px;
   position: relative;
   transform-style: preserve-3d;
@@ -1961,14 +2072,14 @@ h3 {
 
 .holo-project-card {
   display: block;
-  height: min(470px, 44vh);
+  height: min(590px, 54vh);
   left: 50%;
   opacity: 0;
   perspective: 1200px;
   position: absolute;
   top: 50%;
   transform-style: preserve-3d;
-  width: clamp(245px, 28vw, 360px);
+  width: clamp(380px, 34vw, 500px);
   animation: wind-card-walk 18s cubic-bezier(0.48, 0.08, 0.2, 1) infinite both;
   animation-delay: calc(var(--card-index) * -4.5s);
   will-change: opacity, transform;
@@ -2020,9 +2131,9 @@ h3 {
 
 .holo-project-card:hover .holo-project-card__surface,
 .holo-project-card:focus-visible .holo-project-card__surface {
-  filter: blur(1px) brightness(0.74);
-  opacity: 0.54;
-  transform: translate3d(0, -14px, -10px) scale(0.9);
+  filter: brightness(0.72);
+  opacity: 0.48;
+  transform: translate3d(150px, -170px, 70px) rotateZ(8deg) scale(0.64);
 }
 
 .holo-project-card__meta {
@@ -2052,6 +2163,19 @@ h3 {
   height: auto;
   margin: 7px -5px 12px;
   min-height: 150px;
+}
+
+.holo-project-card__surface > .project-art .project-art__browser {
+  height: 64%;
+  inset: 13% auto auto 6%;
+  width: 74%;
+}
+
+.holo-project-card__surface > .project-art .project-art__device {
+  bottom: -10%;
+  height: 76%;
+  right: 7%;
+  width: 25%;
 }
 
 .holo-project-card__copy {
@@ -2111,79 +2235,119 @@ h3 {
   animation: hologram-scan 5.5s linear infinite;
 }
 
-.holo-project-card__beam {
-  background: linear-gradient(180deg, rgba(98, 176, 255, 0), rgba(98, 176, 255, 0.14), rgba(98, 176, 255, 0));
-  clip-path: polygon(42% 100%, 58% 100%, 94% 0, 6% 0);
-  height: 68%;
-  left: 5%;
+.screen-hologram {
+  align-items: center;
+  display: flex;
+  inset: 0;
+  justify-content: center;
   opacity: 0;
   pointer-events: none;
-  position: absolute;
-  top: -60%;
-  transform: scaleY(0.3);
-  transform-origin: 50% 100%;
-  transition: opacity 280ms ease, transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
-  width: 90%;
-  z-index: 16;
+  position: fixed;
+  transform: scale(0.86);
+  transition: opacity 280ms ease, transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+  visibility: hidden;
+  z-index: 240;
 }
 
-.holo-project-card__projection {
+.screen-hologram::before {
+  background: radial-gradient(ellipse, rgba(98, 176, 255, 0.16), transparent 68%);
+  content: "";
+  height: min(82vh, 780px);
+  position: absolute;
+  width: min(82vw, 940px);
+}
+
+.screen-hologram.is-active {
+  opacity: 1;
+  transform: scale(1);
+  visibility: visible;
+}
+
+.screen-hologram__panel {
   align-items: center;
   background:
     repeating-linear-gradient(180deg, transparent 0 4px, rgba(98, 176, 255, 0.06) 5px 6px),
-    linear-gradient(160deg, rgba(5, 17, 31, 0.91), rgba(35, 91, 139, 0.65));
-  border: 1px solid rgba(168, 212, 244, 0.5);
-  border-radius: 22px;
-  box-shadow: 0 0 60px rgba(98, 176, 255, 0.28), inset 0 0 35px rgba(98, 176, 255, 0.14);
+    linear-gradient(160deg, rgba(5, 17, 31, 0.86), rgba(35, 91, 139, 0.62));
+  border: 1px solid rgba(168, 212, 244, 0.62);
+  border-radius: clamp(26px, 3vw, 46px);
+  box-shadow:
+    0 0 100px rgba(98, 176, 255, 0.33),
+    inset 0 0 48px rgba(98, 176, 255, 0.16);
   display: flex;
   flex-direction: column;
-  height: 76%;
+  height: min(58vh, 560px);
   justify-content: flex-end;
-  left: 4%;
-  opacity: 0;
   overflow: hidden;
-  padding: 16px;
-  pointer-events: none;
-  position: absolute;
-  top: -72%;
-  transform: translate3d(0, 48px, 90px) rotateX(32deg) scale(0.7);
-  transform-origin: 50% 100%;
-  transition: opacity 260ms ease, transform 460ms cubic-bezier(0.16, 1, 0.3, 1);
-  width: 92%;
-  z-index: 18;
+  padding: 28px;
+  position: relative;
+  transform: perspective(1000px) rotateX(4deg);
+  width: min(64vw, 720px);
+  animation: screen-hologram-float 3.8s ease-in-out infinite;
+  z-index: 2;
 }
 
-.holo-project-card__projection .project-art {
-  inset: 4px 4px auto;
-  height: 67%;
+.screen-hologram__panel::after {
+  background: linear-gradient(90deg, transparent, rgba(168, 212, 244, 0.82), transparent);
+  bottom: 0;
+  content: "";
+  height: 1px;
+  left: 7%;
+  position: absolute;
+  right: 7%;
+}
+
+.screen-hologram__panel > .project-art {
+  inset: 18px 24px auto;
+  height: 73%;
   position: absolute;
 }
 
-.holo-project-card__projection strong {
-  font-size: 1.15rem;
+.screen-hologram__panel .project-art__browser {
+  height: 68%;
+  inset: 13% auto auto 7%;
+  width: 76%;
+}
+
+.screen-hologram__panel .project-art__device {
+  bottom: -9%;
+  height: 78%;
+  right: 7%;
+  width: 24%;
+}
+
+.screen-hologram__panel > div {
+  align-items: end;
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  width: 100%;
+  z-index: 3;
+}
+
+.screen-hologram__panel strong {
+  color: #eef8ff;
+  font-size: clamp(1.6rem, 3vw, 3rem);
   position: relative;
   text-shadow: 0 0 18px rgba(98, 176, 255, 0.8);
-  z-index: 2;
 }
 
-.holo-project-card__projection i {
+.screen-hologram__panel i {
   color: #cce9ff;
-  font-size: 0.5rem;
+  font-size: 0.68rem;
   font-style: normal;
   position: relative;
-  z-index: 2;
 }
 
-.holo-project-card:hover .holo-project-card__projection,
-.holo-project-card:focus-visible .holo-project-card__projection {
-  opacity: 1;
-  transform: translate3d(0, 0, 90px) rotateX(0) scale(1.08);
-}
-
-.holo-project-card:hover .holo-project-card__beam,
-.holo-project-card:focus-visible .holo-project-card__beam {
-  opacity: 1;
-  transform: scaleY(1);
+.screen-hologram__scan {
+  background: linear-gradient(180deg, transparent, var(--project-accent-alt), transparent);
+  height: 28%;
+  left: 0;
+  opacity: 0.15;
+  position: absolute;
+  right: 0;
+  top: -28%;
+  animation: hologram-scan 3s linear infinite;
+  z-index: 4;
 }
 
 .projects-showcase__about {
@@ -2392,6 +2556,26 @@ h3 {
   }
 }
 
+@keyframes frame-dot-sequence {
+  0%, 22%, 47%, 100% {
+    background: var(--muted-text);
+    box-shadow: none;
+    opacity: 0.42;
+    transform: scale(1);
+  }
+  27%, 41% {
+    background: var(--accent-secondary);
+    box-shadow: 0 0 18px var(--accent-secondary);
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes screen-hologram-float {
+  0%, 100% { transform: perspective(1000px) translateY(0) rotateX(4deg); }
+  50% { transform: perspective(1000px) translateY(-10px) rotateX(1deg); }
+}
+
 @keyframes hologram-scan {
   to { transform: translateY(360%); }
 }
@@ -2477,7 +2661,8 @@ h3 {
   .profile-panel__identity h1 { font-size: clamp(3.8rem, 10vw, 7rem); }
   .profile-panel__identity > p { max-width: 580px; }
   .projects-showcase { padding-bottom: 30px; }
-  .holo-project-grid { height: 520px; }
+  .projects-showcase__frame { height: 650px; }
+  .holo-project-grid { height: 100%; }
 }
 
 @media (max-width: 800px) {
@@ -2492,14 +2677,12 @@ h3 {
   .projects-showcase__heading { grid-template-columns: 1fr; }
   .projects-showcase__heading > p:last-child { margin-top: 14px; max-width: 500px; }
 
-  .holo-project-grid {
-    height: 510px;
-    margin-inline: -18px;
-  }
+  .projects-showcase__frame { height: 570px; }
+  .holo-project-grid { height: 100%; margin-inline: 0; }
 
   .holo-project-card {
-    height: 410px;
-    width: min(76vw, 330px);
+    height: 455px;
+    width: min(80vw, 370px);
   }
 
   .projects-showcase__about { margin-top: 4px; }
@@ -2577,8 +2760,9 @@ h3 {
 
   .profile-panel__identity h1 { font-size: 4rem; }
   .projects-showcase__heading h2 { font-size: 3.3rem; }
-  .holo-project-grid { height: 475px; }
-  .holo-project-card { height: 390px; width: min(80vw, 315px); }
+  .projects-showcase__frame { border-radius: 28px; height: 525px; }
+  .holo-project-grid { height: 100%; }
+  .holo-project-card { height: 410px; width: min(82vw, 330px); }
   .about-story { padding-inline: 22px; }
   .about-story__intro h2 { font-size: 3.2rem; }
 
@@ -2610,13 +2794,13 @@ h3 {
 }
 
 @media (hover: none) {
-  .holo-project-card__projection,
-  .holo-project-card__beam {
-    display: none;
-  }
+  .screen-hologram { display: none; }
 
-  .holo-project-card:active {
-    filter: brightness(1.08);
+  .holo-project-card:hover .holo-project-card__surface,
+  .holo-project-card:focus-visible .holo-project-card__surface {
+    filter: none;
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -2626,19 +2810,23 @@ h3 {
   .immersive-scene { opacity: 0.35; }
   .motion-ready [data-reveal] { opacity: 1; transform: none; }
   .holo-project-grid {
-    display: grid;
+    display: flex;
     gap: 18px;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    height: auto;
+    height: 100%;
+    overflow-x: auto;
+    padding: 70px 24px 50px;
+    scroll-snap-type: x mandatory;
   }
   .holo-project-card {
     animation: none !important;
+    flex: 0 0 min(78vw, 400px);
     height: 410px;
     left: auto;
     opacity: 1;
     position: relative;
     top: auto;
     transform: none !important;
-    width: auto;
+    width: min(78vw, 400px);
+    scroll-snap-align: center;
   }
 }

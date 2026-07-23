@@ -77,6 +77,9 @@ test("keeps project motion autonomous, navigable, and lightweight", async () => 
   assert.match(showcase, /router\.prefetch/);
   assert.match(showcase, /setEnteringSlug/);
   assert.match(showcase, /hologram-entry/);
+  assert.match(showcase, /projects-showcase__frame/);
+  assert.match(showcase, /screen-hologram/);
+  assert.match(showcase, /setHoveredSlug/);
   assert.match(showcase, /href=\{`\/projects\/\$\{project\.slug\}`\}/);
   assert.match(showcase, /prefers-reduced-motion/);
   assert.doesNotMatch(showcase, /requestAnimationFrame|window\.addEventListener\("scroll"/);
@@ -84,6 +87,8 @@ test("keeps project motion autonomous, navigable, and lightweight", async () => 
   assert.match(styles, /@keyframes wind-card-walk/);
   assert.match(styles, /animation-delay: calc\(var\(--card-index\) \* -4\.5s\)/);
   assert.match(styles, /backdrop-filter: blur\(30px\)/);
+  assert.match(styles, /\.screen-hologram[\s\S]*position: fixed/);
+  assert.match(styles, /translate3d\(150px, -170px, 70px\).*scale\(0\.64\)/);
   assert.doesNotMatch(styles, /@keyframes project-card-turn/);
   assert.match(hero, /portfolio-header/);
   assert.match(hero, /profile-photo/);

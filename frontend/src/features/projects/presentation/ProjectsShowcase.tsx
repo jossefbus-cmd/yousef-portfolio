@@ -15,6 +15,8 @@ export function ProjectsShowcase() {
   const projects = listProjects();
   const navigationTimer = useRef<number | null>(null);
   const [enteringSlug, setEnteringSlug] = useState<string | null>(null);
+  const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
+  const hoveredProject = projects.find((project) => project.slug === hoveredSlug) ?? null;
 
   useEffect(() => {
     projects.forEach((project) => router.prefetch(`/projects/${project.slug}`));
@@ -50,51 +52,81 @@ export function ProjectsShowcase() {
         <p>{t("showcase_description")}</p>
       </div>
 
-      <div className="holo-project-grid" aria-label={t("showcase_title")}>
-        {projects.map((project, index) => {
-          const title = t(`${project.slug}_title`);
-          const style = {
-            "--project-accent": project.accent,
-            "--project-accent-alt": project.accentAlt,
-            "--card-index": index,
-          } as CSSProperties;
+      <div className="projects-showcase__frame">
+        <div className="projects-showcase__frame-chrome" aria-hidden="true">
+          <span>{t("showcase_frame_label")}</span>
+          <i /><i /><i />
+        </div>
 
-          return (
-            <Link
-              aria-label={`${title} — ${t("open_project_label")}`}
-              className="holo-project-card"
-              href={`/projects/${project.slug}`}
-              key={project.slug}
-              onClick={(event) => openProject(event, project.slug)}
-              style={style}
-            >
-              <span className="holo-project-card__beam" aria-hidden="true" />
-              <div className="holo-project-card__projection" aria-hidden="true">
-                <ProjectArtwork project={project} />
-                <strong>{title}</strong>
-                <i>{t("preview_label")}</i>
-              </div>
+        <div className="holo-project-grid" aria-label={t("showcase_title")}>
+          {projects.map((project, index) => {
+            const title = t(`${project.slug}_title`);
+            const style = {
+              "--project-accent": project.accent,
+              "--project-accent-alt": project.accentAlt,
+              "--card-index": index,
+            } as CSSProperties;
 
-              <article className="holo-project-card__surface">
-                <span className="holo-project-card__scan" aria-hidden="true" />
-                <span className="holo-project-card__meta">
-                  <i>{t(`${project.slug}_category`)}</i>
-                  <b>{project.year}</b>
-                </span>
-                <ProjectArtwork project={project} />
-                <span className="holo-project-card__copy">
-                  <strong>{title}</strong>
-                  <small>{t(`${project.slug}_stack`)}</small>
-                  <p>{t(`${project.slug}_summary`)}</p>
-                </span>
-                <span className="holo-project-card__open">
-                  {t("open_project_label")}
-                  <ArrowIcon direction="up-right" />
-                </span>
-              </article>
-            </Link>
-          );
-        })}
+            return (
+              <Link
+                aria-label={`${title} — ${t("open_project_label")}`}
+                className="holo-project-card"
+                href={`/projects/${project.slug}`}
+                key={project.slug}
+                onBlur={() => setHoveredSlug(null)}
+                onClick={(event) => openProject(event, project.slug)}
+                onFocus={() => setHoveredSlug(project.slug)}
+                onMouseEnter={() => setHoveredSlug(project.slug)}
+                onMouseLeave={() => setHoveredSlug(null)}
+                style={style}
+              >
+                <article className="holo-project-card__surface">
+                  <span className="holo-project-card__scan" aria-hidden="true" />
+                  <span className="holo-project-card__meta">
+                    <i>{t(`${project.slug}_category`)}</i>
+                    <b>{project.year}</b>
+                  </span>
+                  <ProjectArtwork project={project} />
+                  <span className="holo-project-card__copy">
+                    <strong>{title}</strong>
+                    <small>{t(`${project.slug}_stack`)}</small>
+                    <p>{t(`${project.slug}_summary`)}</p>
+                  </span>
+                  <span className="holo-project-card__open">
+                    {t("open_project_label")}
+                    <ArrowIcon direction="up-right" />
+                  </span>
+                </article>
+              </Link>
+            );
+          })}
+        </div>
+
+        <div className="projects-showcase__frame-line" aria-hidden="true">
+          {projects.map((project) => <i key={project.slug} />)}
+        </div>
+      </div>
+
+      <div
+        aria-hidden={!hoveredProject}
+        className={`screen-hologram${hoveredProject ? " is-active" : ""}`}
+      >
+        {hoveredProject ? (
+          <div
+            className="screen-hologram__panel"
+            style={{
+              "--project-accent": hoveredProject.accent,
+              "--project-accent-alt": hoveredProject.accentAlt,
+            } as CSSProperties}
+          >
+            <span className="screen-hologram__scan" aria-hidden="true" />
+            <ProjectArtwork project={hoveredProject} />
+            <div>
+              <strong>{t(`${hoveredProject.slug}_title`)}</strong>
+              <i>{t("preview_label")}</i>
+            </div>
+          </div>
+        ) : null}
       </div>
 
       <a className="projects-showcase__about" href="#about">
