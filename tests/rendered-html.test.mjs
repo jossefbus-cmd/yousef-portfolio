@@ -19,11 +19,12 @@ test("builds the Yousef portfolio with native Next.js routes", async () => {
 
   await access(new URL("../.next/BUILD_ID", import.meta.url));
   assert.match(homePage, /HeroSection/);
-  assert.match(homePage, /ProjectsHelix/);
+  assert.match(homePage, /ProjectsShowcase/);
   assert.match(projectPage, /ProjectDetailScreen/);
   assert.match(layout, /yousef-portfolio\.svg/);
   assert.match(homeCopy, /Yousef — Apps & Web Developer/);
-  assert.match(homeCopy, /I build mobile apps/);
+  assert.match(homeCopy, /Apps & web developer/);
+  assert.match(homeCopy, /A short story/);
   assert.match(homeCopy, /Programming technologies I work with/);
   assert.match(homeCopy, /Professional profile/);
   assert.match(projectCatalog, /slug: "nabd"/);
@@ -62,9 +63,9 @@ test("keeps features isolated behind integration surfaces", async () => {
   assert.doesNotMatch(detailPresentation, /features\/projects|\.\.\/\.\.\/projects/);
 });
 
-test("keeps project motion sequential and lightweight", async () => {
-  const helix = await readFile(
-    new URL("../frontend/src/features/projects/presentation/ProjectsHelix.tsx", import.meta.url),
+test("keeps project motion autonomous, navigable, and lightweight", async () => {
+  const showcase = await readFile(
+    new URL("../frontend/src/features/projects/presentation/ProjectsShowcase.tsx", import.meta.url),
     "utf8",
   );
   const hero = await readFile(
@@ -72,18 +73,16 @@ test("keeps project motion sequential and lightweight", async () => {
     "utf8",
   );
 
-  assert.match(helix, /targetPosition/);
-  assert.match(helix, /1 - Math\.exp\(-deltaTime \/ smoothingTime\)/);
-  assert.match(helix, /distance <= visibleRange/);
-  assert.match(helix, /const smoothingTime = prefersReducedMotion \? 28 : 52/);
-  assert.doesNotMatch(helix, /chapterProgress|limitedDelta \* 150/);
-  assert.doesNotMatch(helix, /style\.filter/);
-  assert.match(hero, /href="#top"/);
-  assert.match(hero, /href="#about"/);
-  assert.match(hero, /href="#work"/);
-  assert.match(hero, /href="#stack"/);
-  assert.match(hero, /href="#contact"/);
-  assert.match(hero, /from "\.\.\/\.\.\/immersive-scene\/integration"/);
+  assert.match(showcase, /router\.prefetch/);
+  assert.match(showcase, /setEnteringSlug/);
+  assert.match(showcase, /hologram-entry/);
+  assert.match(showcase, /href=\{`\/projects\/\$\{project\.slug\}`\}/);
+  assert.match(showcase, /prefers-reduced-motion/);
+  assert.doesNotMatch(showcase, /requestAnimationFrame|window\.addEventListener\("scroll"/);
+  assert.match(hero, /portfolio-header/);
+  assert.match(hero, /profile-photo/);
+  assert.match(hero, /profileLinks/);
+  assert.doesNotMatch(hero, /site-nav|ImmersiveScene/);
 });
 
 test("renders the interactive 3D scene with performance and accessibility guards", async () => {

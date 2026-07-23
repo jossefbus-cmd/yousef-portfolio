@@ -9,7 +9,10 @@ The application is composed in `app/`, while product code lives under `frontend/
 - A feature may communicate with another feature only through that public integration surface.
 - Theme preference is an isolated feature: storage lives in `data`, theme types in `domain`, and the provider/switcher in `presentation`.
 - Brand colors are semantic design tokens, so the palette can be changed centrally without editing feature components.
-- The interactive canvas and scroll-reveal choreography live in the isolated `immersive-scene` feature; it owns its rendering data, particle domain model, and presentation lifecycle.
+- `hero` owns the professional profile, profile links, and lightweight page controls.
+- `projects` owns the autonomous card motion, hologram preview, and project navigation.
+- `about` owns the short story chapters and their viewport reveal lifecycle.
+- The optional interactive canvas remains isolated in `immersive-scene`; the current home page does not load it, keeping the portfolio landing experience lighter on mobile.
 - UI text and text formatting live in `languages/<locale>/` and are discovered automatically by the localization registry.
 
 No standalone backend is needed for this static portfolio. If server capabilities are added later, they should live in an independent `trusted-backend/functions/src` boundary rather than inside the frontend.

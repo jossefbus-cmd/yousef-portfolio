@@ -1,15 +1,15 @@
 import { AboutSection } from "../frontend/src/features/about/integration";
-import { ContactSection } from "../frontend/src/features/contact/integration";
 import { HeroSection } from "../frontend/src/features/hero/integration";
-import { ProjectsHelix } from "../frontend/src/features/projects/integration";
+import { ProjectsShowcase } from "../frontend/src/features/projects/integration";
 
 export default function Home() {
   return (
-    <main>
-      <HeroSection />
+    <main className="portfolio-page">
+      <section className="portfolio-home" id="top">
+        <HeroSection />
+        <ProjectsShowcase />
+      </section>
       <AboutSection />
-      <ProjectsHelix />
-      <ContactSection />
     </main>
   );
 }

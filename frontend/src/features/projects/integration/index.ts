@@ -1,3 +1,3 @@
-export { ProjectsHelix } from "../presentation/ProjectsHelix";
+export { ProjectsShowcase } from "../presentation/ProjectsShowcase";
 export { findProject as getPublicProjectBySlug, listProjects as listPublicProjects } from "../data/projectCatalog";
 export type { Project, ProjectSlug } from "../domain/Project";

@@ -1,42 +1,55 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { useLocalization } from "../../../core/localization/LocalizationProvider";
-import { SectionHeading } from "../../../core/ui/SectionHeading";
-import { technologyGroups } from "../data/technologyGroups";
+import { storyChapters } from "../data/storyChapters";
 
 export function AboutSection() {
   const { t } = useLocalization("home");
+  const sectionRef = useRef<HTMLElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.18 },
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section className="about-section" id="about">
-      <div className="about-section__copy" data-reveal>
-        <SectionHeading
-          kicker={t("about_kicker")}
-          title={t("about_title")}
-          description={t("about_body")}
-        />
+    <section
+      className={`about-story${isVisible ? " is-visible" : ""}`}
+      id="about"
+      ref={sectionRef}
+    >
+      <div className="about-story__intro">
+        <p className="section-kicker">{t("story_kicker")}</p>
+        <h2>{t("story_title")}</h2>
+        <p>{t("story_intro")}</p>
       </div>
-      <div className="technology-map" id="stack">
-        <div className="technology-map__intro" data-reveal>
-          <p className="section-kicker">{t("tech_kicker")}</p>
-          <h3>{t("tech_title")}</h3>
-          <p>{t("tech_description")}</p>
-        </div>
-        <div className="technology-map__groups">
-          {technologyGroups.map((group, index) => (
-            <div className="technology-group" data-reveal key={group.titleKey}>
-              <span className="technology-group__index">0{index + 1}</span>
-              <div className="technology-group__content">
-                <h4>{t(group.titleKey)}</h4>
-                <p>{t(group.descriptionKey)}</p>
-                <div className="technology-group__items">
-                  {group.items.map((item) => <strong key={item}>{item}</strong>)}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+
+      <div className="about-story__chapters">
+        {storyChapters.map((chapter) => (
+          <article key={chapter.index}>
+            <span>{chapter.index}</span>
+            <h3>{t(chapter.titleKey)}</h3>
+            <p>{t(chapter.bodyKey)}</p>
+          </article>
+        ))}
       </div>
+
+      <p className="about-story__closing">{t("story_closing")}</p>
     </section>
   );
 }
