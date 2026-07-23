@@ -72,6 +72,7 @@ test("keeps project motion autonomous, navigable, and lightweight", async () => 
     new URL("../frontend/src/features/hero/presentation/HeroSection.tsx", import.meta.url),
     "utf8",
   );
+  const styles = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
 
   assert.match(showcase, /router\.prefetch/);
   assert.match(showcase, /setEnteringSlug/);
@@ -79,6 +80,11 @@ test("keeps project motion autonomous, navigable, and lightweight", async () => 
   assert.match(showcase, /href=\{`\/projects\/\$\{project\.slug\}`\}/);
   assert.match(showcase, /prefers-reduced-motion/);
   assert.doesNotMatch(showcase, /requestAnimationFrame|window\.addEventListener\("scroll"/);
+  assert.doesNotMatch(showcase, /holo-project-card__rotor|holo-project-card__back/);
+  assert.match(styles, /@keyframes wind-card-walk/);
+  assert.match(styles, /animation-delay: calc\(var\(--card-index\) \* -4\.5s\)/);
+  assert.match(styles, /backdrop-filter: blur\(30px\)/);
+  assert.doesNotMatch(styles, /@keyframes project-card-turn/);
   assert.match(hero, /portfolio-header/);
   assert.match(hero, /profile-photo/);
   assert.match(hero, /profileLinks/);

@@ -50,7 +50,7 @@ export function ProjectsShowcase() {
         <p>{t("showcase_description")}</p>
       </div>
 
-      <div className="holo-project-grid">
+      <div className="holo-project-grid" aria-label={t("showcase_title")}>
         {projects.map((project, index) => {
           const title = t(`${project.slug}_title`);
           const style = {
@@ -75,30 +75,23 @@ export function ProjectsShowcase() {
                 <i>{t("preview_label")}</i>
               </div>
 
-              <div className="holo-project-card__rotor">
-                <article className="holo-project-card__face holo-project-card__front">
-                  <span className="holo-project-card__meta">
-                    <i>{t(`${project.slug}_category`)}</i>
-                    <b>{project.year}</b>
-                  </span>
-                  <ProjectArtwork project={project} />
-                  <span className="holo-project-card__copy">
-                    <strong>{title}</strong>
-                    <small>{t(`${project.slug}_stack`)}</small>
-                  </span>
-                </article>
-
-                <article className="holo-project-card__face holo-project-card__back">
-                  <span className="holo-project-card__scan" aria-hidden="true" />
-                  <small>{t("card_back_label")}</small>
+              <article className="holo-project-card__surface">
+                <span className="holo-project-card__scan" aria-hidden="true" />
+                <span className="holo-project-card__meta">
+                  <i>{t(`${project.slug}_category`)}</i>
+                  <b>{project.year}</b>
+                </span>
+                <ProjectArtwork project={project} />
+                <span className="holo-project-card__copy">
                   <strong>{title}</strong>
+                  <small>{t(`${project.slug}_stack`)}</small>
                   <p>{t(`${project.slug}_summary`)}</p>
-                  <span className="holo-project-card__open">
-                    {t("open_project_label")}
-                    <ArrowIcon direction="up-right" />
-                  </span>
-                </article>
-              </div>
+                </span>
+                <span className="holo-project-card__open">
+                  {t("open_project_label")}
+                  <ArrowIcon direction="up-right" />
+                </span>
+              </article>
             </Link>
           );
         })}
