@@ -58,7 +58,10 @@ export function ProjectsShowcase() {
           <i /><i /><i />
         </div>
 
-        <div className="holo-project-grid" aria-label={t("showcase_title")}>
+        <div
+          className={`holo-project-grid${hoveredSlug ? " is-paused" : ""}`}
+          aria-label={t("showcase_title")}
+        >
           {projects.map((project, index) => {
             const title = t(`${project.slug}_title`);
             const style = {

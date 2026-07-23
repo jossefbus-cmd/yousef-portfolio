@@ -80,12 +80,16 @@ test("keeps project motion autonomous, navigable, and lightweight", async () => 
   assert.match(showcase, /projects-showcase__frame/);
   assert.match(showcase, /screen-hologram/);
   assert.match(showcase, /setHoveredSlug/);
+  assert.match(showcase, /holo-project-grid\$\{hoveredSlug \? " is-paused"/);
   assert.match(showcase, /href=\{`\/projects\/\$\{project\.slug\}`\}/);
   assert.match(showcase, /prefers-reduced-motion/);
   assert.doesNotMatch(showcase, /requestAnimationFrame|window\.addEventListener\("scroll"/);
   assert.doesNotMatch(showcase, /holo-project-card__rotor|holo-project-card__back/);
   assert.match(styles, /@keyframes wind-card-walk/);
   assert.match(styles, /animation-delay: calc\(var\(--card-index\) \* -4\.5s\)/);
+  assert.match(styles, /\.holo-project-card\s*\{[\s\S]*pointer-events: none/);
+  assert.match(styles, /24%, 30% \{[\s\S]*pointer-events: auto/);
+  assert.doesNotMatch(styles, /\.holo-project-grid:hover \.holo-project-card/);
   assert.match(styles, /backdrop-filter: blur\(30px\)/);
   assert.match(styles, /\.screen-hologram[\s\S]*position: fixed/);
   assert.match(styles, /translate3d\(150px, -170px, 70px\).*scale\(0\.64\)/);
