@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330">
+<defs>
+<linearGradient id="bg" x1="0" x2=".85" y1="0" y2=".7"><stop stop-color="#ffd9a6"/><stop offset="1" stop-color="#f1a762"/></linearGradient>
+<linearGradient id="bag"><stop stop-color="#12312a"/><stop offset=".09" stop-color="#265447"/><stop offset=".14" stop-color="#326256"/><stop offset=".45" stop-color="#19483d"/><stop offset=".9" stop-color="#103a32"/><stop offset="1" stop-color="#0b2b26"/></linearGradient>
+<radialGradient id="b" cx=".3" cy=".2" r=".8"><stop stop-color="#ab6742"/><stop offset=".5" stop-color="#6d3521"/><stop offset="1" stop-color="#331d17"/></radialGradient>
+<filter id="shadow" width="200%" height="200%" x="-40%" y="-40%"><feDropShadow dx="12" dy="14" stdDeviation="9" flood-color="#60320e" flood-opacity=".45"/></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
+<g id="bean"><ellipse cx="3" cy="5" rx="18" ry="11" fill="#8c4929" opacity=".5" filter="url(#soft)"/><ellipse rx="17" ry="11" fill="url(#b)"/><path d="M-16 -1C-5 6 6 -6 16 0Q11 -5 1 -2Q-12 2 -16 -1" fill="#2a120f"/><path d="M-12 2C-6 6 7 -5 15 1" stroke="#d89361" fill="none"/></g>
+</defs>
+<path fill="url(#bg)" d="M0 0H640V330H0Z"/>
+<circle cx="307" cy="162" r="203" fill="#ffdc9b" opacity=".6"/>
+<path fill="#fff6cf" opacity=".23" d="M0 0H200L0 265ZM300 0H395L130 330H35Z"/>
+<path fill="#c67738" opacity=".3" d="M303 330L425 63L640 235V330Z"/>
+<g transform="translate(316 160) rotate(-12)" filter="url(#shadow)">
+<path fill="url(#bag)" d="M-94 -135L91 -135L88 -91Q77 -49 94 115L87 136Q-10 149 -96 134L-99 115Q-79 -45 -94 -135Z"/>
+<path d="M-95 130L-72 108L-82 -77L-84 70ZM85 -98L75 -73L87 110L92 119" fill="#fff" opacity=".1"/>
+<path d="M-92 -122H90M-90 -108H88M-89 -103H87M-91 132Q0 143 88 132" stroke="#061d1a" opacity=".65" stroke-width="3" fill="none"/>
+<path d="M-91 -119H89M-90 -105H88M-87 129Q0 140 85 129" stroke="#c5ded2" opacity=".36" stroke-width="2" fill="none"/>
+<path d="M-66 -76H66V97H-66Z" fill="#ffefcf"/>
+<circle cy="28" r="33" fill="#fa6837"/>
+<path d="M-66 43Q-36 16 0 45T66 33V97H-66" fill="#edab55"/>
+<path d="M-66 45Q-34 72 13 48T66 51V97H-66" fill="#417762"/>
+<path d="M-66 61C-10 37 35 95 66 69V98H-66" fill="#193f34"/>
+<path d="M-66 74Q-38 52 16 75T66 81M-66 82Q-38 60 16 83T66 89M-66 90Q-38 68 16 91" fill="none" stroke="#daa364" stroke-width="1.6"/>
+<text text-anchor="middle" y="-29" fill="#143c34" font-family="serif" font-size="37" letter-spacing="2">SANA</text>
+<text text-anchor="middle" y="-13" fill="#143c34" font-family="sans-serif" font-size="8" letter-spacing="3">COFFEE</text>
+<text text-anchor="middle" y="115" fill="#ffefcf" font-family="sans-serif" font-size="10" letter-spacing="2">250 G</text>
+</g>
+<use href="#bean" transform="translate(113 196) rotate(38)"/><use href="#bean" transform="translate(147 237) rotate(-45)"/><use href="#bean" transform="translate(175 208) rotate(76) scale(.8)"/><use href="#bean" transform="translate(478 104) rotate(-64)"/><use href="#bean" transform="translate(524 84) rotate(33) scale(.87)"/><use href="#bean" transform="translate(527 245) rotate(71)"/><use href="#bean" transform="translate(126 56) rotate(-23) scale(.75)"/>
+</svg>

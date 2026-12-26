@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#103d35">
+<meta name="description" content="جرّب رحلة طلب من محمصة سَنا، من السلة إلى تأكيد واتساب ولوحة التاجر. محاكاة بدون خصم فعلي.">
+<title>وصْل | رحلة طلب من سَنا</title>
+<style>
+@font-face{font-family:arab;src:url(wasl/Regular.woff);font-display:swap}
+@font-face{font-family:arab;src:url(wasl/Bold.woff);font-weight:700;font-display:swap}
+:root{--ink:#123d34;--green:#076149;--dim:#546f65;--line:#d9e6df;--mint:#e2f4eb;--gold:#ffcd8b}
+*{box-sizing:border-box}body{margin:0;font:16px/1.64 Arial,arab,sans-serif;background:#f3f6f3;color:var(--ink)}
+h1,h2,p,ol{margin:0}button,a{touch-action:manipulation;text-decoration:none;color:inherit;font:inherit;font-weight:bold;cursor:pointer;border:0;background:transparent;padding:0;transition:background .18s,transform .18s}
+button:active:enabled{transform:scale(.98)}button:disabled{cursor:default;opacity:.55}button:focus-visible,a:focus-visible,input:focus-visible+span{outline:3px solid #ed9c43;outline-offset:3px}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.row,.split,.center{display:flex;align-items:center;gap:10px}.split{justify-content:space-between}.center{justify-content:center}
+header{background:#103d35;color:white}.container{width:min(1000px,92%);margin:auto}header .container{height:72px}.logo{font-size:27px;gap:6px}.logo svg{height:36px;width:36px;stroke-width:2.6;color:var(--gold)}.tag{font-size:15px;color:#d0e2dc;border-right:1px solid #ffffff52;margin-right:10px;padding-right:20px}
+#reset{font-size:14px;padding:8px;gap:7px}#auto{font-size:14px;gap:8px;padding:9px 17px;border-radius:30px;background:var(--gold);color:#382912}#auto:hover{background:#ffba66}#auto svg{height:15px;width:15px;fill:currentColor}
+main{margin:clamp(24px,6vh,75px) auto 0;display:grid;grid-template-columns:36% minmax(0,1fr);gap:5%;align-items:start}
+aside{padding:20px 0}h1{font-size:clamp(27px,3vw,38px);line-height:1.5;letter-spacing:-1px}aside>p{color:var(--dim);margin:9px 0 30px;max-width:322px;line-height:1.9}
+ol{position:relative;list-style:none;padding:0}li{display:flex;gap:16px;align-items:center;min-height:84px;position:relative;color:#546c63}
+li:not(:last-child):before{content:'';position:absolute;right:21px;top:50%;height:100%;width:2px;background:#d6e2dc}
+li.complete:before{background:var(--green)}.circle{display:grid;place-items:center;width:44px;height:44px;font-size:18px;font-weight:bold;border-radius:50%;background:#f2f6f3;border:2px solid #cbdcd2;z-index:1;flex:none}
+li b{display:block;font-size:18px}li small{display:block;font-size:14px;margin-top:1px}.active{color:var(--ink)}.active .circle{background:var(--green);border-color:var(--green);color:white;box-shadow:0 0 0 5px #d8eddf}.complete .circle{background:var(--mint);color:var(--green);border-color:var(--green)}.complete b{color:var(--green)}
+article{background:white;border:1px solid #dfe8e3;border-radius:25px;padding:clamp(20px,3vw,34px);box-shadow:0 12px 46px #1532280b;position:relative;overflow:hidden}
+article:before{content:'';position:absolute;top:0;right:0;width:var(--progress);height:5px;background:#e7a24e;transition:width .25s}
+.stepLabel{color:var(--green);font-weight:bold;font-size:14px}#ticket{direction:ltr;color:var(--dim);font-size:14px}
+h2{font-size:25px;margin:12px 0 4px;line-height:1.5}h2:focus{outline:0}#hint{color:var(--dim);margin-bottom:19px;min-height:26px}#stage{animation:show .22s ease-out}small,.small{font-size:14px;color:var(--dim)}
+.art{width:100%;aspect-ratio:2.45;object-fit:cover;display:block;border-radius:16px}#cart{padding:17px 0}.item{font-size:19px;display:block}
+.qty{border:1px solid #c9dcd1;border-radius:12px;gap:0}.qty button{font:24px Arial;width:42px;height:44px}.qty b{text-align:center;min-width:19px}
+.sum{border-top:1px dashed #c7dacf;padding:14px 0 0}.sum b{font-size:23px}
+.cta,.ghost{width:100%;min-height:52px;padding:12px 8px;border-radius:13px}.cta{background:var(--green);color:white;font-size:17px}.cta:hover:enabled{background:#044334}.ghost{color:var(--green);background:var(--mint);font-size:15px}.ghost:hover{background:#d1ebdf}
+#actions{margin-top:19px;display:grid;gap:10px}.note{text-align:center;color:var(--dim);font-size:13px;margin-top:11px}.note svg{width:16px}.case{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:13px;cursor:pointer;margin-top:9px}
+.case:has(input:checked){background:#effaf4;border-color:#16835e;box-shadow:0 0 0 1px #16835e}.case input{margin:0;accent-color:var(--green);height:21px;width:21px;flex:none}.case small{display:block}.case svg{margin-right:auto}
+#invoice,.metrics{background:#f4f7f5;border-radius:14px;padding:14px;margin-bottom:14px}#invoice b{font-size:19px}
+.chat{border-radius:17px;overflow:hidden;background:#f3eee6 url(wasl/pattern.svg);padding-bottom:17px}.chatHead{background:#0b5c4d;padding:12px 16px;color:white}.chatHead small{color:#d5efe5;display:block;font-size:13px}.avatar{border-radius:50%;width:43px;height:43px;color:var(--ink);background:var(--gold)}
+.bubble{box-shadow:0 2px 4px #4834171c;background:white;border-radius:14px 3px 14px 14px;padding:14px 16px 9px;margin:19px 15px 0;width:85%;position:relative}.bubble:after{content:'';position:absolute;right:-8px;top:0;border:8px solid transparent;border-top-color:white;border-left:0}
+.bubble b{color:var(--green)}.bubble p{margin:6px 0}.receipt{padding-top:8px;border-top:1px solid var(--line);margin-top:10px}.bubble time{display:block;text-align:left;color:var(--dim);font-size:12px;direction:ltr}
+#share{color:var(--green);margin-top:12px;text-decoration:underline;text-underline-offset:4px;font-size:15px}.alert,.success{padding:15px;border-radius:13px;background:#fff0db;color:#814515;margin:12px 0}.success{background:var(--mint);color:#095943}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center}.metrics b{display:block;font-size:22px}.metrics div+div{border-inline-start:1px solid #cfddd7}.metrics small{font-size:14px}.log{padding:10px 0;gap:12px}.log+.log{border-top:1px solid #e9eeeb}.log small{display:block}.log .badge{flex:none;border-radius:50%;height:34px;width:34px;background:var(--mint);color:var(--green)}.warn .badge{background:#fff0db;color:#944f24}
+footer{text-align:center;color:var(--dim);font-size:14px;margin:26px 0 14px}footer svg{width:17px}
+@keyframes show{from{transform:translateY(5px);opacity:.3}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:790px){
+main{display:block;margin:0 auto}.container{width:min(94%,560px)}header .container{height:59px}.tag,aside>p,li small{display:none}
+#auto,#reset{font-size:13px}#auto{padding:8px 12px}.logo{font-size:22px}.logo svg{width:29px;height:29px}.row{gap:7px}
+aside{padding:14px 0}h1{font-size:22px;text-align:center;margin-bottom:13px}ol{display:flex}li{width:25%;flex-direction:column;gap:5px;min-height:0}li b{font-size:14px}li:not(:last-child):before{top:16px;right:50%;width:100%;height:2px}.circle{width:33px;height:33px;font-size:16px}.active .circle{box-shadow:0 0 0 3px #d8eddf}.circle svg{width:17px}
+article{padding:18px 16px 14px;border-radius:20px}h2{font-size:21px;margin:7px 0 3px}#hint{font-size:15px;margin-bottom:13px}.art{aspect-ratio:2.25}#cart{padding:12px 0}.item{font-size:17px}.sum{padding-top:10px}.sum b{font-size:20px}#actions{margin-top:13px;gap:8px}.cta,.ghost{min-height:47px;padding:10px 6px}.cta{font-size:16px}.note{margin-top:8px}.case{padding:9px;gap:9px}.case small{font-size:13px}.case svg{width:18px}.metrics{padding:10px 5px}.metrics small{font-size:13px}.metrics b{font-size:19px}footer{font-size:13px;margin-top:17px}.qty button{width:36px}.bubble{font-size:15px}.chatHead{padding:10px 14px}
+}
+@media(max-width:380px){#reset span{display:none}#reset{width:35px}.case svg{display:none}li b{font-size:13px}.qty button{width:33px}.item{font-size:16px}.art{aspect-ratio:2.4}.metrics small{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="container split"><b class="logo row"><svg viewBox="0 0 32 32"><path d="M17 10l4-4a6 6 0 018 9l-6 6a6 6 0 01-9-1M15 22l-4 4a6 6 0 01-8-9l6-6a6 6 0 019 1M11 21l10-10"/></svg>وصْل<span class="tag">متجر سَنا التجريبي</span></b>
+<div class="row"><button class="row" id="reset" aria-label="البدء من جديد"><i data-i="reset"></i><span>من البداية</span></button><button class="center" id="auto"></button></div></div></header>
+<div class="container"><main>
+<aside><h1>من السلة إلى واتساب</h1><p>جرّب الشراء كعميل، ثم افتح لوحة التاجر وتحقّق من المبلغ والرسائل بنفسك.</p>
+<ol aria-label="خطوات التجربة" id="steps"></ol></aside>
+<article id="card"><div class="split"><span class="stepLabel" id="label"></span><b id="ticket"></b></div>
+<h2 id="heading" tabindex="-1"></h2><p id="hint"></p>
+<div id="stage"></div>
+<div id="actions"></div><div class="note center" id="note"></div>
+</article></main>
+<footer class="center"><i data-i="shield"></i>محاكاة ببيانات تجريبية. لا خصم حقيقي ولا إرسال تلقائي.</footer>
+</div>
+<script src="wasl/flow.js"></script>
+</body></html>
