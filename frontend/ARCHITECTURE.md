@@ -10,8 +10,8 @@ The application is composed in `app/`, while product code lives under `frontend/
 - Theme preference is an isolated feature: storage lives in `data`, theme types in `domain`, and the provider/switcher in `presentation`.
 - Brand colors are semantic design tokens, so the palette can be changed centrally without editing feature components.
 - `hero` owns the professional profile, profile links, and lightweight page controls.
-- `projects` owns the accessible project grid, project information, and case study navigation.
-- `about` owns the professional profile, product-building approach and capability groups.
+- `projects` owns the animated hologram card stack, hover and touch previews, accessible project selection and case study navigation.
+- `about` owns the professional profile, product-building story and viewport reveal lifecycle.
 - The optional interactive canvas remains isolated in `immersive-scene`; the current home page does not load it, keeping the portfolio landing experience lighter on mobile.
 - UI text and text formatting live in `languages/<locale>/` and are bundled by the server catalog for both Vercel and Cloudflare Worker usage.
 

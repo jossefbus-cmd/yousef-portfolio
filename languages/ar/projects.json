@@ -1,7 +1,7 @@
 {
   "showcase_kicker": "أعمال مختارة",
-  "showcase_title": "منتجات فعلية، وليست مجرد أفكار.",
-  "showcase_description": "مجموعة من الأنظمة التي عملت عليها، مع توضيح نطاق العمل والمرحلة الحالية لكل مشروع.",
+  "showcase_title": "مشاريعي",
+  "showcase_description": "ستة منتجات فعلية للجوال والويب والأنظمة التي تعمل خلفها. افتح أحد المشاريع لتتعرف على نطاقه ومرحلته الحالية.",
   "open_project_label": "عرض تفاصيل المشروع",
   "shifath_title": "شيفا تي إتش",
   "shifath_category": "الصحة والسياحة العلاجية",
@@ -32,5 +32,12 @@
   "trusted-restaurant_category": "تشغيل وإدارة المطاعم",
   "trusted-restaurant_status": "تكامل واختبارات قبول حية",
   "trusted-restaurant_summary": "نظام تشغيل للمطاعم يربط طلبات الضيوف ومسارات الموظفين وإدارة الفروع وإدارة المنصة.",
-  "trusted-restaurant_stack": "ويب · Firebase · اختبارات آلية"
+  "trusted-restaurant_stack": "ويب · Firebase · اختبارات آلية",
+  "showcase_frame_label": "تسلسل المشاريع",
+  "hologram_entering": "الدخول إلى",
+  "preview_label": "معاينة هولوجرامية توضيحية",
+  "preview_action": "معاينة المشروع",
+  "close_preview": "إغلاق المعاينة",
+  "pause_action": "إيقاف الحركة",
+  "resume_action": "استئناف الحركة"
 }

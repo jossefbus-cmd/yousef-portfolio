@@ -1,7 +1,7 @@
 {
   "showcase_kicker": "Selected work",
-  "showcase_title": "Products, not just concepts.",
-  "showcase_description": "A selection of the systems I've worked on, with their real scope and current stage.",
+  "showcase_title": "My projects",
+  "showcase_description": "Six real products for mobile, web and the systems behind them. Open a project for its scope and current stage.",
   "open_project_label": "Read case study",
   "shifath_title": "ShifaTH",
   "shifath_category": "Healthcare & medical travel",
@@ -32,5 +32,12 @@
   "trusted-restaurant_category": "Restaurant operations",
   "trusted-restaurant_status": "Integration & live QA",
   "trusted-restaurant_summary": "A restaurant operations system coordinating guest ordering, staff workflows, branch management and platform administration.",
-  "trusted-restaurant_stack": "Web · Firebase · Automated testing"
+  "trusted-restaurant_stack": "Web · Firebase · Automated testing",
+  "showcase_frame_label": "Project sequence",
+  "hologram_entering": "Entering",
+  "preview_label": "Illustrative hologram preview",
+  "preview_action": "Preview project",
+  "close_preview": "Close preview",
+  "pause_action": "Pause motion",
+  "resume_action": "Resume motion"
 }

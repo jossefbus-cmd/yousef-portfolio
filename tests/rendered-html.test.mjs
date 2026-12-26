@@ -17,7 +17,7 @@ test("builds all real projects with a full set of native Next routes", async () 
   assert.match(home, /HeroSection/);
   assert.match(home, /ProjectsShowcase/);
   assert.match(home, /AboutSection/);
-  assert.match(home, /ContactSection/);
+  assert.match(home, /portfolio-home/);
   assert.match(detail, /ProjectDetailScreen/);
   assert.doesNotMatch(catalog, /nabd|atlas|flowdesk|sakan/);
 });
@@ -39,15 +39,17 @@ test("ships complete, corresponding Arabic and English copy for every project", 
   assert.doesNotMatch(await read("languages/en/home.json"), /\+12|100%|completed"/);
 });
 
-test("shows every case study as a stable accessible link without auto-motion",async()=>{
+test("restores original hologram stack, previews, animation and six accessible project selectors",async()=>{
   const projects=await read("frontend/src/features/projects/presentation/ProjectsShowcase.tsx");
   const styles=await read("app/globals.css");
-  assert.match(projects,/listProjects\(\)\.map/);
-  assert.match(projects,/href=\{\`\/projects\/\$\{project\.slug\}\`\}/);
-  assert.doesNotMatch(projects,/setInterval|aria-hidden="true"|activeIndex/);
-  assert.match(styles,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
-  assert.match(styles,/max-width: 720px/);
-  assert.match(styles,/prefers-reduced-motion: reduce/);
+  for (const marker of ["holo-project-grid","holo-project-hit-area","screen-hologram","hologram-entry","is-advancing","is-hidden","pinnedPreview","selectProject","preview_action","setHoveredSlug"]) assert.ok(projects.includes(marker));
+  assert.ok(projects.includes("2000") && projects.includes("720"));
+  assert.ok(styles.includes("translate3d(150px, -170px, 70px)"));
+  assert.ok(styles.includes("screen-hologram-float"));
+  assert.ok(styles.includes("prefers-reduced-motion: reduce"));
+  assert.ok(styles.includes("is-pinned.is-active"));
+  const art=await read("frontend/src/features/projects/presentation/ProjectArtwork.tsx");
+  assert.ok(art.includes("project-art__browser") && art.includes("project-art__device"));
   const links=await read("frontend/src/features/hero/data/profileLinks.ts")+await read("frontend/src/features/contact/data/contactLinks.ts");
   assert.match(links,/github\.com\/jossefbus-cmd/);
   assert.doesNotMatch(links,/hello@yousef\.dev|linkedin\.com/);
