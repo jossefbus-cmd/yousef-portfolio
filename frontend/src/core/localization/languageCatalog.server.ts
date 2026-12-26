@@ -1,55 +1,20 @@
 import "server-only";
 
-import { readdir, readFile } from "node:fs/promises";
-import path from "node:path";
-import type {
-  LanguageCatalog,
-  LanguagePage,
-  TextDictionary,
-  TextFormatting,
-} from "./languageRegistry";
-
-const languagePageFiles = new Set<LanguagePage>([
-  "home",
-  "projects",
-  "project-detail",
-]);
+// Bundle the dictionaries so both Next.js and Cloudflare Worker builds render
+// from the same source without relying on filesystem reads in production.
+import enHome from "../../../../languages/en/home.json";
+import enProjects from "../../../../languages/en/projects.json";
+import enDetails from "../../../../languages/en/project-detail.json";
+import enFormatting from "../../../../languages/en/formatting.json";
+import arHome from "../../../../languages/ar/home.json";
+import arProjects from "../../../../languages/ar/projects.json";
+import arDetails from "../../../../languages/ar/project-detail.json";
+import arFormatting from "../../../../languages/ar/formatting.json";
+import type { LanguageCatalog, TextFormatting } from "./languageRegistry";
 
 export async function loadLanguageCatalog(): Promise<LanguageCatalog> {
-  const languagesRoot = path.join(process.cwd(), "languages");
-  const localeEntries = await readdir(languagesRoot, { withFileTypes: true });
-  const catalog: LanguageCatalog = {};
-
-  await Promise.all(
-    localeEntries
-      .filter((entry) => entry.isDirectory())
-      .map(async (entry) => {
-        const localeRoot = path.join(languagesRoot, entry.name);
-        const files = await readdir(localeRoot, { withFileTypes: true });
-        const bundle = { pages: {} } as LanguageCatalog[string];
-
-        await Promise.all(
-          files
-            .filter((file) => file.isFile() && file.name.endsWith(".json"))
-            .map(async (file) => {
-              const fileName = file.name.slice(0, -5);
-              const source = await readFile(path.join(localeRoot, file.name), "utf8");
-              const content = JSON.parse(source) as TextDictionary;
-
-              if (fileName === "formatting") {
-                bundle.formatting = content as TextFormatting;
-                return;
-              }
-
-              if (languagePageFiles.has(fileName as LanguagePage)) {
-                bundle.pages[fileName as LanguagePage] = content;
-              }
-            }),
-        );
-
-        catalog[entry.name] = bundle;
-      }),
-  );
-
-  return catalog;
+  return {
+    en: { pages: { home: enHome, projects: enProjects, "project-detail": enDetails }, formatting: enFormatting as TextFormatting },
+    ar: { pages: { home: arHome, projects: arProjects, "project-detail": arDetails }, formatting: arFormatting as TextFormatting },
+  };
 }

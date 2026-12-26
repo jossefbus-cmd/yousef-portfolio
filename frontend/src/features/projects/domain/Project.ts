@@ -1,9 +1,10 @@
-export type ProjectSlug = "nabd" | "atlas" | "flowdesk" | "sakan";
+export type ProjectSlug = "shifath" | "shifath-hotels" | "shifath-store" | "dafqo" | "almuthanna" | "trusted-restaurant";
 
 export type Project = {
   slug: ProjectSlug;
   year: string;
   accent: string;
   accentAlt: string;
-  visual: "mobile" | "map" | "dashboard" | "property";
+  visual: "health" | "hotel" | "store" | "ledger" | "trade" | "restaurant";
+  url?: string;
 };

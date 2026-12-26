@@ -8,7 +8,7 @@
   "light_muted_text_color": "#5d6980",
   "base_font_size": "16px",
   "body_letter_spacing": "0",
-  "heading_letter_spacing": "-0.045em",
-  "body_line_height": "1.85",
-  "heading_line_height": "1.08"
+  "heading_letter_spacing": "0",
+  "body_line_height": "1.7",
+  "heading_line_height": "1.32"
 }

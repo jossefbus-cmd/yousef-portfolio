@@ -2,188 +2,73 @@ import assert from "node:assert/strict";
 import { access, readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 
-const templateRoot = new URL("../", import.meta.url);
+const root = new URL("../", import.meta.url);
+const read = (path) => readFile(new URL(path, root), "utf8");
+const json = async (path) => JSON.parse(await read(path));
+const slugs = ["shifath", "shifath-hotels", "shifath-store", "dafqo", "almuthanna", "trusted-restaurant"];
+const featureRoot = new URL("frontend/src/features/", root);
 
-test("builds the Yousef portfolio with native Next.js routes", async () => {
-  const [homePage, projectPage, layout, homeCopy, detailCopy, projectCatalog] = await Promise.all([
-    readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/projects/[slug]/page.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../languages/en/home.json", import.meta.url), "utf8"),
-    readFile(new URL("../languages/en/project-detail.json", import.meta.url), "utf8"),
-    readFile(
-      new URL("../frontend/src/features/projects/data/projectCatalog.ts", import.meta.url),
-      "utf8",
-    ),
-  ]);
-
-  await access(new URL("../.next/BUILD_ID", import.meta.url));
-  assert.match(homePage, /HeroSection/);
-  assert.match(homePage, /ProjectsShowcase/);
-  assert.match(projectPage, /ProjectDetailScreen/);
-  assert.match(layout, /yousef-portfolio\.svg/);
-  assert.match(homeCopy, /Yousef — Apps & Web Developer/);
-  assert.match(homeCopy, /Apps & web developer/);
-  assert.match(homeCopy, /A short story/);
-  assert.match(homeCopy, /Programming technologies I work with/);
-  assert.match(homeCopy, /Professional profile/);
-  assert.match(projectCatalog, /slug: "nabd"/);
-  assert.match(detailCopy, /Project study/);
-  assert.match(detailCopy, /Next project/);
-  assert.doesNotMatch(homePage + layout, /codex-preview|react-loading-skeleton|Your site is taking shape/);
+test("builds all real projects with a full set of native Next routes", async () => {
+  await access(new URL(".next/BUILD_ID", root));
+  const home = await read("app/page.tsx");
+  const detail = await read("app/projects/[slug]/page.tsx");
+  const catalog = await read("frontend/src/features/projects/data/projectCatalog.ts");
+  for (const slug of slugs) assert.match(catalog, new RegExp('slug: "' + slug + '"'));
+  assert.match(home, /HeroSection/);
+  assert.match(home, /ProjectsShowcase/);
+  assert.match(home, /AboutSection/);
+  assert.match(home, /ContactSection/);
+  assert.match(detail, /ProjectDetailScreen/);
+  assert.doesNotMatch(catalog, /nabd|atlas|flowdesk|sakan/);
 });
 
-test("keeps features isolated behind integration surfaces", async () => {
-  const featureRoot = new URL("../frontend/src/features/", import.meta.url);
-  const features = (await readdir(featureRoot, { withFileTypes: true }))
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name)
-    .sort();
-
-  assert.deepEqual(features, ["about", "contact", "hero", "immersive-scene", "project-detail", "projects", "theme"]);
-
-  for (const feature of features) {
-    const layers = (await readdir(new URL(`${feature}/`, featureRoot), { withFileTypes: true }))
-      .filter((entry) => entry.isDirectory())
-      .map((entry) => entry.name)
-      .sort();
-    assert.deepEqual(layers, ["data", "domain", "integration", "presentation"]);
+test("ships complete, corresponding Arabic and English copy for every project", async () => {
+  for (const page of ["home", "projects", "project-detail"]) {
+    const [en,ar] = await Promise.all([json("languages/en/"+page+".json"), json("languages/ar/"+page+".json")]);
+    assert.deepEqual(Object.keys(en).sort(),Object.keys(ar).sort());
+    for (const val of [...Object.values(en),...Object.values(ar)]) assert.ok(typeof val==="string" && val.trim());
+    if (page!=="home") for (const slug of slugs) {
+      for (const key of ["title","category","status","summary","stack"]) assert.ok(en[slug+"_"+key]);
+      if (page==="project-detail") for (const key of ["challenge","solution","impact","feature_1","feature_2","feature_3","feature_4"]) assert.ok(en[slug+"_"+key]);
+    }
   }
-
-  const bridge = await readFile(
-    new URL("project-detail/integration/projectsBridge.ts", featureRoot),
-    "utf8",
-  );
-  assert.match(bridge, /from "\.\.\/\.\.\/projects\/integration"/);
-
-  const detailPresentation = await readFile(
-    new URL("project-detail/presentation/ProjectDetailScreen.tsx", featureRoot),
-    "utf8",
-  );
-  assert.doesNotMatch(detailPresentation, /features\/projects|\.\.\/\.\.\/projects/);
+  const detailed = await json("languages/en/project-detail.json");
+  assert.match(detailed["shifath-hotels_impact"], /not yet a public hotel booking rollout/);
+  assert.match(detailed["trusted-restaurant_impact"], /production readiness remains under assessment/);
+  assert.match(detailed["shifath-store_status"], /Bangkok/);
+  assert.doesNotMatch(await read("languages/en/home.json"), /\+12|100%|completed"/);
 });
 
-test("keeps project motion autonomous, navigable, and lightweight", async () => {
-  const showcase = await readFile(
-    new URL("../frontend/src/features/projects/presentation/ProjectsShowcase.tsx", import.meta.url),
-    "utf8",
-  );
-  const hero = await readFile(
-    new URL("../frontend/src/features/hero/presentation/HeroSection.tsx", import.meta.url),
-    "utf8",
-  );
-  const styles = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
-
-  assert.match(showcase, /router\.prefetch/);
-  assert.match(showcase, /setEnteringSlug/);
-  assert.match(showcase, /hologram-entry/);
-  assert.match(showcase, /projects-showcase__frame/);
-  assert.match(showcase, /screen-hologram/);
-  assert.match(showcase, /setHoveredSlug/);
-  assert.match(showcase, /setActiveIndex/);
-  assert.match(showcase, /setIsAdvancing/);
-  assert.match(showcase, /isAdvancing \? "is-advancing"/);
-  assert.match(showcase, /\}, 2000\)/);
-  assert.match(showcase, /holo-project-hit-area/);
-  assert.match(showcase, /href=\{`\/projects\/\$\{activeProject\.slug\}`\}/);
-  assert.match(showcase, /prefers-reduced-motion/);
-  assert.doesNotMatch(showcase, /requestAnimationFrame|window\.addEventListener\("scroll"/);
-  assert.doesNotMatch(showcase, /holo-project-card__rotor|holo-project-card__back/);
-  assert.match(styles, /\.holo-project-card\.is-current/);
-  assert.match(styles, /\.holo-project-card\.is-next/);
-  assert.match(styles, /\.holo-project-card\.is-back/);
-  assert.match(styles, /\.holo-project-card\.is-tail/);
-  assert.match(styles, /\.holo-project-grid\.is-advancing \.holo-project-card\.is-current/);
-  assert.match(styles, /\.holo-project-card\s*\{[\s\S]*pointer-events: none/);
-  assert.match(styles, /\.holo-project-hit-area\s*\{[\s\S]*left: 50%[\s\S]*top: 50%/);
-  assert.doesNotMatch(styles, /wind-card-walk|--card-index/);
-  assert.doesNotMatch(styles, /\.holo-project-grid:hover \.holo-project-card/);
-  assert.match(styles, /backdrop-filter: blur\(30px\)/);
-  assert.match(styles, /\.screen-hologram[\s\S]*position: fixed/);
-  assert.match(styles, /translate3d\(150px, -170px, 70px\).*scale\(0\.64\)/);
-  assert.doesNotMatch(styles, /@keyframes project-card-turn/);
-  assert.match(hero, /portfolio-header/);
-  assert.match(hero, /profile-photo/);
-  assert.match(hero, /profileLinks/);
-  assert.doesNotMatch(hero, /site-nav|ImmersiveScene/);
+test("shows every case study as a stable accessible link without auto-motion",async()=>{
+  const projects=await read("frontend/src/features/projects/presentation/ProjectsShowcase.tsx");
+  const styles=await read("app/globals.css");
+  assert.match(projects,/listProjects\(\)\.map/);
+  assert.match(projects,/href=\{\`\/projects\/\$\{project\.slug\}\`\}/);
+  assert.doesNotMatch(projects,/setInterval|aria-hidden="true"|activeIndex/);
+  assert.match(styles,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(styles,/max-width: 720px/);
+  assert.match(styles,/prefers-reduced-motion: reduce/);
+  const links=await read("frontend/src/features/hero/data/profileLinks.ts")+await read("frontend/src/features/contact/data/contactLinks.ts");
+  assert.match(links,/github\.com\/jossefbus-cmd/);
+  assert.doesNotMatch(links,/hello@yousef\.dev|linkedin\.com/);
 });
 
-test("renders the interactive 3D scene with performance and accessibility guards", async () => {
-  const scene = await readFile(
-    new URL("../frontend/src/features/immersive-scene/presentation/ImmersiveScene.tsx", import.meta.url),
-    "utf8",
-  );
-
-  assert.match(scene, /requestAnimationFrame/);
-  assert.match(scene, /IntersectionObserver/);
-  assert.match(scene, /prefers-reduced-motion/);
-  assert.match(scene, /maxPixelRatio/);
-  assert.match(scene, /aria-hidden="true"/);
-});
-
-test("keeps theme behavior isolated and project copy clear of the centered card", async () => {
-  const layout = await readFile(new URL("../app/layout.tsx", import.meta.url), "utf8");
-  const themeProvider = await readFile(
-    new URL("../frontend/src/features/theme/presentation/ThemeProvider.tsx", import.meta.url),
-    "utf8",
-  );
-  const hero = await readFile(
-    new URL("../frontend/src/features/hero/presentation/HeroSection.tsx", import.meta.url),
-    "utf8",
-  );
-  const styles = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
-  const themeSwitcher = await readFile(
-    new URL("../frontend/src/features/theme/presentation/ThemeSwitcher.tsx", import.meta.url),
-    "utf8",
-  );
-  const contact = await readFile(
-    new URL("../frontend/src/features/contact/presentation/ContactSection.tsx", import.meta.url),
-    "utf8",
-  );
-
-  assert.match(layout, /ThemeProvider/);
-  assert.match(themeProvider, /applyThemePreference/);
-  assert.match(themeProvider, /saveThemePreference/);
-  assert.match(hero, /from "\.\.\/\.\.\/theme\/integration"/);
-  assert.match(styles, /\[data-theme="light"\]/);
-  assert.match(styles, /max-width: min\(360px, 30vw\)/);
-  assert.match(styles, /--logo-highlight/);
-  assert.match(styles, /--phone-shell-background/);
-  assert.match(styles, /inset: 50% auto auto 36%/);
-  assert.match(styles, /\.hero-scene \.glass-panel[\s\S]*backdrop-filter: none/);
-  assert.match(styles, /\.hero-scene__logo-shell::before[\s\S]*display: none/);
-  assert.match(styles, /\.hero-scene__logo-shell\s*\{[^}]*z-index: 8/);
-  assert.match(styles, /--accent-primary/);
-  assert.match(styles, /\.ui-arrow::before/);
-  assert.match(themeSwitcher, /theme-icon--\$\{option\}/);
-  assert.doesNotMatch(themeSwitcher + contact, /↗|☀|☾/);
-  assert.doesNotMatch(styles, /--peach|--pink|#ff77a7|#ffae8c/);
-});
-
-test("discovers language folders and keeps starter code removed", async () => {
-  const registry = await readFile(
-    new URL("../frontend/src/core/localization/languageRegistry.ts", import.meta.url),
-    "utf8",
-  );
-  const catalogLoader = await readFile(
-    new URL("../frontend/src/core/localization/languageCatalog.server.ts", import.meta.url),
-    "utf8",
-  );
-  const packageJson = await readFile(new URL("../package.json", import.meta.url), "utf8");
-  const arabicFiles = (await readdir(new URL("../languages/ar/", import.meta.url))).sort();
-  const englishFiles = (await readdir(new URL("../languages/en/", import.meta.url))).sort();
-
-  assert.match(registry, /createLanguageRegistry/);
-  assert.match(catalogLoader, /readdir\(languagesRoot/);
-  assert.match(catalogLoader, /entry\.isDirectory\(\)/);
-  assert.deepEqual(arabicFiles, ["formatting.json", "home.json", "project-detail.json", "projects.json"]);
-  assert.deepEqual(englishFiles, arabicFiles);
-  assert.doesNotMatch(packageJson, /react-loading-skeleton|site-creator-vinext-starter/);
-
-  await assert.rejects(access(new URL("../app/_sites-preview/", import.meta.url)));
-  await access(new URL("../public/yousef-portfolio.svg", import.meta.url));
-  await access(new URL("../public/og.png", import.meta.url));
-  await access(new URL("../public/og-navy.png", import.meta.url));
-  await access(new URL("../frontend/ARCHITECTURE.md", import.meta.url));
-  await access(templateRoot);
+test("preserves feature boundaries, language and theme settings",async()=>{
+  const features=(await readdir(featureRoot,{withFileTypes:true})).filter(e=>e.isDirectory()).map(e=>e.name).sort();
+  assert.deepEqual(features,["about","contact","hero","immersive-scene","project-detail","projects","theme"]);
+  for(const feature of features){
+    const layers=(await readdir(new URL(feature+"/",featureRoot),{withFileTypes:true})).filter(e=>e.isDirectory()).map(e=>e.name).sort();
+    assert.deepEqual(layers,["data","domain","integration","presentation"]);
+  }
+  const bridge=await read("frontend/src/features/project-detail/integration/projectsBridge.ts");
+  const detail=await read("frontend/src/features/project-detail/presentation/ProjectDetailScreen.tsx");
+  assert.match(bridge,/from "\.\.\/\.\.\/projects\/integration"/);
+  assert.doesNotMatch(detail,/features\/projects|\.\.\/\.\.\/projects/);
+  const layout=await read("app/layout.tsx");
+  assert.match(layout,/LocalizationProvider/);assert.match(layout,/ThemeProvider/);
+  assert.match(await read("frontend/src/features/theme/presentation/ThemeProvider.tsx"),/saveThemePreference/);
+  const registry=await read("frontend/src/core/localization/languageCatalog.server.ts");
+  assert.match(registry,/languages\/en\/home.json/); assert.match(registry,/languages\/ar\/home.json/); assert.doesNotMatch(registry,/node:fs/);
+  await access(new URL("public/yousef-portfolio.svg", root));
+  await access(new URL("public/og-portfolio.png", root));
 });

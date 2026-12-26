@@ -45,7 +45,7 @@ The first command links the local folder and creates a preview deployment. The s
 
 ## Localization
 
-Language files live under `languages/<locale>/`. Each locale contains page-only JSON text files and a separate `formatting.json`. The server discovers locale folders automatically, so a translated copy of an existing locale folder becomes available without changing interface code.
+Language files live under `languages/<locale>/`. Each locale contains page-only JSON text files and a separate `formatting.json`. The server catalog bundles each locale through static JSON imports so it runs in both Next.js and Cloudflare Workers. Add a new locale bundle to the catalog when introducing another language.
 
 ## Architecture
 
