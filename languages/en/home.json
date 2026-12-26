@@ -31,7 +31,7 @@
   "about_body": "My background includes coordinating international patients and working with healthcare providers. That experience informs how I approach software: understand the real operation first, then make the technology easier for the people using it.",
   "story_kicker": "Approach",
   "story_title": "How I build",
-  "story_intro": "The goal is not a polished screen in isolation. It is a complete workflow that can be tested and improved.",
+  "story_intro": "My background includes coordinating international patients and working with healthcare providers. That experience informs how I approach software: understand the real operation first, then make the technology easier for the people using it.",
   "story_chapter_idea_title": "Define the workflow",
   "story_chapter_idea_body": "Map the people, roles, data and everyday tasks before designing the solution.",
   "story_chapter_build_title": "Build the product",
@@ -54,5 +54,16 @@
   "contact_github_label": "GitHub profile",
   "footer_note": "Yousef · Digital product portfolio",
   "footer_top": "Back to top",
-  "built_for_label": "Selected focus areas"
+  "built_for_label": "Selected focus areas",
+  "about_cta": "About me",
+  "profile_socials_label": "Contact Yousef",
+  "known_technologies_label": "Programming technologies I work with",
+  "known_technologies_description": "These are the languages and tools I use to deliver client projects.",
+  "availability": "Independent & available remotely",
+  "scene_code_label": "Interface in progress",
+  "scene_mobile_label": "An experience on every screen",
+  "scroll_hint": "Scroll to explore the path",
+  "story_closing": "The result is a product that feels considered from the first touch.",
+  "profile_photo_placeholder_label": "Profile graphic",
+  "profile_summary": "I work across healthcare, hospitality, commerce and operations, building mobile and web products around real workflows."
 }
