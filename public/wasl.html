@@ -49,6 +49,24 @@ aside{padding:14px 0}h1{font-size:22px;text-align:center;margin-bottom:13px}ol{d
 article{padding:18px 16px 14px;border-radius:20px}h2{font-size:21px;margin:7px 0 3px}#hint{font-size:15px;margin-bottom:13px}.art{aspect-ratio:2.25}#cart{padding:12px 0}.item{font-size:17px}.sum{padding-top:10px}.sum b{font-size:20px}#actions{margin-top:13px;gap:8px}.cta,.ghost{min-height:47px;padding:10px 6px}.cta{font-size:16px}.note{margin-top:8px}.case{padding:9px;gap:9px}.case small{font-size:13px}.case svg{width:18px}.metrics{padding:10px 5px}.metrics small{font-size:13px}.metrics b{font-size:19px}footer{font-size:13px;margin-top:17px}.qty button{width:36px}.bubble{font-size:15px}.chatHead{padding:10px 14px}
 }
 @media(max-width:380px){#reset span{display:none}#reset{width:35px}.case svg{display:none}li b{font-size:13px}.qty button{width:33px}.item{font-size:16px}.art{aspect-ratio:2.4}.metrics small{font-size:12px}}
+#finger{position:absolute;top:0;left:0;width:0;height:0;pointer-events:none;user-select:none;z-index:5;opacity:0;transition:transform .52s cubic-bezier(.22,.75,.25,1),opacity .18s}
+#finger.visible{opacity:1}
+#finger svg{position:absolute;left:-15px;top:-3px;width:44px;height:50px;stroke:#173d33;stroke-width:1.8;transform-origin:15px 3px;transform:rotate(-16deg);filter:drop-shadow(0 1px 1px white) drop-shadow(0 3px 3px #092c2340)}
+#finger::before{content:"";position:absolute;top:-11px;left:-11px;width:18px;height:18px;border:2px solid #ffb03f;border-radius:50%;background:#ffca684d;box-shadow:0 0 0 1px #fff9;opacity:0}
+#finger.hint svg{animation:nudge 2.6s ease-in-out infinite}
+#finger.hint::before{animation:halo 2.6s ease-out infinite}
+#finger.tap svg{animation:tap .43s ease-in-out}
+#finger.tap::before{animation:ripple .46s ease-out}
+@keyframes nudge{0%,58%,100%{transform:translate(2px,5px) rotate(-16deg)}72%{transform:translate(0,0) rotate(-15deg) scale(.9)}}
+@keyframes halo{0%,67%{opacity:0;transform:scale(.65)}73%{opacity:1}98%,100%{opacity:0;transform:scale(1.8)}}
+@keyframes tap{0%,100%{transform:rotate(-16deg)}40%{transform:translateY(3px) rotate(-12deg) scale(.78)}}
+@keyframes ripple{0%{opacity:.25;transform:scale(.4)}32%{opacity:1}100%{opacity:0;transform:scale(2.1)}}
+body.playing header{position:sticky;top:0;z-index:6}
+.playing #actions .cta:disabled,.playing .qty button:disabled{opacity:1}
+.playing .guided{box-shadow:0 0 0 4px #ffc16c;transition:box-shadow .22s}
+.playing .pressed{transform:scale(.97);box-shadow:0 0 0 5px #efab49}
+@media(max-width:480px){#finger svg{width:38px;height:44px;left:-13px;transform-origin:13px 3px}}
+@media(prefers-reduced-motion:reduce){#finger.visible::before{opacity:.9}}
 </style>
 </head>
 <body>
@@ -64,5 +82,14 @@ article{padding:18px 16px 14px;border-radius:20px}h2{font-size:21px;margin:7px 0
 </article></main>
 <footer class="center"><i data-i="shield"></i>محاكاة ببيانات تجريبية. لا خصم حقيقي ولا إرسال تلقائي.</footer>
 </div>
-<script src="wasl/flow.js"></script>
+<div id="finger" aria-hidden="true">
+  <svg viewBox="0 0 44 50">
+    <defs><linearGradient id="skin" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#fff2cd"/><stop offset="1" stop-color="#ffb963"/></linearGradient></defs>
+    <path fill="url(#skin)" d="M12 39C10 35 3 27 2 24C1 20 5 18 8 21L11 24V7a4 4 0 018 0v10c0-5 7-5 7 0v2c0-5 7-5 7 0v2c1-4 7-3 7 2v5c0 5-2 9-5 13l-2 3H14Z"/>
+    <path d="M19 16v6m7-4v5m7-3v5M11 24l2 3" fill="none"/>
+    <rect x="12" y="40" width="24" height="8" rx="3" fill="#109974"/>
+    <circle cx="30.5" cy="44" r="1.4" fill="white" stroke="none"/>
+  </svg>
+</div>
+<script src="wasl/flow.js?v=2"></script>
 </body></html>

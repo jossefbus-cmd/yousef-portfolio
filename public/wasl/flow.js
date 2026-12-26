@@ -28,7 +28,68 @@ const amount=()=>price()+' ريال'
 const paid=()=>result==='ok'||result==='delay'
 const id=()=>'<bdi>#'+order+'</bdi>'
 const clock=()=>new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})
+const hand=$('finger')
+let target=null
+function positionHand(){
+  if(!target)return
+  const box=target.getBoundingClientRect()
+  const x=box.left+Math.min(box.width/2,36)+window.scrollX
+  const y=box.top+box.height/2+window.scrollY
+  hand.style.transform='translate('+x+'px,'+y+'px)'
+}
+function pointAt(el){
+  if(target)target.classList.remove('guided','pressed')
+  target=el
+  hand.className=el?(automatic?'visible':'visible hint'):''
+  if(!el)return
+  if(automatic){
+    el.classList.add('guided')
+    const box=el.getBoundingClientRect()
+    if(box.bottom+50>window.innerHeight||box.top<80){
+      el.scrollIntoView({block:'center',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+    }
+  }
+  positionHand()
+}
+window.addEventListener('resize',positionHand)
+new ResizeObserver(positionHand).observe($('card'))
+// Only run the local demo actions. The external WhatsApp link is never tapped.
+function demonstrate(el,delay,perform){
+  pointAt(el)
+  timer=setTimeout(()=>{
+    hand.classList.add('tap')
+    el.classList.add('pressed')
+    timer=setTimeout(()=>{
+      el.classList.remove('guided','pressed')
+      hand.classList.remove('tap')
+      perform()
+    },460)
+  },delay)
+}
+function guide(){
+  const next=$('actions').querySelector('.cta')
+  if(pending)return pointAt(null)
+  if(!automatic)return pointAt(next)
+  if(step===1 && qty===1){
+    const plus=$('plus')
+    demonstrate(plus,1350,()=>{plus.onclick();guide()})
+  }else if(step===2 && !choice){
+    const success=document.querySelector('input[value="ok"]')
+    demonstrate(success,1550,()=>{
+      success.checked=true
+      choice=success.value
+      guide()
+    })
+  }else{
+    demonstrate(next,[0,1450,1650,3450,3100][step],()=>{
+      if(step===1)choice=''
+      if(step===4)automatic=false
+      next.onclick()
+    })
+  }
+}
 function progress(){
+  document.body.classList.toggle('playing',automatic)
   const items=[
     ['السلة',step===1?'اختر كمية القهوة':qty+' × قهوة خولانية · '+amount()],
     ['الدفع',result?(paid()?'تم تحصيل '+amount():result==='fail'?'رُفض الدفع':'أُلغي الدفع'):pending?'جارٍ التحقق…':'اختر نتيجة عملية الدفع'],
@@ -81,7 +142,7 @@ function gateway(){
   const options=Object.entries(paths).map(([key,[name,description,glyph]])=>
     '<label class="case"><input type="radio" name="case" value="'+key+'" '+(key===choice?'checked':'')+' '+(pending||automatic?'disabled':'')+'><span><b>'+name+'</b><small>'+description+'</small></span>'+icon(glyph)+'</label>').join('')
   scene('اختر نتيجة الدفع','جرّب الدفع الناجح أولًا، أو اختر حالة أخرى لترى كيف يتعامل معها المتجر.',invoice+options,'بوابة دفع تجريبية، لا تُخصم أموال.')
-  document.querySelectorAll('input[name=case]').forEach(input=>input.onchange=()=>{choice=input.value})
+  document.querySelectorAll('input[name=case]').forEach(input=>input.onchange=()=>{choice=input.value;guide()})
   action(pending?'ننتظر ردّ البوابة…':'جرّب الدفع بمبلغ '+amount(),pay,'cta','card')
   action('تعديل السلة',()=>show(1),'ghost','bag')
 }
@@ -112,7 +173,7 @@ function merchant(){
     log(paid()?'تأكيد الدفع':result==='fail'?'رفض الدفع':'إلغاء الدفع',paid()?'سجّل المتجر دفعة واحدة.':'لم يُسجّل المتجر أي دفعة.',!paid())+
     log(delivered?'وصول تأكيد واتساب':wait?'تعذّر الإرسال':'لم تُرسل رسالة',delivered?(result==='delay'?'نجحت إعادة الإرسال دون خصم جديد.':'استلم العميل رسالة واحدة.'):wait?'بإمكانك إعادة إرسال التأكيد وحده.':'بانتظار نجاح الدفع.',!delivered)
   const outcome=repeats?'<div class="success" role="status"><b>تجاهل المتجر الإشعار المكرر ('+repeats+')</b><p>بقيت دفعة واحدة بقيمة '+amount()+' ورسالة تأكيد واحدة.</p></div>':''
-  scene(wait?'أعد إرسال التأكيد فقط':repeats?'لم يتكرر الخصم أو التأكيد':'طلبك من جهة التاجر',wait?'المبلغ محفوظ. اضغط الزر لإرسال الرسالة من جديد.':paid()?'كرّر إشعار البوابة وراقب عدد الدفعات والرسائل.':'الطلب غير مدفوع. يمكنك إعادة المحاولة من نفس الطلب.',stats+logs+outcome,'كل الأرقام تخص هذا الطلب التجريبي فقط.')
+  scene(wait?'أعد إرسال التأكيد فقط':repeats?'لم يتكرر الخصم أو التأكيد':'طلبك من جهة التاجر',wait?'المبلغ محفوظ. اضغط الزر لإرسال الرسالة من جديد.':repeats?'اكتملت التجربة. بإمكانك الآن تجربة رفض الدفع أو تعطّل واتساب.':paid()?'كرّر إشعار البوابة وراقب عدد الدفعات والرسائل.':'الطلب غير مدفوع. يمكنك إعادة المحاولة من نفس الطلب.',stats+logs+outcome,'كل الأرقام تخص هذا الطلب التجريبي فقط.')
   if(wait)action('أعد إرسال التأكيد دون خصم',resend,'cta','wa')
   else if(!paid())action('حاول الدفع مجددًا',retry)
   else if(!repeats)action('كرّر إشعار بوابة الدفع',duplicate,'cta','repeat')
@@ -128,6 +189,7 @@ function show(n,move=true){
     $('heading').focus({preventScroll:true})
     window.scrollTo({top:0,behavior:'instant'})
   }
+  guide()
 }
 function pay(){
   if(pending||result||step!==2)return
@@ -138,7 +200,6 @@ function pay(){
     delivered=result==='ok'
     if(delivered)sentAt=clock()
     show(3)
-    if(automatic)timer=setTimeout(()=>{show(4);timer=setTimeout(()=>{automatic=false;duplicate()},4000)},4400)
   },900)
 }
 function retry(){result='';choice='ok';show(2)}
@@ -148,12 +209,12 @@ function reset(play=false){
   clearTimeout(timer)
   order++;qty=1;pending=false;automatic=play;repeats=0;delivered=false;sentAt='';result='';choice='ok'
   show(1)
-  if(play)timer=setTimeout(()=>{qty=2;show(1,false);timer=setTimeout(()=>{show(2);timer=setTimeout(pay,3200)},1700)},1500)
 }
 $('reset').onclick=()=>reset()
 $('auto').onclick=()=>{
   if(!automatic){reset(true);return}
   if(!pending)clearTimeout(timer)
+  if(!choice)choice='ok'
   automatic=false;show(step,false)
 }
 show(1,false)
